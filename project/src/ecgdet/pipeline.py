@@ -56,12 +56,12 @@ def run_task(task: dict, cfg: dict):
     hist = None
     if task["kind"] == "torch":
         model, n_out, hist = train_torch(task["arch"], variant, S["ptr"], S["pva"], task["seed"], cfg, threads=1)
-        torch.save(model.state_dict(), Path(cfg["paths"]["models"]) / f"{task['id']}.pt"); pred = TorchPredictor(model, n_out)
+        torch.save(model.state_dict(), Path(cfg["paths"]["models"]) / f"{task['id']}.pt"); pred = TorchPredictor(model, n_out, tm=VARIANTS[variant].get("tm", False))
     else:
         pred, n_out = fit_classical(task["kind"], variant, S["ptr"], task["seed"], cfg)
         pickle.dump(pred, open(Path(cfg["paths"]["models"]) / f"{task['id']}.pkl", "wb"))
-    t_train = time.time() - t0
-    modes = ["annotation"] + DETECTORS + (["annotation_snap"] if align == "ref" else [])
+    t_train = time.time() - t0; pred.roc = bool(VARIANTS[variant].get("roc", False))
+    modes = ["annotation"] + DETECTORS + (["annotation_snap"] if align == "ref" and not pred.roc else [])
     res = {}
     for dbk, recs in S["test"].items():
         o = evaluate_modes(pred, recs, modes, align, cfg, tta=task["tta"], n_out=n_out)

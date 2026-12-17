@@ -8,11 +8,11 @@ def win_norm(x: torch.Tensor) -> torch.Tensor:
     return (x - x.mean(-1, keepdim=True)) / (x.std(-1, keepdim=True) + 1e-3)
 
 class CNN1D(nn.Module):
-    def __init__(self, n_out: int, width: int = 16, dropout: float = 0.3, inorm: bool = False):
+    def __init__(self, n_out: int, width: int = 16, dropout: float = 0.3, inorm: bool = False, in_ch: int = 1):
         super().__init__()
         w = width; self.inorm = inorm
         self.f = nn.Sequential(
-            nn.Conv1d(1, w, 7, padding=3), nn.BatchNorm1d(w), nn.ReLU(), nn.MaxPool1d(2),
+            nn.Conv1d(in_ch, w, 7, padding=3), nn.BatchNorm1d(w), nn.ReLU(), nn.MaxPool1d(2),
             nn.Conv1d(w, 2 * w, 5, padding=2), nn.BatchNorm1d(2 * w), nn.ReLU(), nn.MaxPool1d(2),
             nn.Conv1d(2 * w, 4 * w, 5, padding=2), nn.BatchNorm1d(4 * w), nn.ReLU(), nn.MaxPool1d(2),
             nn.Conv1d(4 * w, 4 * w, 3, padding=1), nn.BatchNorm1d(4 * w), nn.ReLU())
@@ -65,7 +65,10 @@ class TinyDS(nn.Module):
         return self.head(h)
 
 ARCHS = {"cnn": CNN1D, "resnet": ResNet1D, "tiny": TinyDS}
-def build_model(arch: str, n_out: int, dropout: float = 0.3, inorm: bool = False) -> nn.Module:
+def build_model(arch: str, n_out: int, dropout: float = 0.3, inorm: bool = False, in_ch: int = 1) -> nn.Module:
+    if in_ch != 1:
+        assert arch == "cnn", "template (2-channel) input is implemented for the CNN only"
+        return CNN1D(n_out, dropout=dropout, inorm=inorm, in_ch=in_ch)
     return ARCHS[arch](n_out, inorm=inorm) if arch == "tiny" else ARCHS[arch](n_out, dropout=dropout, inorm=inorm)
 
 def count_params(m: nn.Module) -> int: return sum(p.numel() for p in m.parameters())
