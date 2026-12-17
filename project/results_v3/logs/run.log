@@ -1,0 +1,54 @@
+21:20:31 mode=v3 stages=['train', 'analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+21:20:33 train/eval: 25 tasks, 4 workers
+21:23:14 [1/25] lgbm_ROCTM_s33: done (160s; elapsed 2.7 min)
+21:23:15 [2/25] lgbm_ROCTM_s22: done (160s; elapsed 2.7 min)
+21:23:25 [3/25] lgbm_ROCTM_s11: done (171s; elapsed 2.9 min)
+21:23:29 [4/25] lgbm_ROCTM_s44: done (175s; elapsed 2.9 min)
+21:25:49 [5/25] lgbm_ROC_s11: done (154s; elapsed 5.3 min)
+21:25:56 [6/25] lgbm_ROC_s22: done (151s; elapsed 5.4 min)
+21:25:58 [7/25] lgbm_ROCTM_s55: done (163s; elapsed 5.4 min)
+21:26:21 [8/25] lgbm_ROC_s33: done (171s; elapsed 5.8 min)
+21:28:57 [9/25] lgbm_TM_s22: done (181s; elapsed 8.4 min)
+21:29:04 [10/25] lgbm_TM_s11: done (195s; elapsed 8.5 min)
+21:29:08 [11/25] lgbm_TM_s33: done (191s; elapsed 8.6 min)
+21:30:17 [12/25] lgbm_RJXTM_s11: done (236s; elapsed 9.7 min)
+21:32:43 [13/25] lgbm_RJXTM_s33: done (219s; elapsed 12.2 min)
+21:33:00 [14/25] lgbm_RJXTM_s22: done (243s; elapsed 12.5 min)
+21:33:40 mode=v3 stages=['analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+21:33:48 finished in 0.2 min
+21:34:10 mode=v3 stages=['analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+21:34:20 finished in 0.2 min
+21:36:07 [15/25] cnn_ROCTM_s11: done (419s; elapsed 15.6 min)
+21:37:10 [16/25] cnn_ROCTM_s22: done (413s; elapsed 16.6 min)
+21:37:12 mode=v3 stages=['train'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+21:37:14 train/eval: 5 tasks, 2 workers
+21:37:15 [1/5] lgbm_RJXTM_s11: cached (0s; elapsed 0.0 min)
+21:37:15 [2/5] lgbm_RJXTM_s33: cached (0s; elapsed 0.0 min)
+21:37:16 [3/5] lgbm_RJXTM_s22: cached (0s; elapsed 0.0 min)
+21:41:23 [4/5] lgbm_RJXTM_s44: done (248s; elapsed 4.2 min)
+21:41:24 [5/5] lgbm_RJXTM_s55: done (248s; elapsed 4.2 min)
+21:41:25 finished in 4.2 min
+21:42:11 [17/25] cnn_ROCTM_s33: done (568s; elapsed 21.6 min)
+21:42:33 [18/25] cnn_ROCTM_s44: done (573s; elapsed 22.0 min)
+21:44:22 mode=v3 stages=['analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+21:44:36 finished in 0.2 min
+21:45:29 [19/25] cnn_ROCTM_s55: done (561s; elapsed 24.9 min)
+21:46:13 [20/25] cnn_ROC_s11: done (543s; elapsed 25.7 min)
+21:46:49 mode=v3 stages=['analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+21:47:04 finished in 0.3 min
+21:47:52 mode=v3 stages=['analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+21:48:09 finished in 0.3 min
+21:49:16 [21/25] cnn_ROC_s22: done (425s; elapsed 28.7 min)
+21:49:38 [22/25] cnn_ROC_s33: done (425s; elapsed 29.1 min)
+21:53:25 [23/25] cnn_TM_s11: done (476s; elapsed 32.9 min)
+21:53:40 [24/25] cnn_TM_s22: done (447s; elapsed 33.1 min)
+21:56:25 [25/25] cnn_TM_s33: done (429s; elapsed 35.9 min)
+21:56:29 finished in 36.0 min
+21:56:32 mode=v3 stages=['train', 'analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+21:56:34 train/eval: 5 tasks, 4 workers
+22:03:48 [1/5] cnn_RJXTM_s11: done (432s; elapsed 7.2 min)
+22:03:54 [2/5] cnn_RJXTM_s22: done (439s; elapsed 7.3 min)
+22:04:01 [3/5] cnn_RJXTM_s44: done (446s; elapsed 7.5 min)
+22:04:03 [4/5] cnn_RJXTM_s33: done (447s; elapsed 7.5 min)
+22:10:21 [5/5] cnn_RJXTM_s55: done (393s; elapsed 13.8 min)
+22:10:26 finished in 13.9 min

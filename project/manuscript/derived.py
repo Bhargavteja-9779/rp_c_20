@@ -77,4 +77,28 @@ def compute(ctx) -> dict:
             D[f"lc_{ctl}_n"] = float(len(xs)); D[f"lc_{ctl}_pos"] = float(sum(x["estimate"] > 0 for x in xs)); D[f"lc_{ctl}_sigpos"] = float(sum(x["estimate"] > 0 and x["p_holm"] < 0.05 for x in xs))
             D[f"lc_{ctl}_signeg"] = float(sum(x["estimate"] < 0 and x["p_holm"] < 0.05 for x in xs)); D[f"lc_{ctl}_min"], D[f"lc_{ctl}_max"] = min(x["estimate"] for x in xs), max(x["estimate"] for x in xs)
             D[f"lc_{ctl}_maxhi"], D[f"lc_{ctl}_minlo"] = max(x["ci_hi"] for x in xs), min(x["ci_lo"] for x in xs)
+    S3 = getattr(getattr(ctx, "v3", None), "S", None)
+    if S3:                                                                  # v3 addendum (record-relative representation): counts over the 15 (database x detector) cells
+        def summ(name, ct, tag=None):
+            h = [x for x in S3 if x["ctype"] == ct and (tag is None or x["tag"] == tag)]
+            if not h: return
+            D[f"v3_{name}_n"], D[f"v3_{name}_pos"], D[f"v3_{name}_neg"] = float(len(h)), float(sum(x["estimate"] > 0 for x in h)), float(sum(x["estimate"] < 0 for x in h))
+            D[f"v3_{name}_sigpos"], D[f"v3_{name}_signeg"] = float(sum(x["p_holm"] < 0.05 and x["estimate"] > 0 for x in h)), float(sum(x["p_holm"] < 0.05 and x["estimate"] < 0 for x in h))
+            D[f"v3_{name}_min"], D[f"v3_{name}_max"] = min(x["estimate"] for x in h), max(x["estimate"] for x in h)
+            for db in ("ds2", "svdb", "incartdb"):
+                hd = [x for x in h if x["db"] == db]; D[f"v3_{name}_{db}_sigpos"] = float(sum(x["p_holm"] < 0.05 and x["estimate"] > 0 for x in hd)); D[f"v3_{name}_{db}_pos"] = float(sum(x["estimate"] > 0 for x in hd)); D[f"v3_{name}_{db}_n"] = float(len(hd))
+        for name, ct, tag in (("h7", "H7_M_vs_DAT", None), ("h7b", "H7b_M_vs_standard", None), ("h8", "H8_M_vs_standard_annotation", "lgbm"), ("h8c", "H8_cnnM_vs_standard_annotation", "cnn"), ("h10", "H10_cnnM_vs_standard", None), ("h10b", "H10b_cnnM_vs_DAT", None),
+                              ("x1", "X1_cnnM_vs_lgbmM", None), ("x2", "X2_M_vs_cnnDAT", None), ("x3", "X3_RJXTM_vs_DAT", None), ("x3b", "X3b_RJXTM_vs_standard", None), ("x3a", "X3_RJXTM_vs_standard_annotation", None),
+                              ("x4", "X4_cnnRJXTM_vs_standard", None), ("x4a", "X4_cnnRJXTM_vs_standard_annotation", None), ("x4b", "X4b_cnnRJXTM_vs_DAT", None), ("x4c", "X4c_cnnRJXTM_vs_cnnM", None), ("x5", "X5_cnnRJXTM_vs_lgbmRJXTM", None),
+                              ("h11_roc", "H11_ablation_lgbm", "ROC"), ("h11_tm", "H11_ablation_lgbm", "TM"), ("h11_rjxtm", "H11_ablation_lgbm", "RJXTM"), ("h11c_roc", "H11_ablation_cnn", "ROC"), ("h11c_tm", "H11_ablation_cnn", "TM")):
+            summ(name, ct, tag)
+        for nm, cv in (("l", getattr(ctx.v3, "CVL", None)), ("c", getattr(ctx.v3, "CVC", None))):
+            if cv:
+                for arm, v in cv["results"].items(): D[f"cv3{nm}_{arm}"] = v["cv_score"]
+                for arm, v in cv["results"].items():
+                    for m in cv["modes"]: D[f"cv3{nm}_{arm}_{m[:4]}"] = v[m]["f1_sv"]
+    VF = getattr(getattr(ctx, "v3", None), "V", None)
+    if VF and "ds2" in VF and "v2:cnn:base" in VF["ds2"] and "v3:cnn:ROCTM" in VF["ds2"]:
+        D["v3_vfp_cut_ds2"] = 1 - VF["ds2"]["v3:cnn:ROCTM"]["total_nonV_predicted_V"] / VF["ds2"]["v2:cnn:base"]["total_nonV_predicted_V"]
+    if "cv3l_ROCTM" in D: D["cv3_m_margin"] = D["cv3l_ROCTM"] - max(D["cv3l_base"], D["cv3l_JX"])
     return D

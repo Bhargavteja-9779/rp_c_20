@@ -91,4 +91,40 @@ def v1v2(ctx, sub):
             rows.append([DB_H[db] if mode == "annotation" else "", MODE_H[mode], g(ctx.M, "cnn:base"), g(ctx.M, "cnn:JX+T"), g(M2, "cnn:base"), g(M2, "cnn:JX+T"), g(ctx.M, "lgbm:base"), g(ctx.M, "lgbm:JX")])
     return ["Database", "Mode", "v1 standard", "v1 DAT", "v2 standard", "v2 DAT", "LightGBM standard", "LightGBM J+X"], rows, [1.0, 0.9, 0.7, 0.7, 0.7, 0.7, 0.8, 0.8]
 
-TABLES = {"v1v2": v1v2, "c2_components": c2_components, "noise": noise, "data": data, "detectors": detectors, "main_f1": main_f1, "c2_cnn": c2_cnn, "ablation": ablation, "efficiency": efficiency}
+def v3main(ctx, sub):
+    """End-to-end F1_SV of the record-relative method (addendum v3) next to the standard and DAT models (CNN: v2 recipe, five seeds; LightGBM: v1)."""
+    M3 = ctx.v3.M or {}; cols = [("v2:cnn:base", "CNN standard"), ("v2:cnn:JX+T", "CNN DAT"), ("v3:cnn:ROCTM", "CNN ROC+TM"), ("v3:cnn:RJXTM", "CNN ROC+TM+J+X"),
+                                 ("v1:lgbm:base", "LGBM standard"), ("v1:lgbm:JX", "LGBM DAT (J+X)"), ("v3:lgbm:ROCTM", "LGBM ROC+TM"), ("v3:lgbm:RJXTM", "LGBM ROC+TM+J+X")]
+    rows = []
+    for db in ["ds2", "svdb", "incartdb"]:
+        for mode in MODES:
+            r = [DB_H[db] if mode == "annotation" else "", MODE_H[mode]]
+            for key, _ in cols:
+                e = M3.get(db, {}).get(key, {}).get(mode); r.append(f3(e["f1_sv_mean"]) if e else "–")
+            rows.append(r)
+    return ["Database", "Mode"] + [c[1] for c in cols], rows, [0.62, 0.78] + [0.63] * 8
+
+def v3cv(ctx, sub):
+    """DS1-only development study (4-fold record-grouped CV): F1_SV pooled over folds, by evaluation mode (the unseen detectors are not used)."""
+    arms = [("base", "–"), ("JX", "J, X"), ("ROC", "ROC"), ("TM", "TM"), ("ROCTM", "ROC, TM"), ("TMX", "TM, X"), ("JXTM", "J, X, TM"), ("RJX", "ROC, J, X"), ("RJXTM", "ROC, TM, J, X")]
+    L, C = ctx.v3.CVL["results"], (ctx.v3.CVC or {}).get("results", {}); md = ["annotation", "xqrs", "pantompkins1985", "hamilton2002"]; rows = []
+    for a, comp in arms:
+        r = L[a]; rows.append(["LightGBM", a, comp, f3(r["cv_score"])] + [f3(r[m]["f1_sv"]) for m in md])
+    for a, comp in (("base", "–"), ("ROCTM", "ROC, TM")):
+        if a in C: r = C[a]; rows.append(["CNN", a, comp, f3(r["cv_score"])] + [f3(r[m]["f1_sv"]) for m in md])
+    return ["Model", "Arm", "Components", "CV score"] + [MODE_H[m] for m in md], rows, [0.8, 0.8, 1.2, 0.8] + [0.8] * 4
+
+def v3hyp(ctx, sub):
+    """Outcome of the pre-declared hypotheses of the addendum, computed from the statistics file with the declared criteria."""
+    D = ctx.D; ok = lambda b: "supported" if b else "not supported"; g = lambda k: D[f"v3_{k}"]
+    def cell(n): return f"{g(n + '_pos'):.0f}/{g(n + '_n'):.0f} positive; {g(n + '_sigpos'):.0f} significant" + (f"; {g(n + '_signeg'):.0f} significantly negative" if g(n + "_signeg") else "")
+    rows = [["H7", "LightGBM ROC+TM > LightGBM DAT (J+X)", "≥ 10/15 positive and ≥ 5/15 significant", cell("h7"), ok(g("h7_pos") >= 10 and g("h7_sigpos") >= 5)],
+            ["H7b", "LightGBM ROC+TM > LightGBM standard", "same", cell("h7b"), ok(g("h7b_pos") >= 10 and g("h7b_sigpos") >= 5)],
+            ["H8", "annotation-centred F1_SV of LightGBM ROC+TM > standard", "positive in ≥ 2/3 databases, ≥ 1 significant", cell("h8"), ok(g("h8_pos") >= 2 and g("h8_sigpos") >= 1)],
+            ["H10", "CNN ROC+TM > CNN standard (v2 recipe)", "≥ 10/15 positive and ≥ 5/15 significant", cell("h10"), ok(g("h10_pos") >= 10 and g("h10_sigpos") >= 5)],
+            ["H10b", "CNN ROC+TM > CNN DAT (secondary)", "same", cell("h10b"), ok(g("h10b_pos") >= 10 and g("h10b_sigpos") >= 5)],
+            ["H11a", "removing TM from LightGBM ROC+TM lowers F1_SV", "≥ 10/15 positive", cell("h11_roc"), ok(g("h11_roc_pos") >= 10)],
+            ["H11b", "removing ROC from LightGBM ROC+TM lowers F1_SV", "≥ 10/15 positive", cell("h11_tm"), ok(g("h11_tm_pos") >= 10)]]
+    return ["", "Hypothesis", "Declared criterion", "Result (15 cells)", "Verdict"], rows, [0.45, 2.0, 1.6, 1.7, 0.75]
+
+TABLES = {"v3main": v3main, "v3cv": v3cv, "v3hyp": v3hyp, "v1v2": v1v2, "c2_components": c2_components, "noise": noise, "data": data, "detectors": detectors, "main_f1": main_f1, "c2_cnn": c2_cnn, "ablation": ablation, "efficiency": efficiency}

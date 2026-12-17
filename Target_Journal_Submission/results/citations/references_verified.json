@@ -19,6 +19,42 @@
   "note": "family-name spacing only (registry: 'deChazal')."
  },
  {
+  "key": "dechazal2006",
+  "doi": "10.1109/tbme.2006.883802",
+  "title": "A Patient-Adapting Heartbeat Classifier Using ECG Morphology and Heartbeat Interval Features",
+  "first_author": "de Chazal",
+  "authors": [
+   "de Chazal, P.",
+   "Reilly, R.B."
+  ],
+  "year": 2006,
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "53",
+  "issue": "12",
+  "pages": "2535-2543",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "hu1997",
+  "doi": "10.1109/10.623058",
+  "title": "A patient-adaptable ECG beat classifier using a mixture of experts approach",
+  "first_author": "Hu",
+  "authors": [
+   "Hu, Y.H.",
+   "Palreddy, S.",
+   "Tompkins, W.J."
+  ],
+  "year": 1997,
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "44",
+  "issue": "9",
+  "pages": "891-900",
+  "type": "journal-article",
+  "status": "VERIFIED",
+  "note": "registry lists the first author as 'Yu Hen Hu' (given name first); the family name is Hu."
+ },
+ {
   "key": "moody2001",
   "doi": "10.1109/51.932724",
   "title": "The impact of the MIT-BIH Arrhythmia Database",

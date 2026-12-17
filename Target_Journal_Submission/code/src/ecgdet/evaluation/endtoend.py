@@ -3,20 +3,29 @@ from __future__ import annotations
 import numpy as np
 from ..preprocessing.windows import pad_signal, extract, rr_features
 from ..preprocessing.signal import snap_to_fiducial
+from ..preprocessing.record_rel import roc_offset, template_of
 from .scoring import score_record
 
-def centres_for(rec, mode: str, align: str, half: int) -> np.ndarray:
+def centres_for(rec, mode: str, align: str, half: int, roc: bool = False) -> np.ndarray:
     c = rec.ref_pos if mode in ("annotation", "annotation_snap") else rec.det[mode]
     c = np.asarray(c, dtype=np.int64)
     if (align == "snap" or mode == "annotation_snap") and len(c): c = snap_to_fiducial(rec.bp, c, half)
-    return np.sort(c)
+    c = np.sort(c)
+    if roc and len(c): c = c + roc_offset(rec.bp, c, half)                       # v3: label-free record-level offset calibration (the same rule is applied to annotation-centred training windows)
+    return c
+
+def _inp(predictor, sigp, c, o, L, R):
+    """Model input for centres c+o: windows (N,252), or [window, record template] (N,2,252) for template predictors (template from the same centres)."""
+    w = extract(sigp, c + o, L, R)
+    if not getattr(predictor, "tm", False): return w
+    T = template_of(w); return np.stack([w, np.broadcast_to(T, w.shape)], 1)
 
 def predict_record(predictor, rec, centres: np.ndarray, cfg: dict, offsets=(0,)) -> np.ndarray:
     """Return probs averaged over centre offsets (RR features always from the un-shifted centres)."""
     L, R = cfg["window"]["left"], cfg["window"]["right"]; sigp = pad_signal(rec.sig)
     rr = rr_features(centres, cfg["signal"]["fs"]); P = None
     for o in offsets:
-        p = predictor.predict_proba(extract(sigp, centres + o, L, R), rr)
+        p = predictor.predict_proba(_inp(predictor, sigp, centres, o, L, R), rr)
         P = p if P is None else P + p
     return P / len(offsets)
 
@@ -27,12 +36,12 @@ def evaluate_modes(predictor, records, modes, align: str, cfg: dict, tta: bool, 
     for mode in modes:
         res = {0: ([], []), 1: ([], [])}
         for rec in records:
-            c = centres_for(rec, mode, align, half)
+            c = centres_for(rec, mode, align, half, getattr(predictor, "roc", False))
             if len(c) == 0:
                 z = (np.zeros((4, 6), np.int64), np.zeros(5, np.int64)); [res[f][0].append(z[0]) or res[f][1].append(z[1]) for f in (0, 1)]; continue
             if tta:
                 sigp = pad_signal(rec.sig); L, R = cfg["window"]["left"], cfg["window"]["right"]; rr = rr_features(c, cfg["signal"]["fs"])
-                ps = [predictor.predict_proba(extract(sigp, c + o, L, R), rr) for o in (-d, 0, d)]
+                ps = [predictor.predict_proba(_inp(predictor, sigp, c, o, L, R), rr) for o in (-d, 0, d)]
                 preds = {0: ps[1], 1: (ps[0] + ps[1] + ps[2]) / 3}
             else:
                 preds = {0: predict_record(predictor, rec, c, cfg)}

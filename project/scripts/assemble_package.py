@@ -28,10 +28,14 @@ if (P / "results_lgbmctl").exists():
     for f in ("metrics.json", "statistics.json"): cp(P / "results_lgbmctl" / f, res / "lgbm_controls" / f)
     cp(P / "results_lgbmctl" / "counts", res / "lgbm_controls" / "counts"); cp(P / "results_lgbmctl" / "logs", res / "lgbm_controls" / "experiment_logs")
     cp(P / "results_lgbmctl" / "tables", T / "tables" / "lgbm_controls")
+if (P / "results_v3").exists():                                                              # v3 addendum: record-relative representation (DS1-only CV, confirmatory test run, ROC-offset analysis)
+    for f in ("metrics.json", "statistics.json", "dev_cv_lgbm.json", "dev_cv_cnn.json", "roc_offsets.json", "vfp_by_record.json", "posthoc_template_swap.json"): cp(P / "results_v3" / f, res / "v3" / f)
+    cp(P / "results_v3" / "counts", res / "v3" / "counts"); cp(P / "results_v3" / "logs", res / "v3" / "experiment_logs"); cp(P / "results_v3" / "tables", T / "tables" / "v3")
 # figures and tables
 cp(P / "figures", T / "figures"); cp(P / "tables", T / "tables")
 cp(P / "results_v2" / "figures", T / "figures" / "v2"); cp(P / "results_v2" / "tables", T / "tables" / "v2")
 # supplementary
 sup = T / "supplementary"; cp(P / "supplementary", sup); cp(P / "experiments" / "PREREGISTRATION.md", sup / "PREREGISTRATION.md"); cp(P / "results" / "deviations.md", sup / "deviations.md")
 cp(P / "results" / "audit" / "hardcoded_numbers.txt", sup / "hardcoded_numbers_audit.txt")
+cp(P / "experiments" / "PREREGISTRATION_ADDENDUM_v3.md", sup / "PREREGISTRATION_ADDENDUM_v3.md")
 print("assembled", T)

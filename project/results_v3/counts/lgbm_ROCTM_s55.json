@@ -1,0 +1,1 @@
+{"task": {"id": "lgbm_ROCTM_s55", "kind": "lgbm", "arch": "lgbm", "variant": "ROCTM", "seed": 55, "tta": false, "noise": false, "shift": false}, "train_sec": 25.604119300842285, "total_sec": 163.27412605285645, "history": null}

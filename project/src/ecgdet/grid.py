@@ -12,9 +12,11 @@ def build_tasks(cfg: dict) -> list[dict]:
         def add3(arch, variant, seeds, tta):
             for s in seeds: T.append(dict(id=f"{arch}_{variant}_s{s}", kind="torch" if arch == "cnn" else "lgbm", arch=arch, variant=variant, seed=s, tta=tta, noise=False, shift=False))
         add3("lgbm", "ROCTM", main, False)
-        for v in ("ROC", "TM", "RJXTM"): add3("lgbm", v, abl, False)           # leave-one-component-out ablations (+ M with detector-aware training added)
+        for v in ("ROC", "TM"): add3("lgbm", v, abl, False)                      # leave-one-component-out ablations
+        add3("lgbm", "RJXTM", main, False)                                      # M + detector-aware training (J+X): declared candidate arm; seeds 11-33 were run with the ablations, 44 and 55 were added afterwards to complete the five pre-registered main seeds (deviation 14)
         add3("cnn", "ROCTM", main, True)
         for v in ("ROC", "TM"): add3("cnn", v, abl, True)
+        add3("cnn", "RJXTM", main, True)                                        # post-hoc extension (after the LightGBM and CNN-M test results were seen; deviation 14): CNN version of the best LightGBM arm, five main seeds
         return T
     if cfg["mode"] == "v2":                                                    # post-hoc stronger-baseline analysis: neural arms only, no noise / shift curves, no ResNet
         def add2(arch, variant, seeds):

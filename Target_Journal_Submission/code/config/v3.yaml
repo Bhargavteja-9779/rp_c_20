@@ -1,0 +1,2 @@
+# v3 (post-hoc addendum, pre-declared before any test-set result: record-relative representation; see experiments/PREREGISTRATION_ADDENDUM_v3.md)
+train: {wd: 0.01, dropout: 0.5}

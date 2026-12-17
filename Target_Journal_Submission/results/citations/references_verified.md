@@ -1,6 +1,8 @@
 | key | status | DOI | first author | year | title | venue |
 |---|---|---|---|---|---|---|
 | dechazal2004 | VERIFIED | 10.1109/tbme.2004.827359 | deChazal | 2004 | Automatic Classification of Heartbeats Using ECG Morphology and Heartbeat Interval Feature | IEEE Transactions on Biomedical Engineering |
+| dechazal2006 | VERIFIED | 10.1109/tbme.2006.883802 | de Chazal | 2006 | A Patient-Adapting Heartbeat Classifier Using ECG Morphology and Heartbeat Interval Featur | IEEE Transactions on Biomedical Engineering |
+| hu1997 | VERIFIED | 10.1109/10.623058 | Hu | 1997 | A patient-adaptable ECG beat classifier using a mixture of experts approach | IEEE Transactions on Biomedical Engineering |
 | moody2001 | VERIFIED | 10.1109/51.932724 | Moody | 2001 | The impact of the MIT-BIH Arrhythmia Database | IEEE Engineering in Medicine and Biology Magazine |
 | goldberger2000 | VERIFIED | 10.1161/01.cir.101.23.e215 | Goldberger | 2000 | PhysioBank, PhysioToolkit, and PhysioNet | Circulation |
 | pantompkins1985 | VERIFIED | 10.1109/tbme.1985.325532 | Pan | 1985 | A Real-Time QRS Detection Algorithm | IEEE Transactions on Biomedical Engineering |

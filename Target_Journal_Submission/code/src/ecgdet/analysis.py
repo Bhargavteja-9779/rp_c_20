@@ -219,3 +219,75 @@ def stage_analysis_lgbmctl(cfg: dict):
         for x in stats:
             d = x["A"].split("@")[1]; w.writerow([x["db"], d, x["tag"], f"{x['point_a']:.4f}", f"{x['point_b']:.4f}", f"{x['estimate']:.4f}", f"{x['ci_lo']:.4f}", f"{x['ci_hi']:.4f}", f"{x['p_holm']:.4f}", x["n_seeds"]])
     print(f"lgbmctl analysis: {len(stats)} comparisons", flush=True)
+
+
+def stage_analysis_v3(cfg: dict):
+    """v3 addendum (experiments/PREREGISTRATION_ADDENDUM_v3.md): the record-relative method M = ROCTM against comparators from the v1 (LightGBM) and v2 (CNN, stronger recipe) stores,
+    on common seeds, same paired record-cluster bootstrap (same resamples as v1/v2), Holm within (comparison type, database)."""
+    from .config import load_config
+    st = {"v1": load_all(load_config("full"))[0], "v2": load_all(load_config("v2"))[0]}; st["v3"], _, names, _ = load_all(cfg)
+    res_dir = Path(cfg["paths"]["results"]); B, seed = cfg["bootstrap"]["B"], cfg["bootstrap"]["seed"]; Ws = {}
+    def W(R):
+        if R not in Ws: Ws[R] = bootstrap_weights(R, B, seed)
+        return Ws[R]
+    def ent(src, m, db, mode):
+        e = st[src].get(m, {}).get(db, {}).get(mode); return e if e and e["seeds"] else None
+    stats, summary = [], {}
+    def cmp(ctype, db, A, B_, modeA, modeB, metric="f1_sv", cls=None, tag=""):
+        ea, eb = ent(*A[:1], A[1], db, modeA), ent(*B_[:1], B_[1], db, modeB)
+        if ea is None or eb is None: return
+        common = sorted(set(ea["seeds"]) & set(eb["seeds"]))
+        if not common: return
+        a, b = _stack(ea, common), _stack(eb, common); R = a[0].shape[1]
+        r = paired_boot(a, b, metric, W(R), cls); wc = wilcoxon_paired(record_error_rate(a[0]), record_error_rate(b[0]))
+        stats.append({"ctype": ctype, "db": db, "A": f"{A[0]}:{A[1]}@{modeA}", "B": f"{B_[0]}:{B_[1]}@{modeB}", "metric": metric if cls is None else f"{metric}[{'NSVF'[cls]}]", "tag": tag, "n_seeds": len(common), "n_records": R,
+                      **r, "wilcoxon_p": wc["p"], "rank_biserial": wc["rank_biserial"], "wilcoxon_n": wc["n"]})
+    M, BASE_L, DAT_L = ("v3", "lgbm:ROCTM"), ("v1", "lgbm:base"), ("v1", "lgbm:JX")
+    CNN_M, CNN_B, CNN_D = ("v3", "cnn:ROCTM"), ("v2", "cnn:base"), ("v2", "cnn:JX+T")
+    CNN_R = ("v3", "cnn:RJXTM")
+    for db in DBS:
+        cmp("X4_cnnRJXTM_vs_standard_annotation", db, CNN_R, CNN_B, "annotation", "annotation", tag="cnn")
+        for d in DETS:                                                                                        # post hoc (deviation 14): CNN with ROC+TM+J+X
+            cmp("X4_cnnRJXTM_vs_standard", db, CNN_R, CNN_B, d, d, tag="cnn"); cmp("X4b_cnnRJXTM_vs_DAT", db, CNN_R, CNN_D, d, d, tag="cnn"); cmp("X4c_cnnRJXTM_vs_cnnM", db, CNN_R, CNN_M, d, d, tag="cnn")
+            cmp("X5_cnnRJXTM_vs_lgbmRJXTM", db, CNN_R, ("v3", "lgbm:RJXTM"), d, d, tag="cnn_vs_lgbm")
+        cmp("H8_M_vs_standard_annotation", db, M, BASE_L, "annotation", "annotation", tag="lgbm")
+        cmp("H8_cnnM_vs_standard_annotation", db, CNN_M, CNN_B, "annotation", "annotation", tag="cnn")
+        cmp("X3_RJXTM_vs_standard_annotation", db, ("v3", "lgbm:RJXTM"), BASE_L, "annotation", "annotation", tag="lgbm")
+        for d in DETS:
+            cmp("H7_M_vs_DAT", db, M, DAT_L, d, d, tag="lgbm"); cmp("H7b_M_vs_standard", db, M, BASE_L, d, d, tag="lgbm")
+            cmp("H10_cnnM_vs_standard", db, CNN_M, CNN_B, d, d, tag="cnn"); cmp("H10b_cnnM_vs_DAT", db, CNN_M, CNN_D, d, d, tag="cnn")
+            cmp("X1_cnnM_vs_lgbmM", db, CNN_M, M, d, d, tag="cnn_vs_lgbm"); cmp("X2_M_vs_cnnDAT", db, M, CNN_D, d, d, tag="lgbm_vs_cnn")
+            for ab in ("ROC", "TM", "RJXTM"): cmp("H11_ablation_lgbm", db, M, ("v3", f"lgbm:{ab}"), d, d, tag=ab)
+            cmp("X3_RJXTM_vs_DAT", db, ("v3", "lgbm:RJXTM"), DAT_L, d, d, tag="lgbm"); cmp("X3b_RJXTM_vs_standard", db, ("v3", "lgbm:RJXTM"), BASE_L, d, d, tag="lgbm")      # post hoc (not in the addendum): M + detector-aware training
+            for ab in ("ROC", "TM"): cmp("H11_ablation_cnn", db, CNN_M, ("v3", f"cnn:{ab}"), d, d, tag=ab)
+        for src_m, nm in ((M, "lgbm:M"), (BASE_L, "lgbm:base"), (DAT_L, "lgbm:DAT"), (CNN_M, "cnn:M"), (CNN_B, "cnn:base")):     # H9: annotation -> detector gap
+            for d in DETS: cmp("H9_gap_annotation_minus_detector", db, src_m, src_m, "annotation", d, tag=nm)
+    fam = defaultdict(list)
+    for i, s in enumerate(stats): fam[(s["ctype"], s["db"], s["tag"])].append(i)
+    for idx in fam.values():
+        for key, pk in (("p_holm", "p_boot"), ("wilcoxon_p_holm", "wilcoxon_p")):
+            for k, p in zip(idx, holm([stats[i][pk] for i in idx])): stats[k][key] = p
+    for src, m in (M, BASE_L, DAT_L, CNN_M, CNN_B, CNN_D, ("v3", "cnn:ROCTM+T"), ("v3", "cnn:RJXTM"), ("v3", "cnn:RJXTM+T"), ("v3", "lgbm:ROC"), ("v3", "lgbm:TM"), ("v3", "lgbm:RJXTM"), ("v3", "cnn:ROC"), ("v3", "cnn:TM")):
+        for db in DBS:
+            for mode in ["annotation"] + DETS:
+                e = ent(src, m, db, mode)
+                if e is None: continue
+                conf, fp, seeds = _stack(e); mt = metrics_pooled(conf.sum(1), fp.sum(1)); pt, bt = pooled_metric(conf, fp, "f1_sv", None, W(conf.shape[1]))
+                summary.setdefault(db, {}).setdefault(f"{src}:{m}", {})[mode] = {"f1_sv_mean": pt, "f1_sv_sd_seeds": float(np.std(mt["f1_sv"], ddof=1)) if len(seeds) > 1 else None, "f1_sv_ci95": [float(np.percentile(bt, 2.5)), float(np.percentile(bt, 97.5))],
+                    "n_seeds": len(seeds), "n_records": int(conf.shape[1]), "se": [float(x) for x in mt["se"].mean(0)], "ppv": [float(x) for x in mt["ppv"].mean(0)], "f1": [float(x) for x in mt["f1"].mean(0)], "missed": float(mt["missed"].mean()), "false_det": float(mt["false_det"].mean())}
+    json.dump(stats, open(res_dir / "statistics.json", "w"), indent=1); json.dump(summary, open(res_dir / "metrics.json", "w"), indent=1)
+    vfp = {}                                                                                                  # where do ventricular false positives come from? (annotation-centred, seed-mean confusion counts, non-V beats predicted V, per record)
+    excl = {str(x) for x in cfg["data"]["ds2_primary_exclude"]}
+    for db in DBS:
+        names_db = [n for n in names["ds2"] if str(n) not in excl] if db == "ds2" else names[db]
+        for src, m in (CNN_B, CNN_M, BASE_L, DAT_L, M, ("v3", "lgbm:RJXTM")):
+            e = ent(src, m, db, "annotation")
+            if e is None: continue
+            C = _stack(e)[0].mean(0); fpv = C[:, [0, 1, 3], 2].sum(1); tot = float(fpv.sum()); order = np.argsort(-fpv)[:5]
+            vfp.setdefault(db, {})[f"{src}:{m}"] = {"total_nonV_predicted_V": tot, "total_V_correct": float(C[:, 2, 2].sum()), "total_V": float(C[:, 2].sum()), "top_records": [{"record": str(names_db[i]), "nonV_predicted_V": float(fpv[i])} for i in order], "top3_share": float(fpv[order[:3]].sum() / max(tot, 1e-9))}
+    json.dump(vfp, open(res_dir / "vfp_by_record.json", "w"), indent=1)
+    tdir = res_dir / "tables"; tdir.mkdir(exist_ok=True)
+    with open(tdir / "table_v3_comparisons.csv", "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["comparison", "db", "A", "B", "metric", "tag", "F1 A", "F1 B", "delta (A - B)", "ci_lo", "ci_hi", "p_holm", "n_seeds"])
+        for x in stats: w.writerow([x["ctype"], x["db"], x["A"], x["B"], x["metric"], x["tag"], f"{x['point_a']:.4f}", f"{x['point_b']:.4f}", f"{x['estimate']:.4f}", f"{x['ci_lo']:.4f}", f"{x['ci_hi']:.4f}", f"{x['p_holm']:.4f}", x["n_seeds"]])
+    print(f"v3 analysis: {len(stats)} comparisons", flush=True)

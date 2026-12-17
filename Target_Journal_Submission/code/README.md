@@ -6,7 +6,7 @@ Code, protocol and results accompanying the manuscript *Detector-in-the-loop eva
 | Path | Content |
 |---|---|
 | `src/ecgdet/` | package: data handling, QRS detectors, matching/scoring, models, detector-aware training pool, trainer, statistics, audit, analysis, figures, tables |
-| `run_all.py` | single entry point: `--mode quick` (pipeline smoke test, **numbers are not results**), `--mode full` (pre-registered experiments, "v1") `--mode v2` (post-hoc re-run of the neural arms with the recipe chosen by DS1-only cross-validation) or `--mode lgbmctl` (post-hoc LightGBM controls U / CA / DIL against the DAT variant; deviation 13) |
+| `run_all.py` | single entry point: `--mode quick` (pipeline smoke test, **numbers are not results**), `--mode full` (pre-registered experiments, "v1") `--mode v2` (post-hoc re-run of the neural arms with the recipe chosen by DS1-only cross-validation) or `--mode lgbmctl` (post-hoc LightGBM controls U / CA / DIL against the DAT variant; deviation 13) or `--mode v3` (protocol addendum v3: record-relative representation ROC / TM, test-set run of the arm selected on DS1-only CV; deviation 14; the DS1 development study is `scripts/dev_v3_cv.py`, the offset analysis `scripts/roc_offset_analysis.py`, the post-hoc template-swap test `scripts/posthoc_template_swap.py`, run after `--mode v3`) |
 | `config/default.yaml`, `config/quick.yaml`, `config/v2.yaml` | all hyper-parameters, seeds, splits (full / quick / v2 overlays) |
 | `experiments/PREREGISTRATION.md` | hypotheses, protocol and statistics fixed before test data were scored |
 | `results/deviations.md` | chronological log of every deviation from the protocol |
@@ -31,7 +31,7 @@ Stages can be run separately: `--stages prepare,audit,train,analysis,posthoc,eff
 
 ## Building the manuscript
 ```bash
-python manuscript/build_manuscript.py out.docx pdf       # resolves every {{placeholder}} from results/*.json (+ results_v2/, results_lgbmctl/); aborts on an unresolved one
+python manuscript/build_manuscript.py out.docx pdf       # resolves every {{placeholder}} from results/*.json (+ results_v2/, results_lgbmctl/, results_v3/); aborts on an unresolved one
 python manuscript/build_cover_letter.py cover_letter.docx
 ```
 In the exported submission package the results live in `results/` (`results/v2`, `results/lgbm_controls`) and the figures in `figures/`; build there with

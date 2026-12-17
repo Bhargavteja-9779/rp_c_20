@@ -10,6 +10,8 @@ OUT = Path(__file__).resolve().parents[1] / "results" / "citations"; OUT.mkdir(p
 # key: expected first-author family name, year, title fragment, and (optionally) a DOI; source = "crossref" | "arxiv" | "datacite" | "none"
 REFS = [
  ("dechazal2004", "de Chazal", 2004, "Automatic classification of heartbeats using ECG morphology and heartbeat interval features", "10.1109/TBME.2004.827359", "crossref"),
+ ("dechazal2006", "de Chazal", 2006, "A Patient-Adapting Heartbeat Classifier Using ECG Morphology and Heartbeat Interval Features", "10.1109/TBME.2006.883802", "crossref"),
+ ("hu1997", "Hu", 1997, "A patient-adaptable ECG beat classifier using a mixture of experts approach", "10.1109/10.623058", "crossref"),
  ("moody2001", "Moody", 2001, "The impact of the MIT-BIH Arrhythmia Database", "10.1109/51.932724", "crossref"),
  ("goldberger2000", "Goldberger", 2000, "PhysioBank, PhysioToolkit, and PhysioNet", "10.1161/01.CIR.101.23.e215", "crossref"),
  ("pantompkins1985", "Pan", 1985, "A Real-Time QRS Detection Algorithm", "10.1109/TBME.1985.325532", "crossref"),
@@ -105,6 +107,7 @@ def main():
     CUR = {"hamilton2002": {"year": 2002, "volume": "29", "note": "Crossref has no issued date; year and volume taken from the Crossref 'event' field ('Computers in Cardiology 2002. Volume 29')."},
            "dechazal2004": {"authors": ["de Chazal, P.", "O'Dwyer, M.", "Reilly, R.B."], "note": "family-name spacing only (registry: 'deChazal')."},
            "ye2012": {"authors": ["Ye, Can", "Kumar, B. V. K. Vijaya", "Coimbra, M. T."], "first_author": "Ye", "note": "registry lists the first author as 'Can Ye' (given name first); the family name is Ye."},
+           "hu1997": {"authors": ["Hu, Y.H.", "Palreddy, S.", "Tompkins, W.J."], "first_author": "Hu", "note": "registry lists the first author as 'Yu Hen Hu' (given name first); the family name is Hu."},
            "holm1979": {"volume": "6", "issue": "2", "pages": "65-70", "note": "volume and pages from the OpenAlex record (volume 6, pp. 65-70); issue number not in the record."},
            "ke2017": {"venue": "Advances in Neural Information Processing Systems", "volume": "30", "note": "volume from the OpenAlex record; page numbers differ between records and are omitted."}}
     for r in out:

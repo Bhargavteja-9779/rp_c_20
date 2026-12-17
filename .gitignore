@@ -10,3 +10,4 @@ project/results_quick/
 .venv/
 *.log.tmp
 project/results_lgbmctl/models/
+project/results_v3/models/

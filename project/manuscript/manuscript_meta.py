@@ -1,17 +1,14 @@
 """Front matter and declarations (title/abstract are written after the results exist; every number in them is a {{placeholder}})."""
-TITLE = "Detector-in-the-loop evaluation of inter-patient ECG heartbeat classification: when does QRS-detector misalignment matter, and can detector-aware training help?"
+TITLE = "Detector-in-the-loop ECG beat classification: record-relative inputs and detector-aware training evaluated end to end with five QRS detectors on three databases"
 AUTHORS = ["[Author names — to be completed by the submitting author]", "[Affiliations]", "[Corresponding author e-mail]"]
-ABSTRACT = ("Heartbeat classifiers are usually evaluated on windows centred on reference annotations, whereas a deployed monitor depends on a QRS detector that shifts windows, misses beats and fires on artefacts. "
- "Under a pre-registered protocol we evaluated this detector-in-the-loop setting on MIT-BIH (inter-patient split), MIT-BIH Supraventricular and INCART, with five QRS detectors (two unseen in training), one-to-one beat matching, five classifiers and a record-cluster bootstrap with Holm correction. "
- "We proposed detector-aware training (DAT: class-conditional empirical offset jitter, a non-beat class, test-time offset ensembling) and compared it with three controls. "
- "For a standard CNN, end-to-end F1_{SV} with XQRS, Pan–Tompkins or Hamilton did not differ significantly from annotation-centred evaluation (largest loss {{D|c1_cnn_seen_max_est|.3f}}), whereas the weak Elgendi detector cost {{S|C1_annotation_minus_detector|svdb|cnn:base|elgendi2010|estimate|.3f}}–{{S|C1_annotation_minus_detector|ds2|cnn:base|elgendi2010|estimate|.3f}}. "
- "LightGBM lost {{D|classical_gap_min|.3f}}–{{D|classical_gap_max|.3f}} with Pan–Tompkins and Hamilton (all significant), and DAT recovered much of it (up to {{S|C2_DAT_vs_standard|svdb|lgbm|hamilton2002|estimate|+.3f}}). "
- "For the CNN, the F1_{SV} gain was not significant after correction except on INCART with Elgendi; a post-hoc decomposition showed significant gains in F1 of class V in {{D|p2_cnn_V_sigpos|.0f}} of {{D|p2_cnn_V_n|.0f}} combinations, offset by losses for class S, but a post-hoc re-run with stronger regularisation reproduced only {{D|v2_p2_cnn_V_sigpos|.0f}} of them. "
- "Only the jitter component mattered in the ablation, and uniform jitter and direct training on detector output performed about as well, also for LightGBM (post hoc). "
- "The annotation offset alone separated ventricular from normal beats (AUC {{A|alignment_info_offset_only.svdb.V_vs_N.auc|.2f}}–{{A|alignment_info_offset_only.incartdb.V_vs_N.auc|.2f}}), but the CNN did not exploit it. "
- "Neural models were weaker than LightGBM, partly through false ventricular detections on bundle-branch-block records. "
- "Detector-in-the-loop results should accompany annotation-centred ones.")
-KEYWORDS = "heartbeat classification; electrocardiogram; QRS detection; inter-patient evaluation; shortcut learning; robustness"
+ABSTRACT = ("Heartbeat classifiers are usually scored on windows centred on reference annotations, whereas a deployed monitor depends on a QRS detector. "
+ "Under a pre-registered protocol we evaluated this detector-in-the-loop setting on MIT-BIH (inter-patient split), MIT-BIH Supraventricular and INCART, with five QRS detectors (two unseen), one-to-one beat matching, five classifiers and a record-cluster bootstrap with Holm correction. "
+ "A standard CNN lost no significant F1_{SV} with XQRS, Pan–Tompkins or Hamilton (largest loss {{D|c1_cnn_seen_max_est|.3f}}) but {{S|C1_annotation_minus_detector|svdb|cnn:base|elgendi2010|estimate|.3f}}–{{S|C1_annotation_minus_detector|ds2|cnn:base|elgendi2010|estimate|.3f}} with the weak Elgendi detector; LightGBM lost {{D|classical_gap_min|.3f}}–{{D|classical_gap_max|.3f}} with Pan–Tompkins and Hamilton, and detector-aware training (DAT) recovered much of it but gave the CNN no reliable gain. "
+ "In a pre-declared addendum, developed on the training records only, we added label-free record-level offset calibration (ROC), which cut the mean record-level offset of Pan–Tompkins on DS2 from {{R3|ds2|pantompkins1985|mean_abs_record_offset_raw|.1f}} to {{R3|ds2|pantompkins1985|mean_abs_record_offset_roc|.1f}} samples, and a record template (TM). "
+ "ROC+TM raised the end-to-end F1_{SV} of the CNN in {{D|v3_h10_pos|.0f}} of {{D|v3_h10_n|.0f}} database–detector cells ({{D|v3_h10_sigpos|.0f}} significant; hypothesis supported) and removed {{D|v3_vfp_cut_ds2|.0%}} of its ventricular false positives on DS2. "
+ "For LightGBM it beat standard training ({{D|v3_h7b_pos|.0f}}/{{D|v3_h7b_n|.0f}} cells, {{D|v3_h7b_sigpos|.0f}} significant, none on DS2) but not DAT (not supported); combined with DAT it was better than standard training in {{D|v3_x3b_pos|.0f}} cells ({{D|v3_x3b_sigpos|.0f}} significant) and than DAT in {{D|v3_x3_pos|.0f}} ({{D|v3_x3_sigpos|.0f}} significant); for the CNN the combination beat standard training in {{D|v3_x4_pos|.0f}} cells ({{D|v3_x4_sigpos|.0f}} significant) (both post hoc). "
+ "The CNN stayed below LightGBM. Detector-in-the-loop results should accompany annotation-centred ones.")
+KEYWORDS = "heartbeat classification; electrocardiogram; QRS detection; inter-patient evaluation; record-relative representation; robustness"
 DECLARATIONS = [
  ("Funding", "No funding was received for this work. [To be confirmed by the authors.]"),
  ("Competing interests", "The authors declare no competing interests. [To be confirmed by the authors.]"),
@@ -47,6 +44,15 @@ def _supp():
                          f"{v['annotation']['f1_sv']:.3f}", f"{v['xqrs']['f1_sv']:.3f}", f"{v['mean_f1_sv']:.3f}", f"{v['annotation']['se'][0]:.3f}", f"{v['annotation']['ppv'][2]:.3f}"])
         out.append(("DS1-only, record-grouped four-fold cross-validation of training recipes (standard CNN, one seed; DS2, SVDB and INCART untouched). cw: class-weight exponent; wd: weight decay; Se_N and PPV_V in annotation mode. LightGBM rows use the v1 recipe.",
                     ["Model / recipe", "cw", "wd", "dropout", "epochs", "window z-score", "F1_{SV} annotation", "F1_{SV} XQRS", "Mean", "Se_N", "PPV_V"], rows, [1.15, 0.4, 0.5, 0.6, 0.5, 0.55, 0.65, 0.55, 0.5, 0.45, 0.5]))
+    r3 = res.parent / "results_v3" if (res.parent / "results_v3").exists() else res / "v3"
+    if (r3 / "statistics.json").exists():
+        S3 = json.load(open(r3 / "statistics.json")); H = {"ds2": "DS2", "svdb": "SVDB", "incartdb": "INCART"}; Dn = {"xqrs": "XQRS", "pantompkins1985": "Pan–Tompkins", "hamilton2002": "Hamilton", "elgendi2010": "Elgendi*", "rodrigues2021": "Rodrigues*"}
+        def cell(ct, tag, db, d):
+            h = [x for x in S3 if x["ctype"] == ct and x["tag"] == tag and x["db"] == db and x["A"].split("@")[1] == d]
+            return f"{h[0]['estimate']:+.3f} [{h[0]['ci_lo']:+.3f}, {h[0]['ci_hi']:+.3f}] ({h[0]['p_holm']:.3f})" if h else "–"
+        rows = [[H[db] if d == "xqrs" else "", Dn[d], cell("H7_M_vs_DAT", "lgbm", db, d), cell("H7b_M_vs_standard", "lgbm", db, d), cell("H10_cnnM_vs_standard", "cnn", db, d), cell("X3_RJXTM_vs_DAT", "lgbm", db, d)] for db in H for d in Dn]
+        out.append(("Addendum v3, all database-detector cells: paired difference in end-to-end F1_{SV} with 95 % record-cluster bootstrap interval and Holm-adjusted p in parentheses. H7: LightGBM ROC+TM minus LightGBM DAT; H7b: LightGBM ROC+TM minus standard LightGBM; H10: CNN ROC+TM minus standard CNN (recipe of Section 4.9); last column (post hoc): LightGBM ROC+TM+J+X minus LightGBM DAT. Asterisks: unseen detectors.",
+                    ["Database", "Detector", "H7", "H7b", "H10", "post hoc"], rows, [0.7, 0.8, 1.25, 1.25, 1.25, 1.25]))
     dev = res / "deviations.md"
     if dev.exists():
         rows = []

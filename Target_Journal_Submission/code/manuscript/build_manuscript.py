@@ -39,6 +39,7 @@ class Ctx:
         from types import SimpleNamespace
         V2 = RES.parent / "results_v2" if (RES.parent / "results_v2").exists() else RES / "v2"; self.v2 = SimpleNamespace(M=jl(V2 / "metrics.json"), S=jl(V2 / "statistics.json"))
         LC = RES.parent / "results_lgbmctl" if (RES.parent / "results_lgbmctl").exists() else RES / "lgbm_controls"; self.lc = SimpleNamespace(M=jl(LC / "metrics.json"), S=jl(LC / "statistics.json"))
+        V3 = RES.parent / "results_v3" if (RES.parent / "results_v3").exists() else RES / "v3"; self.v3 = SimpleNamespace(M=jl(V3 / "metrics.json"), S=jl(V3 / "statistics.json"), CVL=jl(V3 / "dev_cv_lgbm.json"), CVC=jl(V3 / "dev_cv_cnn.json"), R=jl(V3 / "roc_offsets.json"), V=jl(V3 / "vfp_by_record.json"), W=jl(V3 / "posthoc_template_swap.json"))
         self.refs = {r["key"]: r for r in jl(RES / "citations" / "references_verified.json")}
         self.order: list[str] = []
         import derived; self.D = derived.compute(self)
@@ -73,10 +74,15 @@ def resolve(ctx: Ctx, spec: str) -> str:
     p = spec.split("|"); t = p[0]
     if t in ("M2", "S2"):                                             # same syntax as M / S, resolved from results_v2/ (post-hoc stronger-regularisation re-run)
         ctx, p[0] = ctx.v2, t[0]; spec = "|".join(p); t = p[0]
+    if t in ("M3", "S3"):                                             # same syntax as M / S, resolved from results_v3/ (v3 addendum: record-relative representation)
+        ctx, p[0] = ctx.v3, t[0]; spec = "|".join(p); t = p[0]
     if t in ("ML", "SL"):                                             # same syntax as M / S, resolved from results_lgbmctl/ (post-hoc LightGBM controls)
         ctx, p[0] = ctx.lc, t[0]; spec = "|".join(p); t = p[0]
     if t == "M":
         v = ctx.M[p[1]][p[2]][p[3]]; v = dotted(v, p[4]) if "." in p[4] else v[p[4]]; return fmt(v, p[5])
+    if t == "V3": return fmt(dotted(ctx.v3.V[p[1]][p[2]], p[3]), p[4])                 # {{V3|db|method|dotted.path|fmt}} results_v3/vfp_by_record.json
+    if t == "W3": return fmt(dotted(ctx.v3.W[f"{p[1]}|{p[2]}"], p[3]), p[4])                    # {{W3|db|arch|field|fmt}} results_v3/posthoc_template_swap.json (template-swap test)
+    if t == "R3": return fmt(ctx.v3.R[p[1]][p[2]][p[3]], p[4])                       # {{R3|db|detector|field|fmt}} results_v3/roc_offsets.json
     if t == "B": return fmt(ctx.B["per_record"][p[1]][p[2]], p[3])                       # {{B|record|field|fmt}} bbb_composition.json
     if t == "BT": return fmt(ctx.B["totals"][p[1]][p[2]], p[3])
     if t == "V": return fmt(dotted(ctx.V[p[1]][p[2]], p[3]), p[4])                     # {{V|db|method|dotted.path|fmt}} vfp_by_record.json
@@ -88,7 +94,7 @@ def resolve(ctx: Ctx, spec: str) -> str:
     if t == "N": return fmt(ctx.N[p[1]][p[2]][p[3]]["f1_sv"], p[4])
     if t == "S":
         ct, db, tag, mode, field, f = p[1:7]
-        side = "B" if ct.startswith(("C1", "S1")) else "A"                  # C1/S1 compare annotation (A) with a detector mode (B): the mode is on side B
+        side = "B" if ct.startswith(("C1", "S1", "H9")) else "A"                  # C1/S1 compare annotation (A) with a detector mode (B): the mode is on side B
         hits = [s for s in ctx.S if s["ctype"] == ct and s["db"] == db and s["tag"] == tag and s[side].split("@")[1] == mode]
         if len(hits) != 1: raise KeyError(f"statistic {spec}: {len(hits)} matches")
         s = hits[0]

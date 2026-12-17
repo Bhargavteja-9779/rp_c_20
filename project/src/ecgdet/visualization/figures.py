@@ -180,6 +180,38 @@ def fig_shift_arch(d: Path, P: dict, S: dict):
     if h: fig.legend(h, l, loc="lower center", ncol=2, fontsize=7, bbox_to_anchor=(0.5, -0.14))
     fig.tight_layout(); _save(fig, d, "fig11_shift_by_architecture_posthoc")
 
+
+V3_STYLE = {"v1:lgbm:base": ("Standard", C["grey"], "o"), "v1:lgbm:JX": ("DAT (J+X)", C["orange"], "s"), "v3:lgbm:ROCTM": ("ROC+TM (M)", C["blue"], "^"), "v3:lgbm:RJXTM": ("ROC+TM+J+X", C["green"], "D")}
+
+def fig_v3_modes(d: Path, M3: dict):
+    """LightGBM F1_SV per evaluation mode: standard, DAT, M = ROC+TM and M + DAT (v3 addendum). Bars: seed-mean point estimate; error bars: 95 % record-cluster bootstrap."""
+    fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.7), sharey=False); keys = list(V3_STYLE); w = 0.2
+    for ax, db in zip(axs, ["ds2", "svdb", "incartdb"]):
+        for k, key in enumerate(keys):
+            lab, col, _ = V3_STYLE[key]; xs, ys, lo, hi = [], [], [], []
+            for i, m in enumerate(MODES):
+                e = M3.get(db, {}).get(key, {}).get(m)
+                if e: xs.append(i + (k - 1.5) * w); ys.append(e["f1_sv_mean"]); lo.append(e["f1_sv_mean"] - e["f1_sv_ci95"][0]); hi.append(e["f1_sv_ci95"][1] - e["f1_sv_mean"])
+            ax.bar(xs, ys, width=w * 0.92, color=col, label=lab, edgecolor="white", linewidth=0.6); ax.errorbar(xs, ys, yerr=[lo, hi], fmt="none", ecolor=INK, elinewidth=0.6, capsize=1.2)
+        ax.set_xticks(range(len(MODES))); ax.set_xticklabels([MODE_LABEL[m] for m in MODES], rotation=40, ha="right"); ax.set_title(DB_LABEL[db], pad=14); ax.set_ylim(0, 1.0)
+    axs[0].set_ylabel("End-to-end F1$_{SV}$ (LightGBM)"); h, l = axs[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=4, fontsize=7.5, bbox_to_anchor=(0.5, 1.05))
+    fig.text(0.99, -0.02, "* detector never used to build training offset / false-alarm pools. Error bars: 95% record-cluster bootstrap interval.", ha="right", fontsize=6.3, color="#555555")
+    fig.tight_layout(); _save(fig, d, "fig13_v3_lgbm_modes")
+
+def fig_v3_roc(d: Path, R: dict):
+    """Systematic offset of each detector, per record, before and after record-level offset calibration (ROC)."""
+    dets = ["xqrs", "pantompkins1985", "hamilton2002", "elgendi2010", "rodrigues2021"]; fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.6), sharey=True)
+    for ax, db in zip(axs, ["ds2", "svdb", "incartdb"]):
+        for i, det in enumerate(dets):
+            e = R[db][det]
+            for off, key, col in ((-0.17, "record_offsets_raw", C["grey"]), (0.17, "record_offsets_roc", C["blue"])):
+                v = np.array(e[key]); ax.scatter(i + off + np.linspace(-0.06, 0.06, len(v)), v, s=4, color=col, alpha=0.55, linewidths=0)
+                ax.hlines(np.median(v), i + off - 0.13, i + off + 0.13, color=INK, linewidth=1.0)
+        ax.axhline(0, color=INK, linewidth=0.6); ax.set_xticks(range(len(dets))); ax.set_xticklabels([MODE_LABEL[m] for m in dets], rotation=40, ha="right"); ax.set_title(DB_LABEL[db])
+    axs[0].set_ylabel("Record-level mean offset,\ndetector - annotation (samples)")
+    fig.legend([Line2D([0], [0], marker="o", color="w", markerfacecolor=C["grey"], markersize=4), Line2D([0], [0], marker="o", color="w", markerfacecolor=C["blue"], markersize=4)], ["Raw detector output", "After ROC"], loc="upper center", ncol=2, fontsize=7.5, bbox_to_anchor=(0.5, 1.06))
+    fig.tight_layout(); _save(fig, d, "fig14_v3_roc_offsets")
+
 def make_figures(cfg: dict, fig_dir: Path | None = None):
     _style(); res = Path(cfg["paths"]["results"]); d = fig_dir or (res.parent / "figures" if cfg["mode"] == "full" else res / "figures")
     M, ST, N, S, A, E = (_load(res, f) for f in ["metrics.json", "statistics.json", "noise_robustness.json", "shift_curves.json", "audit/audit.json", "efficiency.json"])
@@ -195,4 +227,8 @@ def make_figures(cfg: dict, fig_dir: Path | None = None):
     P = _load(res, "posthoc_results.json")
     if P and M and P.get("fusion"): fig_fusion(d, M, P)
     if P and S and P.get("shift"): fig_shift_arch(d, P, S)
+    r3 = res.parent / "results_v3"                                                         # v3 addendum figures (results_v3/ in the project layout)
+    M3, R3 = (_load(r3, f) for f in ("metrics.json", "roc_offsets.json"))
+    if M3: fig_v3_modes(d, M3)
+    if R3: fig_v3_roc(d, R3)
     return d
