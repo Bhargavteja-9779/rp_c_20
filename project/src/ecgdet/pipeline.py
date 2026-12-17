@@ -30,7 +30,7 @@ def _sets(cfg):
             "svdb": [get_record("svdb", r, cfg) for r in records_for("svdb", cfg)],
             "incartdb": [get_record("incartdb", r, cfg) for r in records_for("incartdb", cfg)]}
     seen = cfg["detectors"]["seen"]
-    ptr = TrainPool(train, seen, cfg); pva = TrainPool(val, seen, cfg, offset_pools=ptr.offset_pools)
+    ptr = TrainPool(train, seen, cfg); pva = TrainPool(val, seen, cfg, offset_pools=ptr.offset_pools, offset_pools_roc=ptr.offset_pools_roc)
     _G["sets"] = dict(train_ids=tr_ids, val_ids=va_ids, test=test, ptr=ptr, pva=pva)
     return _G["sets"]
 

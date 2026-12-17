@@ -8,6 +8,14 @@ def build_tasks(cfg: dict) -> list[dict]:
         for v in ("U", "CA", "DIL"):
             for s in abl: T.append(dict(id=f"lgbm_{v}_s{s}", kind="lgbm", arch="lgbm", variant=v, seed=s, tta=False, noise=False, shift=False))
         return T
+    if cfg["mode"] == "v3":                                                    # record-relative representation; M = ROCTM selected on DS1-only CV (experiments/PREREGISTRATION_ADDENDUM_v3.md; results_v3/dev_cv_lgbm.json)
+        def add3(arch, variant, seeds, tta):
+            for s in seeds: T.append(dict(id=f"{arch}_{variant}_s{s}", kind="torch" if arch == "cnn" else "lgbm", arch=arch, variant=variant, seed=s, tta=tta, noise=False, shift=False))
+        add3("lgbm", "ROCTM", main, False)
+        for v in ("ROC", "TM", "RJXTM"): add3("lgbm", v, abl, False)           # leave-one-component-out ablations (+ M with detector-aware training added)
+        add3("cnn", "ROCTM", main, True)
+        for v in ("ROC", "TM"): add3("cnn", v, abl, True)
+        return T
     if cfg["mode"] == "v2":                                                    # post-hoc stronger-baseline analysis: neural arms only, no noise / shift curves, no ResNet
         def add2(arch, variant, seeds):
             for s in seeds: T.append(dict(id=f"{arch}_{variant}_s{s}", kind="torch", arch=arch, variant=variant, seed=s, tta=True, noise=False, shift=False))
