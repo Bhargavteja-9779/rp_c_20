@@ -1,0 +1,770 @@
+{
+ "C01": {
+  "query": "conformal prediction ECG arrhythmia classification uncertainty",
+  "count": 473,
+  "top": [
+   {
+    "title": "Conformal reliability assessment of PPG-based ICU arrhythmia classification under class imbalance and patient heterogeneity",
+    "year": 2026,
+    "cites": 2,
+    "doi": "https://doi.org/10.1088/1361-6579/ae92e8",
+    "venue": "Physiological Measurement"
+   },
+   {
+    "title": "Explainable AI (XAI) for Arrhythmia Detection in ECG",
+    "year": 2025,
+    "cites": 2,
+    "doi": null,
+    "venue": "University of Twente Research Information"
+   },
+   {
+    "title": "Deep Learning for ECG Analysis: Benchmarks and Insights from PTB-XL",
+    "year": 2020,
+    "cites": 867,
+    "doi": "https://doi.org/10.1109/jbhi.2020.3022989",
+    "venue": "IEEE Journal of Biomedical and Health Informatics"
+   },
+   {
+    "title": "ECG Heartbeat Classification Under Dataset Shift",
+    "year": 2022,
+    "cites": 2,
+    "doi": "https://doi.org/10.32604/jimh.2022.036624",
+    "venue": "Journal of Intelligent Medicine and Healthcare"
+   },
+   {
+    "title": "PhysioBridge: Physiology-Constrained Self-Supervised Foundation Model for Cross-Device ECG\u2013PPG Learning with Conformal Risk Control",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1145/3797491.3797535",
+    "venue": "International Conference on Computing and Emerging Sciences"
+   },
+   {
+    "title": "An interpretable ECG-based approach for detecting hemodynamically significant arrhythmias using lightweight machine learning models",
+    "year": 2025,
+    "cites": 4,
+    "doi": "https://doi.org/10.15587/1729-4061.2025.340493",
+    "venue": "Eastern-European Journal of Enterprise Technologies"
+   }
+  ]
+ },
+ "C02": {
+  "query": "conformal prediction wearable sensor activity recognition subject shift coverage",
+  "count": 1626,
+  "top": [
+   {
+    "title": "Efficient uncertainty aware human activity recognition on microcontrollers using hyperdimensional computing and conformal prediction",
+    "year": 2026,
+    "cites": 1,
+    "doi": "https://doi.org/10.1038/s41598-026-57375-8",
+    "venue": "Scientific Reports"
+   },
+   {
+    "title": "A Survey on Multimodal Wearable Sensor-Based Human Action Recognition",
+    "year": 2026,
+    "cites": 73,
+    "doi": "https://doi.org/10.1109/jiot.2026.3716688",
+    "venue": "IEEE Internet of Things Journal"
+   },
+   {
+    "title": "MoPFormer: Motion-Primitive Transformer for Wearable-Sensor Activity Recognition",
+    "year": 2025,
+    "cites": 16,
+    "doi": "https://doi.org/10.52202/085713-1313",
+    "venue": "neural information processing systems"
+   },
+   {
+    "title": "Novel Wearable HD-EMG Sensor With Shift-Robust Gesture Recognition Using Deep Learning",
+    "year": 2023,
+    "cites": 68,
+    "doi": "https://doi.org/10.1109/tbcas.2023.3314053",
+    "venue": "IEEE Transactions on Biomedical Circuits and Systems"
+   },
+   {
+    "title": "Wearable Sensors for Respiration Monitoring: A Review",
+    "year": 2023,
+    "cites": 185,
+    "doi": "https://doi.org/10.3390/s23177518",
+    "venue": "Sensors"
+   },
+   {
+    "title": "Person-Based Conformal Calibration of Heart Rate Prediction Intervals from Wrist Photoplethysmography Across Wearers and Activities",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.48550/arxiv.2612.08719",
+    "venue": "arXiv"
+   }
+  ]
+ },
+ "C03": {
+  "query": "cross-database generalization ECG beat classification inter-patient MIT-BIH INCART",
+  "count": 171,
+  "top": [
+   {
+    "title": "A hierarchical deep learning framework for inter-patient cardiac arrhythmia classification with class imbalance handling",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1038/s41598-026-72902-3",
+    "venue": "Scientific Reports"
+   },
+   {
+    "title": "A SE-attention-guided multi-scale sequential model for multi-beat sequence ECG classification",
+    "year": 2026,
+    "cites": 1,
+    "doi": "https://doi.org/10.1016/j.bspc.2026.110581",
+    "venue": "Biomedical Signal Processing and Control"
+   },
+   {
+    "title": "A deep hybrid CNN\u2013BiGRU model for inter-patient ECG beat classification",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.18488/76.v13i4.5202",
+    "venue": "Review of Computer Engineering Research"
+   },
+   {
+    "title": "Advances in machine and deep learning for ECG beat classification: a systematic review",
+    "year": 2025,
+    "cites": 46,
+    "doi": "https://doi.org/10.3389/fdgth.2025.1649923",
+    "venue": "Frontiers in Digital Health"
+   },
+   {
+    "title": "Deep Learning-Based ECG Arrhythmia Classification: A Systematic Review",
+    "year": 2023,
+    "cites": 320,
+    "doi": "https://doi.org/10.3390/app13084964",
+    "venue": "Applied Sciences"
+   },
+   {
+    "title": "HAT \u2010 ECG: Hybrid autoencoder\u2010transformer architecture for ECG arrhythmia classification",
+    "year": 2026,
+    "cites": 2,
+    "doi": "https://doi.org/10.14814/phy2.70990",
+    "venue": "Physiological Reports"
+   }
+  ]
+ },
+ "C04": {
+  "query": "cross-dataset generalization network intrusion detection feature harmonization",
+  "count": 1780,
+  "top": [
+   {
+    "title": "SHAP-Guided Feature Selection for Cross-Dataset Generalization in Network Intrusion Detection Systems",
+    "year": 2026,
+    "cites": 8,
+    "doi": "https://doi.org/10.1109/access.2026.3703481",
+    "venue": "IEEE Access"
+   },
+   {
+    "title": "A cross-dataset harmonized intrusion detection framework with statistically validated multi-model learning",
+    "year": 2026,
+    "cites": 9,
+    "doi": "https://doi.org/10.1371/journal.pone.0346982",
+    "venue": "PLoS ONE"
+   },
+   {
+    "title": "Bidirectional Cross-Dataset Generalization and Label-Efficient Adaptation for 5G Network Intrusion Detection",
+    "year": 2026,
+    "cites": 1,
+    "doi": "https://doi.org/10.5281/zenodo.21678600",
+    "venue": "Wadi Alshatti University Journal of Pure and Applied Sciences"
+   },
+   {
+    "title": "AMoE-IDS: An Adaptive Mixture-of-Experts Framework for Cross-Dataset Intrusion Detection",
+    "year": 2026,
+    "cites": 1,
+    "doi": "https://doi.org/10.15837/ijccc.2026.4.7480",
+    "venue": "International Journal of Computers Communications & Control"
+   },
+   {
+    "title": "A rule-based label harmonization framework for cross-dataset IoT intrusion detection",
+    "year": 2026,
+    "cites": 9,
+    "doi": "https://doi.org/10.1016/j.iot.2026.102030",
+    "venue": "Internet of Things"
+   },
+   {
+    "title": "Cross-Dataset Temporal and Semantic Generalization of Intrusion Detection Models for the Future Internet",
+    "year": 2026,
+    "cites": 19,
+    "doi": "https://doi.org/10.3390/fi18040194",
+    "venue": "Future Internet"
+   }
+  ]
+ },
+ "C05": {
+  "query": "duplicate samples data leakage intrusion detection dataset CICIDS2017 evaluation flaws",
+  "count": 129,
+  "top": [
+   {
+    "title": "Explainable Zero-Day Intrusion Detection Using SHAP-Enhanced Deep Learning on the CICIDS2017 Dataset",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.5281/zenodo.20734347",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)"
+   },
+   {
+    "title": "A Leakage-Controlled Evaluation Protocol for Machine-Learning Intrusion Detection on the TON_IoT Network Dataset",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.71426/jcdt.v2.i2.pp207-215",
+    "venue": "Journal of Computing and Data Technology"
+   },
+   {
+    "title": "Confirmatory evaluation of compact feature subsets for IoT intrusion detection with data leakage controls on CICIoT2023 and replication on CICIoMT2024",
+    "year": 2026,
+    "cites": 2,
+    "doi": "https://doi.org/10.1007/s43926-026-00582-6",
+    "venue": "Discover Internet of Things"
+   },
+   {
+    "title": "A dataset-centric review of IoT and IIoT intrusion detection: realism, evaluation biases, and future research directions",
+    "year": 2026,
+    "cites": 15,
+    "doi": "https://doi.org/10.3389/fdata.2026.1878260",
+    "venue": "Frontiers in Big Data"
+   },
+   {
+    "title": "A Stacking Ensemble with Heterogeneous Base Classifiers for DDoS and Multi-Class Network Attack Detection on the CICIDS2017 Dataset",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.54536/ajaset.v10i3.8373",
+    "venue": "American Journal of Agricultural Science Engineering and Technology"
+   },
+   {
+    "title": "AutoML for Network-Based Intrusion Detection: Evaluation Practice, Dataset Quality, and Deployment Constraints",
+    "year": 2026,
+    "cites": 3,
+    "doi": "https://doi.org/10.3390/fi18080383",
+    "venue": "Future Internet"
+   }
+  ]
+ },
+ "C06": {
+  "query": "early dropout prediction OULAD leakage temporal evaluation fairness",
+  "count": 123,
+  "top": [
+   {
+    "title": "PLEP: A Personalized Learning Platform with Leakage-Controlled Early Risk Prediction on OULAD",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.5281/zenodo.24833428",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)"
+   },
+   {
+    "title": "Calibrated early-warning models with fairness auditing and selective prediction for course withdrawal risk: Evidence from OULAD",
+    "year": 2026,
+    "cites": 10,
+    "doi": "https://doi.org/10.1371/journal.pone.0352867",
+    "venue": "PLoS ONE"
+   },
+   {
+    "title": "Cross-Presentation Generalization and Deployment Reliability in Early Academic Risk Prediction: A Time-Forward Evaluation on OULAD",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.3390/app162412264",
+    "venue": "Applied Sciences"
+   },
+   {
+    "title": "A Unified Survival Benchmark for Temporal Dropout Risk Prediction in Learning Analytics",
+    "year": 2026,
+    "cites": 4,
+    "doi": "https://doi.org/10.21203/rs.3.rs-10281741/v1",
+    "venue": "Research Square"
+   },
+   {
+    "title": "Leakage-Free, Explainable and Fairness-Aware Early Prediction of At-Risk Students: A Temporal Validation Study on the Open University Learning Analytics Dataset",
+    "year": 2026,
+    "cites": 1,
+    "doi": "https://doi.org/10.65138/ijris.2026.v4i11.386",
+    "venue": "International Journal of Research in Interdisciplinary Studies"
+   },
+   {
+    "title": "How early is early enough? Temporal sensitivity analysis of dropout prediction across course timelines using clickstream data",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.31893/tech.2026019",
+    "venue": "NexusTech"
+   }
+  ]
+ },
+ "C07": {
+  "query": "time series anomaly detection point adjustment evaluation flaw benchmark",
+  "count": 6574,
+  "top": [
+   {
+    "title": "Current Time Series Anomaly Detection Benchmarks are Flawed and are Creating the Illusion of Progress",
+    "year": 2021,
+    "cites": 551,
+    "doi": "https://doi.org/10.1109/tkde.2021.3112126",
+    "venue": "IEEE Transactions on Knowledge and Data Engineering"
+   },
+   {
+    "title": "Time-Series Anomaly Detection: Benchmark Flaws, Evaluation Metrics and Strong Baselines",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.63090/eijdsml/3139.7344.0016",
+    "venue": "Eduschool International Journal of Data Science and Machine learning (EIJDSML)"
+   },
+   {
+    "title": "Multivariate Time Series Anomaly Detection: Fancy Algorithms and Flawed Evaluation Methodology",
+    "year": 2024,
+    "cites": 26,
+    "doi": "https://doi.org/10.1007/978-3-031-68031-1_1",
+    "venue": "Lecture notes in computer science"
+   },
+   {
+    "title": "Towards a Rigorous Evaluation of Time-Series Anomaly Detection",
+    "year": 2022,
+    "cites": 479,
+    "doi": "https://doi.org/10.1609/aaai.v36i7.20680",
+    "venue": "Proceedings of the AAAI Conference on Artificial Intelligence"
+   },
+   {
+    "title": "The Elephant in the Room: Towards A Reliable Time-Series Anomaly Detection Benchmark",
+    "year": 2024,
+    "cites": 290,
+    "doi": "https://doi.org/10.52202/079017-3437",
+    "venue": "neural information processing systems"
+   },
+   {
+    "title": "PATE: Proximity-Aware Time Series Anomaly Evaluation",
+    "year": 2024,
+    "cites": 44,
+    "doi": "https://doi.org/10.1145/3637528.3671971",
+    "venue": "ACM SIGKDD Conference on Knowledge Discovery and Data Mining (KDD)"
+   }
+  ]
+ },
+ "C08": {
+  "query": "EEG motor imagery cross-subject Euclidean alignment generalization",
+  "count": 680,
+  "top": [
+   {
+    "title": "MI-DGHCL: Motor imagery EEG domain generalization via hyperbolic contrastive learning",
+    "year": 2026,
+    "cites": 6,
+    "doi": "https://doi.org/10.1016/j.eswa.2026.131477",
+    "venue": "Expert Systems with Applications"
+   },
+   {
+    "title": "EEG-DG: A Multi-Source Domain Generalization Framework for Motor Imagery EEG Classification",
+    "year": 2024,
+    "cites": 78,
+    "doi": "https://doi.org/10.1109/jbhi.2024.3431230",
+    "venue": "IEEE Journal of Biomedical and Health Informatics"
+   },
+   {
+    "title": "Improving Subject-Independent EEG Motor Imagery Classification Using Deep Learning and Geometric Methods",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1109/icidea71740.2026.11818417",
+    "venue": "IEEE International Conference on Industrial Electronics: Developments & Applications (ICIDeA)"
+   },
+   {
+    "title": "Causal rest-referenced alignment with bounded updates for cross-subject motor-imagery EEG decoding",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.2139/ssrn.7493370",
+    "venue": "SSRN Electronic Journal"
+   },
+   {
+    "title": "Improving Generalization of CNN-Based Motor-Imagery EEG Decoders via Dynamic Convolutions",
+    "year": 2023,
+    "cites": 34,
+    "doi": "https://doi.org/10.1109/tnsre.2023.3265304",
+    "venue": "IEEE Transactions on Neural Systems and Rehabilitation Engineering"
+   },
+   {
+    "title": "Deep Learning Approaches for EEG-Motor Imagery-Based BCIs: Current Models, Generalization Challenges, and Emerging Trends",
+    "year": 2025,
+    "cites": 45,
+    "doi": "https://doi.org/10.1109/access.2025.3604528",
+    "venue": "IEEE Access"
+   }
+  ]
+ },
+ "C09": {
+  "query": "cross-project defect prediction time-aware evaluation leakage",
+  "count": 10847,
+  "top": [
+   {
+    "title": "Target-Aware Data Augmentation (TADA) for Cross-Project Defect Prediction",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1145/3872431",
+    "venue": "ACM Transactions on Software Engineering and Methodology"
+   },
+   {
+    "title": "Multi-stage Dynamic Selection for Cross-Project Defect Prediction",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1109/ijcnn69854.2026.11729596",
+    "venue": "International Joint Conference on Neural Networks (IJCNN)"
+   },
+   {
+    "title": "Leakage-Aware Hyperparameter Optimization for Software Defect Prediction Using Harris Hawks Optimization",
+    "year": 2027,
+    "cites": 0,
+    "doi": "https://doi.org/10.32604/cmc.2026.089536",
+    "venue": "Computers, Materials & Continua"
+   },
+   {
+    "title": "ROBUSTNESS OF CROSS-PROJECT DEFECT PREDICTION TO MISSING AND NOISY SOFTWARE METRICS",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.5281/zenodo.23363669",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)"
+   },
+   {
+    "title": "OTOMO: Outlier-Conscious Transfer-Oriented Minority Oversampling for cross-project defect prediction",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.3389/fcomp.2026.1915086",
+    "venue": "Frontiers in Computer Science"
+   },
+   {
+    "title": "WHEN THRESHOLDS DO NOT TRANSFER: DECISION-THRESHOLD PORTABILITY IN CROSS-PROJECT DEFECT PREDICTION",
+    "year": 2025,
+    "cites": 0,
+    "doi": "https://doi.org/10.5281/zenodo.23363170",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)"
+   }
+  ]
+ },
+ "C10": {
+  "query": "phishing URL detection data leakage duplicate domains evaluation",
+  "count": 998,
+  "top": [
+   {
+    "title": "Evaluating Learned Deferral for Phishing Url Detection on Unseen Domains",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.21203/rs.3.rs-12054013/v1",
+    "venue": "Research Square"
+   },
+   {
+    "title": "A Comprehensive Review of AI-Based Phishing Detection: From URL and Email Analysis to Dataset Quality and Model Generalization",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.22214/ijraset.2026.85859",
+    "venue": "International Journal for Research in Applied Science and Engineering Technology"
+   },
+   {
+    "title": "A Robust Phishing URL Detection Using Enhanced Lexical Features and Comparative Machine Learning Models",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.30871/jaic.v10i5.14070",
+    "venue": "Journal of Applied Informatics and Computing"
+   },
+   {
+    "title": "Phishing Website Detection Using Machine Learning",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.5281/zenodo.24739897",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)"
+   },
+   {
+    "title": "Domain-Holdout Evaluation of Machine-Learning Models for Phishing URL Classification",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.5281/zenodo.23657213",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)"
+   },
+   {
+    "title": "PHISHING DETECTION USING URL ANALYSIS",
+    "year": 2025,
+    "cites": 0,
+    "doi": "https://doi.org/10.56726/irjmets86180",
+    "venue": "International Research Journal of Modernization in Engineering Technology and Science"
+   }
+  ]
+ },
+ "C11": {
+  "query": "TabPFN gradient boosting clinical tabular distribution shift site",
+  "count": 130,
+  "top": [
+   {
+    "title": "TabPFN-2.5: Advancing the State of the Art in Tabular Foundation Models",
+    "year": 2025,
+    "cites": 314,
+    "doi": "https://doi.org/10.48550/arxiv.2511.08667",
+    "venue": "arXiv"
+   },
+   {
+    "title": "TabPFN-3: Technical Report",
+    "year": 2026,
+    "cites": 204,
+    "doi": "https://doi.org/10.48550/arxiv.2605.13986",
+    "venue": "arXiv"
+   },
+   {
+    "title": "QDMAC: Query-Distribution Mask-Aligned Context for TabPFN",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.20944/preprints202612.0277.v1",
+    "venue": "Preprints.org"
+   },
+   {
+    "title": "Predictive Performance and Conformal Reliability of TabPFN Under Controlled Feature-Distribution and Missingness-Mechanism Shift",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.5281/zenodo.24052840",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)"
+   },
+   {
+    "title": "TabPFN as a Clinical Prediction Tool: A Multi-Dimensional Benchmark Across 15 Clinical Datasets",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.34133/icomputing.1850",
+    "venue": "Intelligent Computing"
+   },
+   {
+    "title": "Established machine learning matches tabular foundation models in clinical predictions",
+    "year": 2026,
+    "cites": 11,
+    "doi": "https://doi.org/10.1186/s12911-026-03654-3",
+    "venue": "BMC Medical Informatics and Decision Making"
+   }
+  ]
+ },
+ "C12": {
+  "query": "cross-dataset human activity recognition accelerometer sensor placement generalization",
+  "count": 2896,
+  "top": [
+   {
+    "title": "A benchmark for domain adaptation and generalization in smartphone-based human activity recognition",
+    "year": 2024,
+    "cites": 64,
+    "doi": "https://doi.org/10.1038/s41597-024-03951-4",
+    "venue": "Scientific Data"
+   },
+   {
+    "title": "HARTH: A Human Activity Recognition Dataset for Machine Learning",
+    "year": 2021,
+    "cites": 200,
+    "doi": "https://doi.org/10.3390/s21237853",
+    "venue": "Sensors"
+   },
+   {
+    "title": "Deep Learning in Human Activity Recognition with Wearable Sensors: A Review on Advances",
+    "year": 2022,
+    "cites": 904,
+    "doi": "https://doi.org/10.3390/s22041476",
+    "venue": "Sensors"
+   },
+   {
+    "title": "Optimal Sensor Placement and Multimodal Fusion for Human Activity Recognition in Agricultural Tasks",
+    "year": 2024,
+    "cites": 19,
+    "doi": "https://doi.org/10.3390/app14188520",
+    "venue": "Applied Sciences"
+   },
+   {
+    "title": "Self-supervised Learning for Accelerometer-based Human Activity Recognition: A Survey",
+    "year": 2024,
+    "cites": 46,
+    "doi": "https://doi.org/10.1145/3699767",
+    "venue": "Proceedings of the ACM on Interactive Mobile Wearable and Ubiquitous Technologies"
+   },
+   {
+    "title": "Wearable Sensor-Based Human Activity Recognition in the Smart Healthcare System",
+    "year": 2022,
+    "cites": 234,
+    "doi": "https://doi.org/10.1155/2022/1391906",
+    "venue": "Computational Intelligence and Neuroscience"
+   }
+  ]
+ },
+ "C13": {
+  "query": "remaining useful life prediction conformal prediction intervals coverage",
+  "count": 8923,
+  "top": [
+   {
+    "title": "Similarity-calibrated conformal prediction: data-free coverage guarantees for remaining-useful-life intervals under operating-regime transfer",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1016/j.ress.2026.113634",
+    "venue": "Reliability Engineering & System Safety"
+   },
+   {
+    "title": "Uncertainty-Aware Bearing Remaining Useful Life Prediction Based on Conformal Prediction",
+    "year": 2026,
+    "cites": 5,
+    "doi": "https://doi.org/10.36001/phme.2026.v9i1.4902",
+    "venue": "PHM Society European Conference"
+   },
+   {
+    "title": "Conformal Prediction Intervals for Remaining Useful Lifetime Estimation",
+    "year": 2023,
+    "cites": 69,
+    "doi": "https://doi.org/10.36001/ijphm.2023.v14i2.3417",
+    "venue": "International Journal of Prognostics and Health Management"
+   },
+   {
+    "title": "Calibrated but not safe: Conformal prediction intervals for turbofan remaining useful life near end of life and under operating shift",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.55529/jaimlnn.62.106.119",
+    "venue": "Journal of Artificial Intelligence Machine Learning and Neural Network"
+   },
+   {
+    "title": "Coverage of deep remaining useful life prediction intervals under C MAPSS cross subset transfer",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.48313/uda.v3i4.116",
+    "venue": "Uncertainty Discourse and Applications"
+   },
+   {
+    "title": "CRULP: Reliable RUL Estimation Inspired by Conformal Prediction",
+    "year": 2024,
+    "cites": 93,
+    "doi": "https://doi.org/10.1109/tim.2024.3522678",
+    "venue": "IEEE Transactions on Instrumentation and Measurement"
+   }
+  ]
+ },
+ "C14": {
+  "query": "credit scoring concept drift calibration temporal validation",
+  "count": 5914,
+  "top": [
+   {
+    "title": "Fair and Explainable Credit-Scoring under Concept Drift: Adaptive Explanation Frameworks for Evolving Populations",
+    "year": 2025,
+    "cites": 16,
+    "doi": "https://doi.org/10.48550/arxiv.2511.03807",
+    "venue": "arXiv"
+   },
+   {
+    "title": "Credit Scoring with Drift Adaptation Using Local Regions of Competence",
+    "year": 2022,
+    "cites": 22,
+    "doi": "https://doi.org/10.1007/s43069-022-00177-1",
+    "venue": "Operations Research Forum"
+   },
+   {
+    "title": "Causal-Temporal Graph Contrastive Learning for Robust Credit Card Fraud Detection under Concept Drift and Label Scarcity",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.25258/ijddt.16.60s.57",
+    "venue": "International Journal of Drug Delivery Technology"
+   },
+   {
+    "title": "creditratingsystem: Offline Credit Risk Modelling, Calibration and Validation",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.32614/cran.package.creditratingsystem",
+    "venue": null
+   },
+   {
+    "title": "Learning Under Concept Drift for Regression\u2014A Systematic Literature Review",
+    "year": 2022,
+    "cites": 93,
+    "doi": "https://doi.org/10.1109/access.2022.3169785",
+    "venue": "IEEE Access"
+   },
+   {
+    "title": "Temporal-Risk Calibration Framework for Adaptive Early Customer Churn Prediction under Behavioural Drift",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.65521/ijacte.v15i2.4822",
+    "venue": "International Journal on Advanced Computer Theory and Engineering"
+   }
+  ]
+ },
+ "C15": {
+  "query": "patient-level cluster bootstrap confidence intervals ECG classifier evaluation",
+  "count": 890,
+  "top": [
+   {
+    "title": "Deep Learning for ECG Analysis: Benchmarks and Insights from PTB-XL",
+    "year": 2020,
+    "cites": 867,
+    "doi": "https://doi.org/10.1109/jbhi.2020.3022989",
+    "venue": "IEEE Journal of Biomedical and Health Informatics"
+   },
+   {
+    "title": "A Patient-Label-Budgeted Evaluation of Confidence-Gated Self-Training with Feature-Based Logistic Regression for Multi-Label PTB-XL ECG Classification",
+    "year": 2026,
+    "cites": 0,
+    "doi": null,
+    "venue": "Knowbase: International Journal of Knowledge in Database"
+   },
+   {
+    "title": "Patient and database shift in lightweight ECG arrhythmia classification: a controlled evaluation of noise, quantization, and embedded inference",
+    "year": 2026,
+    "cites": 1,
+    "doi": "https://doi.org/10.1088/1873-4030/aeb4bc",
+    "venue": "Medical Engineering & Physics"
+   },
+   {
+    "title": "Machine Learning Framework for Classifying and Predicting Depressive Behavior Based on PPG and ECG Feature Extraction",
+    "year": 2024,
+    "cites": 11,
+    "doi": "https://doi.org/10.3390/app14188312",
+    "venue": "Applied Sciences"
+   },
+   {
+    "title": "Empirical investigation of multi-source cross-validation in clinical ECG classification",
+    "year": 2024,
+    "cites": 76,
+    "doi": "https://doi.org/10.1016/j.compbiomed.2024.109271",
+    "venue": "Computers in Biology and Medicine"
+   },
+   {
+    "title": "Position: Evaluation of ECG Representations Must Be Fixed",
+    "year": 2026,
+    "cites": 3,
+    "doi": "https://doi.org/10.48550/arxiv.2602.17531",
+    "venue": "International Conference on Machine Learning"
+   }
+  ]
+ },
+ "C16": {
+  "query": "group-aware conformal prediction clustered data patient-level coverage",
+  "count": 4356,
+  "top": [
+   {
+    "title": "A hierarchical conformal framework for uncertainty-aware length of stay prediction in multi-hospital settings",
+    "year": 2026,
+    "cites": 10,
+    "doi": "https://doi.org/10.1038/s41598-026-37450-w",
+    "venue": "Scientific Reports"
+   },
+   {
+    "title": "Conformal Classification with Equalized Coverage for Adaptively Selected Groups",
+    "year": 2024,
+    "cites": 23,
+    "doi": "https://doi.org/10.52202/079017-3454",
+    "venue": "neural information processing systems"
+   },
+   {
+    "title": "Utility-Directed Conformal Prediction: A Decision-Aware Framework for Actionable Uncertainty Quantification",
+    "year": 2025,
+    "cites": 35,
+    "doi": "https://doi.org/10.48550/arxiv.2410.01767",
+    "venue": "International Conference on Learning Representations"
+   },
+   {
+    "title": "Self-Organized Conformal Prediction: Reducing Regional Coverage Gaps with Unsupervised Group Discovery",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.48550/arxiv.2606.29403",
+    "venue": "arXiv"
+   },
+   {
+    "title": "Conformal Prediction with Paraphrase-Aware Scoring for LLM Uncertainty Quantification",
+    "year": 2026,
+    "cites": 2,
+    "doi": "https://doi.org/10.48550/arxiv.2610.04239",
+    "venue": "arXiv"
+   },
+   {
+    "title": "CONReg: Uncertainty-Aware Medical Image Registration Using Conformal Prediction",
+    "year": 2026,
+    "cites": 7,
+    "doi": "https://doi.org/10.1007/s10278-026-01878-3",
+    "venue": "Journal of Imaging Informatics in Medicine"
+   }
+  ]
+ }
+}

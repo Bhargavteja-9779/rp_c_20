@@ -1,0 +1,18 @@
+# Review round 3 — statistics and leakage
+
+**Brief.** Look for leakage, pseudo-replication, multiplicity problems, over-interpreted p-values and seed selection after the fact.
+
+| # | Severity | Finding | Action taken | Status |
+|---|---|---|---|---|
+| 3.1 | Major | With 21 DS2 records, single records could drive conclusions. | Post-hoc leave-one-record-out jackknife of the headline comparisons (`results/jackknife.json`, `results/v2/jackknife.json`; Section 4.8). LightGBM gap 6/6 and LightGBM DAT gain 6/6 sign-stable; CNN DAT gain in F1_V and F1_SV 6/6; the CNN's own detector gap 4/6 (consistent with ≈ 0). | Closed. |
+| 3.2 | Major | Non-significance was sometimes written as equivalence ("statistically indistinguishable", "no difference"). | Replaced by interval limits and "not significant" wording; Methods state "non-significance is never interpreted as equivalence"; the three-seed ablation and control comparisons are called under-powered. A further occurrence (DIL vs DAT) was found and fixed in the final pass. | Closed. |
+| 3.3 | Moderate | Holm resolution: bootstrap p-values cannot go below ≈ 1/2001, so Holm-adjusted values in families of up to 20 comparisons are coarse; the ablation family size had been misstated. | Family size corrected (20 per database); the floor is stated in Methods and in the Table 4 caption. | Closed. |
+| 3.4 | Moderate | Table 6 mixes five-seed (standard, DAT) and three-seed (ablations) rows; the paired tests use only common seeds. | Caption and Figure 6 caption state it. | Closed. |
+| 3.5 | Moderate (final pass) | The Wilcoxon column in Table 4 sometimes disagrees in direction with ΔF1_SV (e.g. SVDB with XQRS: ΔF1_SV −0.014 but r_rb −0.52). Cause: the test uses the per-record **overall** beat-level error (dominated by class N), not F1_SV. | Methods and the Table 4 caption now define the outcome and the sign convention; it is a secondary test and no claim rests on it. | Closed. |
+| 3.6 | Moderate (final pass) | The record-202 sensitivity set was computed but never reported. | Result added to Section 4.2: adding record 202 changes F1_SV of the standard and DAT CNN by at most 0.008 and of LightGBM by at most 0.005 in any mode. | Closed. |
+| 3.7 | Moderate | INCART's 75 records come from 32 patients with no published patient IDs, so record clusters are not independent. | Stated in Methods and Limitations; intervals for INCART may be too narrow. | **Open / disclosed.** |
+| 3.8 | Moderate | Post-hoc analyses (F1_V/F1_S, jackknife, fusion, shift, v2, LightGBM controls) multiply the number of looks. | All labelled post hoc; Holm applied within each family; no cross-analysis correction; the one nominally significant fusion result (+0.056, unadjusted p = 0.043) is described as suggestive only. | Open / disclosed. |
+| 3.9 | Check | Leakage. | `results/audit/audit.json`: no near-duplicate windows between training records and any test set (fraction with cosine > 0.995 is 0.000 for DS2, SVDB and INCART); record 202 vs 201 shares such windows (0.043), which is why 202 is excluded from the primary DS2. Validation records are disjoint from training; normalisation uses no labels or other records; detectors' offset pools and false-detection set are built from DS1-train only. | Closed. |
+| 3.10 | Check | Seed choice. | Seeds (11, 22, 33, 44, 55; ablation 11, 22, 33) and the bootstrap seed are in `config/default.yaml` and the pre-registration; the v2 and control re-runs reuse them. No seed was added or removed after results were seen. | Closed. |
+
+**Residual risk.** Single-seed CV for the recipe study; one seed for the ResNet shift curves; INCART cluster dependence; multiplicity across post-hoc analyses.

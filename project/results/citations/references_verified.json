@@ -1,0 +1,655 @@
+[
+ {
+  "key": "dechazal2004",
+  "doi": "10.1109/tbme.2004.827359",
+  "title": "Automatic Classification of Heartbeats Using ECG Morphology and Heartbeat Interval Features",
+  "first_author": "deChazal",
+  "authors": [
+   "de Chazal, P.",
+   "O'Dwyer, M.",
+   "Reilly, R.B."
+  ],
+  "year": 2004,
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "51",
+  "issue": "7",
+  "pages": "1196-1206",
+  "type": "journal-article",
+  "status": "VERIFIED",
+  "note": "family-name spacing only (registry: 'deChazal')."
+ },
+ {
+  "key": "moody2001",
+  "doi": "10.1109/51.932724",
+  "title": "The impact of the MIT-BIH Arrhythmia Database",
+  "first_author": "Moody",
+  "authors": [
+   "Moody, G.B.",
+   "Mark, R.G."
+  ],
+  "year": 2001,
+  "venue": "IEEE Engineering in Medicine and Biology Magazine",
+  "volume": "20",
+  "issue": "3",
+  "pages": "45-50",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "goldberger2000",
+  "doi": "10.1161/01.cir.101.23.e215",
+  "title": "PhysioBank, PhysioToolkit, and PhysioNet",
+  "first_author": "Goldberger",
+  "authors": [
+   "Goldberger, Ary L.",
+   "Amaral, Luis A. N.",
+   "Glass, Leon",
+   "Hausdorff, Jeffrey M.",
+   "Ivanov, Plamen Ch.",
+   "Mark, Roger G.",
+   "Mietus, Joseph E.",
+   "Moody, George B.",
+   "Peng, Chung-Kang",
+   "Stanley, H. Eugene"
+  ],
+  "year": 2000,
+  "venue": "Circulation",
+  "volume": "101",
+  "issue": "23",
+  "pages": null,
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "pantompkins1985",
+  "doi": "10.1109/tbme.1985.325532",
+  "title": "A Real-Time QRS Detection Algorithm",
+  "first_author": "Pan",
+  "authors": [
+   "Pan, Jiapu",
+   "Tompkins, Willis J."
+  ],
+  "year": 1985,
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "BME-32",
+  "issue": "3",
+  "pages": "230-236",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "hamilton1986",
+  "doi": "10.1109/tbme.1986.325695",
+  "title": "Quantitative Investigation of QRS Detection Rules Using the MIT/BIH Arrhythmia Database",
+  "first_author": "Hamilton",
+  "authors": [
+   "Hamilton, Patrick S.",
+   "Tompkins, Willis J."
+  ],
+  "year": 1986,
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "BME-33",
+  "issue": "12",
+  "pages": "1157-1165",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "hamilton2002",
+  "doi": "10.1109/cic.2002.1166717",
+  "title": "Open source ECG analysis",
+  "first_author": "Hamilton",
+  "authors": [
+   "Hamilton, P."
+  ],
+  "year": 2002,
+  "venue": "Computers in Cardiology",
+  "volume": "29",
+  "issue": null,
+  "pages": "101-104",
+  "type": "proceedings-article",
+  "status": "VERIFIED",
+  "note": "Crossref has no issued date; year and volume taken from the Crossref 'event' field ('Computers in Cardiology 2002. Volume 29')."
+ },
+ {
+  "key": "elgendi2010",
+  "doi": "10.5220/0002742704280431",
+  "title": "FREQUENCY BANDS EFFECTS ON QRS DETECTION",
+  "first_author": "Elgendi",
+  "authors": [
+   "Elgendi, Mohamed",
+   "Jonkman, Mirjam",
+   "Boer, Friso De"
+  ],
+  "year": 2010,
+  "venue": "Proceedings of the Third International Conference on Bio-inspired Systems and Signal Processing",
+  "volume": null,
+  "issue": null,
+  "pages": "428-431",
+  "type": "proceedings-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "rodrigues2021",
+  "doi": "10.1109/icpr48806.2021.9413245",
+  "title": "A Low-Complexity R-peak Detection Algorithm with Adaptive Thresholding for Wearable Devices",
+  "first_author": "Rodrigues",
+  "authors": [
+   "Rodrigues, Tiago",
+   "Samoutphonh, Sirisack",
+   "Silva, Hugo",
+   "Fred, Ana"
+  ],
+  "year": 2021,
+  "venue": "2020 25th International Conference on Pattern Recognition (ICPR)",
+  "volume": null,
+  "issue": null,
+  "pages": "1-8",
+  "type": "proceedings-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "makowski2021",
+  "doi": "10.3758/s13428-020-01516-y",
+  "title": "NeuroKit2: A Python toolbox for neurophysiological signal processing",
+  "first_author": "Makowski",
+  "authors": [
+   "Makowski, Dominique",
+   "Pham, Tam",
+   "Lau, Zen J.",
+   "Brammer, Jan C.",
+   "Lespinasse, François",
+   "Pham, Hung",
+   "Schölzel, Christopher",
+   "Chen, S. H. Annabel"
+  ],
+  "year": 2021,
+  "venue": "Behavior Research Methods",
+  "volume": "53",
+  "issue": "4",
+  "pages": "1689-1696",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "kachuee2018",
+  "doi": "10.1109/ichi.2018.00092",
+  "title": "ECG Heartbeat Classification: A Deep Transferable Representation",
+  "first_author": "Kachuee",
+  "authors": [
+   "Kachuee, Mohammad",
+   "Fazeli, Shayan",
+   "Sarrafzadeh, Majid"
+  ],
+  "year": 2018,
+  "venue": "2018 IEEE International Conference on Healthcare Informatics (ICHI)",
+  "volume": null,
+  "issue": null,
+  "pages": "443-444",
+  "type": "proceedings-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "hannun2019",
+  "doi": "10.1038/s41591-018-0268-3",
+  "title": "Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network",
+  "first_author": "Hannun",
+  "authors": [
+   "Hannun, Awni Y.",
+   "Rajpurkar, Pranav",
+   "Haghpanahi, Masoumeh",
+   "Tison, Geoffrey H.",
+   "Bourn, Codie",
+   "Turakhia, Mintu P.",
+   "Ng, Andrew Y."
+  ],
+  "year": 2019,
+  "venue": "Nature Medicine",
+  "volume": "25",
+  "issue": "1",
+  "pages": "65-69",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "geirhos2020",
+  "doi": "10.1038/s42256-020-00257-z",
+  "title": "Shortcut learning in deep neural networks",
+  "first_author": "Geirhos",
+  "authors": [
+   "Geirhos, Robert",
+   "Jacobsen, Jörn-Henrik",
+   "Michaelis, Claudio",
+   "Zemel, Richard",
+   "Brendel, Wieland",
+   "Bethge, Matthias",
+   "Wichmann, Felix A."
+  ],
+  "year": 2020,
+  "venue": "Nature Machine Intelligence",
+  "volume": "2",
+  "issue": "11",
+  "pages": "665-673",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "luz2016",
+  "doi": "10.1016/j.cmpb.2015.12.008",
+  "title": "ECG-based heartbeat classification for arrhythmia detection: A survey",
+  "first_author": "Luz",
+  "authors": [
+   "Luz, Eduardo José da S.",
+   "Schwartz, William Robson",
+   "Cámara-Chávez, Guillermo",
+   "Menotti, David"
+  ],
+  "year": 2016,
+  "venue": "Computer Methods and Programs in Biomedicine",
+  "volume": "127",
+  "issue": null,
+  "pages": "144-164",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "ravier2007",
+  "doi": "10.1109/tbme.2007.902594",
+  "title": "Redefining Performance Evaluation Tools for Real-Time QRS Complex Classification Systems",
+  "first_author": "Ravier",
+  "authors": [
+   "Ravier, Philippe",
+   "Leclerc, Frederic",
+   "Dumez-Viou, Cedric",
+   "Lamarque, Guy"
+  ],
+  "year": 2007,
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "54",
+  "issue": "9",
+  "pages": "1706-1710",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "dias2021",
+  "doi": "10.1016/j.cmpb.2021.105948",
+  "title": "Arrhythmia classification from single-lead ECG signals using the inter-patient paradigm",
+  "first_author": "Dias",
+  "authors": [
+   "Dias, Felipe Meneguitti",
+   "Monteiro, Henrique L.M.",
+   "Cabral, Thales Wulfert",
+   "Naji, Rayen",
+   "Kuehni, Michael",
+   "Luz, Eduardo José da S."
+  ],
+  "year": 2021,
+  "venue": "Computer Methods and Programs in Biomedicine",
+  "volume": "202",
+  "issue": null,
+  "pages": "105948",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "llamedo2011",
+  "doi": "10.1109/tbme.2010.2068048",
+  "title": "Heartbeat Classification Using Feature Selection Driven by Database Generalization Criteria",
+  "first_author": "Llamedo",
+  "authors": [
+   "Llamedo, Mariano",
+   "Martínez, Juan Pablo"
+  ],
+  "year": 2011,
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "58",
+  "issue": "3",
+  "pages": "616-625",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "llamedo2012",
+  "doi": "10.1109/titb.2012.2193408",
+  "title": "Cross-Database Evaluation of a Multilead Heartbeat Classifier",
+  "first_author": "Llamedo",
+  "authors": [
+   "Llamedo, Mariano",
+   "Khawaja, A.",
+   "Martinez, J. P."
+  ],
+  "year": 2012,
+  "venue": "IEEE Transactions on Information Technology in Biomedicine",
+  "volume": "16",
+  "issue": "4",
+  "pages": "658-664",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "liu2018",
+  "doi": "10.1155/2018/9050812",
+  "title": "Performance Analysis of Ten Common QRS Detectors on Different ECG Application Cases",
+  "first_author": "Liu",
+  "authors": [
+   "Liu, Feifei",
+   "Liu, Chengyu",
+   "Jiang, Xinge",
+   "Zhang, Zhimin",
+   "Zhang, Yatao",
+   "Li, Jianqing",
+   "Wei, Shoushui"
+  ],
+  "year": 2018,
+  "venue": "Journal of Healthcare Engineering",
+  "volume": "2018",
+  "issue": null,
+  "pages": "1-8",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "xu2019",
+  "doi": "10.1109/jbhi.2018.2871510",
+  "title": "Towards End-to-End ECG Classification With Raw Signal Extraction and Deep Neural Networks",
+  "first_author": "Xu",
+  "authors": [
+   "Xu, Sean Shensheng",
+   "Mak, Man-Wai",
+   "Cheung, Chi-Chung"
+  ],
+  "year": 2019,
+  "venue": "IEEE Journal of Biomedical and Health Informatics",
+  "volume": "23",
+  "issue": "4",
+  "pages": "1574-1584",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "ye2012",
+  "doi": "10.1109/tbme.2012.2213253",
+  "title": "Heartbeat Classification Using Morphological and Dynamic Features of ECG Signals",
+  "first_author": "Ye",
+  "authors": [
+   "Ye, Can",
+   "Kumar, B. V. K. Vijaya",
+   "Coimbra, M. T."
+  ],
+  "year": 2012,
+  "venue": "IEEE Transactions on Biomedical Engineering",
+  "volume": "59",
+  "issue": "10",
+  "pages": "2930-2941",
+  "type": "journal-article",
+  "status": "VERIFIED",
+  "note": "registry lists the first author as 'Can Ye' (given name first); the family name is Ye."
+ },
+ {
+  "key": "mondejar2019",
+  "doi": "10.1016/j.bspc.2018.08.007",
+  "title": "Heartbeat classification fusing temporal and morphological information of ECGs via ensemble of classifiers",
+  "first_author": "Mondéjar-Guerra",
+  "authors": [
+   "Mondéjar-Guerra, V.",
+   "Novo, J.",
+   "Rouco, J.",
+   "Penedo, M.G.",
+   "Ortega, M."
+  ],
+  "year": 2019,
+  "venue": "Biomedical Signal Processing and Control",
+  "volume": "47",
+  "issue": null,
+  "pages": "41-48",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "sellami2019",
+  "doi": "10.1016/j.eswa.2018.12.037",
+  "title": "A robust deep convolutional neural network with batch-weighted loss for heartbeat classification",
+  "first_author": "Sellami",
+  "authors": [
+   "Sellami, Ali",
+   "Hwang, Heasoo"
+  ],
+  "year": 2019,
+  "venue": "Expert Systems with Applications",
+  "volume": "122",
+  "issue": null,
+  "pages": "75-84",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "chen2020",
+  "doi": "10.1109/embc44109.2020.9175928",
+  "title": "Unsupervised Domain Adaptation for ECG Arrhythmia Classification",
+  "first_author": "Chen",
+  "authors": [
+   "Chen, Ming",
+   "Wang, Guijin",
+   "Ding, Zijian",
+   "Li, Jiawei",
+   "Yang, Huazhong"
+  ],
+  "year": 2020,
+  "venue": "2020 42nd Annual International Conference of the IEEE Engineering in Medicine &amp; Biology Society (EMBC)",
+  "volume": null,
+  "issue": null,
+  "pages": "304-307",
+  "type": "proceedings-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "medengphys2026",
+  "doi": "10.1088/1873-4030/aeb4bc",
+  "title": "Patient and database shift in lightweight ECG arrhythmia classification: a controlled evaluation of noise, quantization, and embedded inference",
+  "first_author": "Park",
+  "authors": [
+   "Park, Hyun Mok",
+   "Cho, Woojin",
+   "Bang, Seok-Oh",
+   "Choi, Hyun-Seok",
+   "Kwon, Ki-Tae",
+   "Roh, Jin-Sung",
+   "Shin, Sang-Wuk",
+   "Lim, Jong-Min"
+  ],
+  "year": 2026,
+  "venue": "Medical Engineering &amp; Physics",
+  "volume": "147",
+  "issue": "10",
+  "pages": "105013",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "efron1979",
+  "doi": "10.1214/aos/1176344552",
+  "title": "Bootstrap Methods: Another Look at the Jackknife",
+  "first_author": "Efron",
+  "authors": [
+   "Efron, B."
+  ],
+  "year": 1979,
+  "venue": "The Annals of Statistics",
+  "volume": "7",
+  "issue": "1",
+  "pages": "1-26",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "field2007",
+  "doi": "10.1111/j.1467-9868.2007.00593.x",
+  "title": "Bootstrapping Clustered Data",
+  "first_author": "Field",
+  "authors": [
+   "Field, C. A.",
+   "Welsh, A. H."
+  ],
+  "year": 2007,
+  "venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+  "volume": "69",
+  "issue": "3",
+  "pages": "369-390",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "holm1979",
+  "doi": null,
+  "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+  "first_author": "Sture Holm",
+  "authors": [
+   "Holm, Sture"
+  ],
+  "year": 1979,
+  "venue": "Scandinavian Journal of Statistics",
+  "status": "VERIFIED",
+  "volume": "6",
+  "issue": "2",
+  "pages": "65-70",
+  "note": "volume and pages from the OpenAlex record (volume 6, pp. 65-70); issue number not in the record."
+ },
+ {
+  "key": "wilcoxon1945",
+  "doi": "10.2307/3001968",
+  "title": "Individual Comparisons by Ranking Methods",
+  "first_author": "Wilcoxon",
+  "authors": [
+   "Wilcoxon, Frank"
+  ],
+  "year": 1945,
+  "venue": "Biometrics Bulletin",
+  "volume": "1",
+  "issue": "6",
+  "pages": "80",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "loshchilov2019",
+  "doi": "arXiv:1711.05101",
+  "title": "Decoupled Weight Decay Regularization",
+  "first_author": "Loshchilov",
+  "authors": [
+   "Loshchilov, Ilya",
+   "Hutter, Frank"
+  ],
+  "year": 2017,
+  "venue": "arXiv",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "li2026deeparrhythmia",
+  "doi": "arXiv:2605.16441",
+  "title": "DeepArrhythmia: Segment-Contextualized ECG Arrhythmia Classification via Selective Evidence Acquisition",
+  "first_author": "Li",
+  "authors": [
+   "Li, Jiahui",
+   "Fang, Ruili",
+   "Liu, Zishuai",
+   "Song, WenZhan",
+   "Lu, Jin",
+   "Dou, Fei"
+  ],
+  "year": 2026,
+  "venue": "arXiv",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "smith2019",
+  "doi": "arXiv:1708.07120",
+  "title": "Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates",
+  "first_author": "Smith",
+  "authors": [
+   "Smith, Leslie N.",
+   "Topin, Nicholay"
+  ],
+  "year": 2017,
+  "venue": "arXiv",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "wang2019tta",
+  "doi": "10.1016/j.neucom.2019.01.103",
+  "title": "Aleatoric uncertainty estimation with test-time augmentation for medical image segmentation with convolutional neural networks",
+  "first_author": "Wang",
+  "authors": [
+   "Wang, Guotai",
+   "Li, Wenqi",
+   "Aertsen, Michael",
+   "Deprest, Jan",
+   "Ourselin, Sébastien",
+   "Vercauteren, Tom"
+  ],
+  "year": 2019,
+  "venue": "Neurocomputing",
+  "volume": "338",
+  "issue": null,
+  "pages": "34-45",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "torralba2011",
+  "doi": "10.1109/cvpr.2011.5995347",
+  "title": "Unbiased look at dataset bias",
+  "first_author": "Torralba",
+  "authors": [
+   "Torralba, Antonio",
+   "Efros, Alexei A."
+  ],
+  "year": 2011,
+  "venue": "CVPR 2011",
+  "volume": null,
+  "issue": null,
+  "pages": "1521-1528",
+  "type": "proceedings-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "elgendi2014",
+  "doi": "10.1371/journal.pone.0084018",
+  "title": "Revisiting QRS Detection Methodologies for Portable, Wearable, Battery-Operated, and Wireless ECG Systems",
+  "first_author": "Elgendi",
+  "authors": [
+   "Elgendi, Mohamed",
+   "Eskofier, Björn",
+   "Dokos, Socrates",
+   "Abbott, Derek"
+  ],
+  "year": 2014,
+  "venue": "PLoS ONE",
+  "volume": "9",
+  "issue": "1",
+  "pages": "e84018",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "ke2017",
+  "doi": null,
+  "title": "LightGBM: A Highly Efficient Gradient Boosting Decision Tree",
+  "first_author": "Guolin Ke",
+  "authors": [
+   "Ke, Guolin",
+   "Meng, Qi",
+   "Finley, Thomas",
+   "Wang, Taifeng",
+   "Chen, Wei",
+   "Ma, Weidong",
+   "Ye, Qiwei",
+   "Liu, Tie‐Yan"
+  ],
+  "year": 2017,
+  "venue": "Advances in Neural Information Processing Systems",
+  "status": "VERIFIED",
+  "volume": "30",
+  "note": "volume from the OpenAlex record; page numbers differ between records and are omitted."
+ }
+]

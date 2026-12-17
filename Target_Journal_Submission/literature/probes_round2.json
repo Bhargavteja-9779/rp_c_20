@@ -1,0 +1,482 @@
+{
+ "D01": {
+  "query": "ECG beat classification automatic R-peak detector errors end-to-end evaluation annotated beat positions assumption",
+  "count": 184,
+  "top": [
+   {
+    "title": "BLiSS: A Beat-Local, Signal-Quality-Informed Kalman Smoother for ECG Denoising under Non-Stationary Muscle Artifact, with Ectopic-Beat Reconstruction Assessment",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.21203/rs.3.rs-11595235/v1",
+    "venue": "Research Square"
+   },
+   {
+    "title": "Leveraging an ECG Beat Diffusion Model for Morphological Reconstruction from Indirect Signals",
+    "year": 2024,
+    "cites": 20,
+    "doi": "https://doi.org/10.52202/079017-2682",
+    "venue": "neural information processing systems"
+   },
+   {
+    "title": "Adaptive R-Peak Detection on Wearable ECG Sensors for High-Intensity Exercise",
+    "year": 2022,
+    "cites": 36,
+    "doi": "https://doi.org/10.1109/tbme.2022.3205304",
+    "venue": "IEEE Transactions on Biomedical Engineering"
+   },
+   {
+    "title": "Using LSTM network to detect R-peaks from noisy ECG signals",
+    "year": 2020,
+    "cites": 5,
+    "doi": null,
+    "venue": "UTUPub (University of Turku)"
+   },
+   {
+    "title": "MODEL-BASED ECG ANALYSIS:TOWARDS PATIENT-SPECIFIC WEARABLE ECG MONITORING : MODEL-BASED ECG ANALYSIS:TOWARDS PATIENT-SPECIFIC WEARABLE ECG MONITORING",
+    "year": 2020,
+    "cites": 0,
+    "doi": null,
+    "venue": "Uppsala University Publications (Uppsala University)"
+   },
+   {
+    "title": "Lightweight adaptive split federated learning for patient-independent ECG arrhythmia classification",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1038/s41598-026-77757-2",
+    "venue": "Scientific Reports"
+   }
+  ]
+ },
+ "D02": {
+  "query": "heartbeat classification robustness R-peak localization jitter misalignment augmentation",
+  "count": 16,
+  "top": [
+   {
+    "title": "DiTTo: Decoupled Intrinsic Topology Tree Optimization for Neuro-Symbolic Discovery from Non-Stationary Signals",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.31224/7838",
+    "venue": "Engineering Archive (engrXiv)"
+   },
+   {
+    "title": "Explainable Deep Neural Network for Multimodal ECG Signals: Intermediate Versus Late Fusion",
+    "year": 2025,
+    "cites": 21,
+    "doi": "https://doi.org/10.1109/access.2025.3631544",
+    "venue": "IEEE Access"
+   },
+   {
+    "title": "Beyond the RVOT: Prognostic ECG Feature Discovery in Brugada Syndrome via Transfer Learning and Lead Ablation",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1109/ijcnn69854.2026.11729390",
+    "venue": "International Joint Conference on Neural Networks (IJCNN)"
+   },
+   {
+    "title": "Explainable Swin transformer with clinically constrained ECG\u2013vital signs fusion for cardiovascular disease detection from real-world ECG images",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1038/s41598-026-67374-4",
+    "venue": "Scientific Reports"
+   },
+   {
+    "title": "Integrating Brain and Behavior for Motor Rehabilitation - Addressing the Research-to-Practice Gap",
+    "year": 2026,
+    "cites": 0,
+    "doi": null,
+    "venue": "NVA (Nasjonalt vitenarkiv)"
+   },
+   {
+    "title": "Review of Deep Learning-Based Deepfake Video Detection: Technologies, Real-World Challenges, and Future Perspectives",
+    "year": 2027,
+    "cites": 0,
+    "doi": "https://doi.org/10.32604/cmc.2026.085860",
+    "venue": "Computers, Materials & Continua"
+   }
+  ]
+ },
+ "D03": {
+  "query": "ECG arrhythmia classification sampling rate mismatch generalization resampling across databases",
+  "count": 114,
+  "top": [
+   {
+    "title": "A Novel Hybrid Deep Learning Framework for ECG Arrhythmia Classification",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.22133/ijwr.2026.582768.1345",
+    "venue": "International Journal of Web Research"
+   },
+   {
+    "title": "Patient and database shift in lightweight ECG arrhythmia classification: a controlled evaluation of noise, quantization, and embedded inference",
+    "year": 2026,
+    "cites": 1,
+    "doi": "https://doi.org/10.1088/1873-4030/aeb4bc",
+    "venue": "Medical Engineering & Physics"
+   },
+   {
+    "title": "A Systematic Comparison of Data Representations for Transformer-Based ECG Arrhythmia Classification",
+    "year": 2026,
+    "cites": 0,
+    "doi": null,
+    "venue": "Proceedings of Machine Learning Research"
+   },
+   {
+    "title": "Integration of Machine Learning Techniques in ECG-Based Multiclass Arrhythmia Classification with Explainability Analysis",
+    "year": 2026,
+    "cites": 2,
+    "doi": "https://doi.org/10.3390/bios16060326",
+    "venue": "Biosensors"
+   },
+   {
+    "title": "Selective Arrhythmia Classification Across ECG Recording Sources: Decomposing Cross-Source Abstention Failure into Ranking Degradation and Threshold Shift",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.5281/zenodo.25252364",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)"
+   },
+   {
+    "title": "KF-FR: A Kalman Filter-Based Feature Representation for ECG Arrhythmia Detection",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1109/jbhi.2026.3755657",
+    "venue": "IEEE Journal of Biomedical and Health Informatics"
+   }
+  ]
+ },
+ "D04": {
+  "query": "ECG domain generalization augmentation acquisition shift lead filter bandwidth noise stress test",
+  "count": 177,
+  "top": [
+   {
+    "title": "Masked Generative Distillation for Robust Multi\u2010Lead\u2010to\u2010Single\u2010Lead ECG Classification on IoMT Devices",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1049/htl2.70108",
+    "venue": "Healthcare Technology Letters"
+   },
+   {
+    "title": "ECG-Based Biometric Recognition: A Survey of Methods and Databases",
+    "year": 2025,
+    "cites": 32,
+    "doi": "https://doi.org/10.3390/s25061864",
+    "venue": "Sensors"
+   },
+   {
+    "title": "Deep autoencoder-based multi-lead ECG denoising using CQ-NSGT features for myocardial infarction detection and localization",
+    "year": 2026,
+    "cites": 1,
+    "doi": "https://doi.org/10.1088/1402-4896/ae8205",
+    "venue": "Physica Scripta"
+   },
+   {
+    "title": "Intelligent Edge Computing Framework for ECG Signal Analysis in IoMT Healthcare Systems",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.51483/ijaiml.6.8s.2026.282-296",
+    "venue": "International Journal of Artificial Intelligence and Machine Learning"
+   },
+   {
+    "title": "Generative Adversarial Network data augmentation strategy for wavelet-based electrocardiogram anxiety detection",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1016/j.rineng.2026.114134",
+    "venue": "Results in Engineering"
+   },
+   {
+    "title": "DRW-CNN: A Dilated Residual Wavelet CNN for ECG-based Severe Heart Failure Screening",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.14445/23488379/ijeee-v13i9p106",
+    "venue": "International Journal of Electrical and Electronics Engineering"
+   }
+  ]
+ },
+ "D05": {
+  "query": "end-to-end arrhythmia detection pipeline QRS detector classifier error propagation",
+  "count": 112,
+  "top": [
+   {
+    "title": "Exploring ECG Signal Analysis Techniques for Arrhythmia Detection: A Review",
+    "year": 2023,
+    "cites": 5,
+    "doi": "https://doi.org/10.17762/ijritcc.v11i9.10084",
+    "venue": "International Journal on Recent and Innovation Trends in Computing and Communication"
+   },
+   {
+    "title": "Automatic Classification of Cardiac Arrhythmias Using Deep Learning Techniques: A Systematic Review",
+    "year": 2024,
+    "cites": 29,
+    "doi": "https://doi.org/10.1109/access.2024.3408282",
+    "venue": "IEEE Access"
+   },
+   {
+    "title": "Classification of Selected Cardiac Arrhythmias in Photoplethysmographic Signals",
+    "year": 2026,
+    "cites": 0,
+    "doi": null,
+    "venue": "Brno University of Technology Digital Library (Brno University of Technology)"
+   },
+   {
+    "title": "Autonomous detection of myocarditis based on the fusion of improved quantum genetic algorithm and adaptive differential evolution optimization back propagation neural network",
+    "year": 2023,
+    "cites": 13,
+    "doi": "https://doi.org/10.1007/s13755-023-00237-8",
+    "venue": "Health Information Science and Systems"
+   },
+   {
+    "title": "Toward Robust Automated Cardiovascular Arrhythmia Detection using Self-supervised Learning and 1-Dimensional Vision Transformers",
+    "year": 2024,
+    "cites": 0,
+    "doi": "https://doi.org/10.22215/etd/2024-16267",
+    "venue": "Carleton University's Institutional Repository (MacOdrum Library, Carleton University)"
+   },
+   {
+    "title": "ANNet: A Lightweight Neural Network for ECG Anomaly Detection in IoT Edge Sensors",
+    "year": 2022,
+    "cites": 193,
+    "doi": "https://doi.org/10.1109/tbcas.2021.3137646",
+    "venue": "IEEE Transactions on Biomedical Circuits and Systems"
+   }
+  ]
+ },
+ "D06": {
+  "query": "MIT-BIH ground truth annotations beat positions unrealistic evaluation deep learning",
+  "count": 22,
+  "top": [
+   {
+    "title": "A systematic review of deep learning data augmentation in medical imaging: Recent advances and future research directions",
+    "year": 2024,
+    "cites": 322,
+    "doi": "https://doi.org/10.1016/j.health.2024.100340",
+    "venue": "Healthcare Analytics"
+   },
+   {
+    "title": "Atrial Fibrillation and Atrial Flutter Detection Using Deep Learning",
+    "year": 2025,
+    "cites": 27,
+    "doi": "https://doi.org/10.3390/s25134109",
+    "venue": "Sensors"
+   },
+   {
+    "title": "Recent advances in deep learning based arrhythmia classification using ECG and PPG signals: a systematic review",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1007/s10791-026-10600-4",
+    "venue": "Discover Computing"
+   },
+   {
+    "title": "Learning from Biosignals. A Deep Neural Approach to Advanced Signal Processing",
+    "year": 2025,
+    "cites": 0,
+    "doi": null,
+    "venue": "Portuguese National Funding Agency for Science, Research and Technology (RCAAP Project by FCT)"
+   },
+   {
+    "title": "Real-Time Edge AI for Biosignal Analysis Using Deep Learning, NeuroSymbolic AI, and LLMs for Cardiac Monitoring and Silent Speech Recognition",
+    "year": 2026,
+    "cites": 0,
+    "doi": null,
+    "venue": "ThinkTech (Texas Tech University)"
+   },
+   {
+    "title": "Electrocardiogram signal classification for diagnosing heart abnormalities using a deep learning approach with lead-wise expert prior knowledge framework",
+    "year": 2024,
+    "cites": 0,
+    "doi": null,
+    "venue": "Universiti Putra Malaysia Institutional Repository (Universiti Putra Malaysia)"
+   }
+  ]
+ },
+ "D07": {
+  "query": "ECG beat classification abstention reject option patient shift",
+  "count": 28,
+  "top": [
+   {
+    "title": "Selective Arrhythmia Classification Across ECG Recording Sources: Decomposing Cross-Source Abstention Failure into Ranking Degradation and Threshold Shift",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.5281/zenodo.25252364",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)"
+   },
+   {
+    "title": "Surface-Aware Interpretable Geometry for ECG-AI Trust Boundaries, with Calibrated Abstention",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.5281/zenodo.21085010",
+    "venue": "Zenodo (CERN European Organization for Nuclear Research)"
+   },
+   {
+    "title": "FedCardioGuard: Quality- and Uncertainty-Aware Personalized Federated Learning with Rare-Class Generalization Audits for ECG Classification",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.21203/rs.3.rs-10928516/v1",
+    "venue": "Research Square"
+   },
+   {
+    "title": "Measured, not labeled: un-analyzable input versus misclassification in single-lead wearable ECG",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1088/1361-6579/aebae3",
+    "venue": "Physiological Measurement"
+   },
+   {
+    "title": "Conformal reliability assessment of PPG-based ICU arrhythmia classification under class imbalance and patient heterogeneity",
+    "year": 2026,
+    "cites": 2,
+    "doi": "https://doi.org/10.1088/1361-6579/ae92e8",
+    "venue": "Physiological Measurement"
+   },
+   {
+    "title": "Artificial Intelligence for Precision Antiarrhythmic Drug Therapy in Atrial Fibrillation: From Recurrence Prediction to Comparative Treatment Selection",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.3390/medicina62091783",
+    "venue": "Medicina"
+   }
+  ]
+ },
+ "D08": {
+  "query": "AAMI EC57 evaluation protocol deep learning heartbeat classification compliance",
+  "count": 23,
+  "top": [
+   {
+    "title": "Utilizing Machine Learning to Classify Type of Heartbeat in Athletes from Electrocardiogram Data",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.21203/rs.3.rs-10071129/v1",
+    "venue": "Research Square"
+   },
+   {
+    "title": "Timing and Context Features in Machine Learning Classification of Inter-Patient ECG Heartbeats on the MIT-BIH Benchmark",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.64898/2026.10.04.26364683",
+    "venue": "medRxiv"
+   },
+   {
+    "title": "A systematic review of ECG arrhythmia classification: embedded feasibility, adherence to standards, and fair evaluation",
+    "year": 2026,
+    "cites": 47,
+    "doi": "https://doi.org/10.1007/s42600-026-00485-z",
+    "venue": "Research on Biomedical Engineering"
+   },
+   {
+    "title": "Arrhythmia Classification and Analysis on ECG Using Convolutional Networks and Two-fold Focal Loss",
+    "year": 2024,
+    "cites": 0,
+    "doi": null,
+    "venue": "Journal of Computing & Biomedical Informatics"
+   },
+   {
+    "title": "Recent advances in deep learning based arrhythmia classification using ECG and PPG signals: a systematic review",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1007/s10791-026-10600-4",
+    "venue": "Discover Computing"
+   },
+   {
+    "title": "HAT \u2010 ECG: Hybrid autoencoder\u2010transformer architecture for ECG arrhythmia classification",
+    "year": 2026,
+    "cites": 2,
+    "doi": "https://doi.org/10.14814/phy2.70990",
+    "venue": "Physiological Reports"
+   }
+  ]
+ },
+ "D09": {
+  "query": "QRS detection false positives negatives effect on arrhythmia classification accuracy",
+  "count": 1993,
+  "top": [
+   {
+    "title": "Designing an Optimum and Reduced Order Filter for Efficient ECG QRS Peak Detection and Classification of Arrhythmia Data",
+    "year": 2021,
+    "cites": 9,
+    "doi": "https://doi.org/10.1155/2021/6542290",
+    "venue": "Journal of Healthcare Engineering"
+   },
+   {
+    "title": "Deep learning for ECG Arrhythmia detection and classification: an overview of progress for period 2017\u20132023",
+    "year": 2023,
+    "cites": 465,
+    "doi": "https://doi.org/10.3389/fphys.2023.1246746",
+    "venue": "Frontiers in Physiology"
+   },
+   {
+    "title": "Optimal Multi-Stage Arrhythmia Classification Approach",
+    "year": 2020,
+    "cites": 290,
+    "doi": "https://doi.org/10.1038/s41598-020-59821-7",
+    "venue": "Scientific Reports"
+   },
+   {
+    "title": "A Self-Contained STFT CNN for ECG Classification and Arrhythmia Detection at the Edge",
+    "year": 2022,
+    "cites": 180,
+    "doi": "https://doi.org/10.3390/s23031365",
+    "venue": "Sensors"
+   },
+   {
+    "title": "An Efficient QRS Detection and Pre-processing by Wavelet Transform Technique for Classifying Cardiac Arrhythmia",
+    "year": 2023,
+    "cites": 11,
+    "doi": null,
+    "venue": "International Journal of Intelligent Systems and Applications in Engineering"
+   },
+   {
+    "title": "Arrhythmia Detection and Classification by Using Modified Recurrent Neural Network",
+    "year": 2022,
+    "cites": 4,
+    "doi": "https://doi.org/10.32604/iasc.2022.023924",
+    "venue": "Intelligent Automation & Soft Computing"
+   }
+  ]
+ },
+ "D10": {
+  "query": "jitter-aware training heartbeat classifier detector-in-the-loop",
+  "count": 111,
+  "top": [
+   {
+    "title": "Empirical DDOS Detection for Constrained IOMT Edge Devices: A Hardware-in-the-Loop Cloud Inference Framework with Session-Aware Evaluation",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.17762/jidmis.v3.4819",
+    "venue": "Journal of Intelligent Decision Making and Information Science"
+   },
+   {
+    "title": "Improving single-trial detection of error-related potentials by considering the effect of heartbeat-evoked potentials in a motor imagery-based brain-computer interface",
+    "year": 2025,
+    "cites": 3,
+    "doi": "https://doi.org/10.1016/j.compbiomed.2025.110563",
+    "venue": "Computers in Biology and Medicine"
+   },
+   {
+    "title": "Characterizing and Mitigating Productivity Loss in Large-Scale Model Training: An Empirical Study",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.1145/3832783.3834462",
+    "venue": "IEEE/ACM International Conference on Automated Software Engineering (ASE)"
+   },
+   {
+    "title": "Compact, Uncertainty-Aware mLSTM Model for Real-Time ECG Delineation on Edge Devices",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.31224/8818",
+    "venue": "Engineering Archive (engrXiv)"
+   },
+   {
+    "title": "Study on Heart Rate and Energy Expenditure in College Sports Training Based on Multisensor Perception",
+    "year": 2021,
+    "cites": 0,
+    "doi": "https://doi.org/10.1155/2021/9357225",
+    "venue": "Journal of Sensors"
+   },
+   {
+    "title": "Safety-Relevant Biomedical Machine Learning Should Adopt Stability-First Reporting",
+    "year": 2026,
+    "cites": 0,
+    "doi": "https://doi.org/10.64898/2026.09.30.26364447",
+    "venue": "medRxiv"
+   }
+  ]
+ }
+}

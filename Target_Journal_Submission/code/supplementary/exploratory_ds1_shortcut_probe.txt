@@ -1,0 +1,5 @@
+Exploratory probe, DS1 records only (22 records, 51,013 N/S/V/F beats), executed before pre-registration.
+Offset = argmax|5-20 Hz band-passed MLII| within +-75 ms of the annotation (ms).
+N n=45866: mean -0.2 sd 2.6 | S n=944: mean -0.5 sd 5.3 | V n=3788: mean 6.9 sd 19.1 | F n=415: mean 4.2 sd 7.1
+Offset-only logistic regression, record-grouped 5-fold CV AUC: V vs N 0.816; S vs N 0.521; F vs N 0.398.
+(DS2 / SVDB / INCART were not touched.)

@@ -1,0 +1,614 @@
+{
+ "Neural Computing and Applications": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "0941-0643"
+  ],
+  "method": "crossref",
+  "n_total": 454,
+  "n_with_dates": 431,
+  "median_days": 252,
+  "q1": 168.0,
+  "q3": 369.0,
+  "mean": 283.0,
+  "share_le_72d": 0.016,
+  "share_le_60d": 0.009
+ },
+ "Complex & Intelligent Systems": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "2199-4536"
+  ],
+  "method": "crossref",
+  "n_total": 379,
+  "n_with_dates": 373,
+  "median_days": 149,
+  "q1": 110.0,
+  "q3": 222.0,
+  "mean": 176.7,
+  "share_le_72d": 0.059,
+  "share_le_60d": 0.021
+ },
+ "Journal of Big Data": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "2196-1115"
+  ],
+  "method": "crossref",
+  "n_total": 326,
+  "n_with_dates": 318,
+  "median_days": 208.0,
+  "q1": 154.8,
+  "q3": 332.0,
+  "mean": 250.1,
+  "share_le_72d": 0.016,
+  "share_le_60d": 0.0
+ },
+ "Artificial Intelligence Review": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "0269-2821"
+  ],
+  "method": "crossref",
+  "n_with_dates": 0,
+  "n_total": 0
+ },
+ "Journal of Cheminformatics": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "1758-2946"
+  ],
+  "method": "crossref",
+  "n_total": 277,
+  "n_with_dates": 269,
+  "median_days": 132,
+  "q1": 103.0,
+  "q3": 181.5,
+  "mean": 149.9,
+  "share_le_72d": 0.071,
+  "share_le_60d": 0.037
+ },
+ "Scientific Reports": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "2045-2322"
+  ],
+  "method": "crossref",
+  "n_total": 499,
+  "n_with_dates": 491,
+  "median_days": 134,
+  "q1": 89.0,
+  "q3": 201.0,
+  "mean": 157.7,
+  "share_le_72d": 0.116,
+  "share_le_60d": 0.065
+ },
+ "Applied Intelligence": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "0924-669X"
+  ],
+  "method": "crossref",
+  "n_total": 443,
+  "n_with_dates": 133,
+  "median_days": 223,
+  "q1": 160.0,
+  "q3": 325.0,
+  "mean": 260.5,
+  "share_le_72d": 0.023,
+  "share_le_60d": 0.015
+ },
+ "Cognitive Computation": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "1866-9956"
+  ],
+  "method": "crossref",
+  "n_total": 253,
+  "n_with_dates": 242,
+  "median_days": 230.0,
+  "q1": 151.5,
+  "q3": 333.2,
+  "mean": 269.6,
+  "share_le_72d": 0.037,
+  "share_le_60d": 0.033
+ },
+ "Engineering with Computers": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "0177-0667"
+  ],
+  "method": "crossref",
+  "n_total": 291,
+  "n_with_dates": 285,
+  "median_days": 144,
+  "q1": 101.0,
+  "q3": 207.5,
+  "mean": 168.9,
+  "share_le_72d": 0.116,
+  "share_le_60d": 0.056
+ },
+ "Journal of Intelligent Manufacturing": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "0956-5515"
+  ],
+  "method": "crossref",
+  "n_total": 331,
+  "n_with_dates": 323,
+  "median_days": 185,
+  "q1": 136.0,
+  "q3": 260.0,
+  "mean": 210.2,
+  "share_le_72d": 0.05,
+  "share_le_60d": 0.025
+ },
+ "Int. J. Machine Learning and Cybernetics": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "1868-8071"
+  ],
+  "method": "crossref",
+  "n_total": 402,
+  "n_with_dates": 402,
+  "median_days": 273.5,
+  "q1": 199.5,
+  "q3": 316.2,
+  "mean": 266.1,
+  "share_le_72d": 0.02,
+  "share_le_60d": 0.01
+ },
+ "Journal of King Saud Univ. CIS": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "1319-1578"
+  ],
+  "method": "crossref",
+  "n_total": 420,
+  "n_with_dates": 358,
+  "median_days": 80.0,
+  "q1": 59.0,
+  "q3": 108.5,
+  "mean": 86.8,
+  "share_le_72d": 0.399,
+  "share_le_60d": 0.265
+ },
+ "Health Information Science and Systems": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "2047-2501"
+  ],
+  "method": "crossref",
+  "n_total": 168,
+  "n_with_dates": 167,
+  "median_days": 171,
+  "q1": 102.0,
+  "q3": 274.0,
+  "mean": 197.0,
+  "share_le_72d": 0.108,
+  "share_le_60d": 0.078
+ },
+ "International Journal of Intelligent Systems": {
+  "publisher": "Wiley",
+  "issn": [
+   "0884-8173"
+  ],
+  "method": "crossref",
+  "n_total": 272,
+  "n_with_dates": 251,
+  "median_days": 217,
+  "q1": 133.0,
+  "q3": 342.0,
+  "mean": 242.7,
+  "share_le_72d": 0.092,
+  "share_le_60d": 0.064
+ },
+ "Expert Systems": {
+  "publisher": "Wiley",
+  "issn": [
+   "0266-4720"
+  ],
+  "method": "crossref",
+  "n_total": 342,
+  "n_with_dates": 268,
+  "median_days": 205.5,
+  "q1": 129.2,
+  "q3": 344.8,
+  "mean": 247.2,
+  "share_le_72d": 0.104,
+  "share_le_60d": 0.078
+ },
+ "Computational Intelligence": {
+  "publisher": "Wiley",
+  "issn": [
+   "0824-7935"
+  ],
+  "method": "crossref",
+  "n_total": 254,
+  "n_with_dates": 155,
+  "median_days": 255,
+  "q1": 155.0,
+  "q3": 363.0,
+  "mean": 279.7,
+  "share_le_72d": 0.071,
+  "share_le_60d": 0.058
+ },
+ "Int. J. Production Research": {
+  "publisher": "Taylor & Francis",
+  "issn": [
+   "0020-7543"
+  ],
+  "method": "crossref",
+  "n_total": 403,
+  "n_with_dates": 356,
+  "median_days": 250.5,
+  "q1": 147.2,
+  "q3": 351.5,
+  "mean": 263.6,
+  "share_le_72d": 0.076,
+  "share_le_60d": 0.056
+ },
+ "Production Planning & Control": {
+  "publisher": "Taylor & Francis",
+  "issn": [
+   "0953-7287"
+  ],
+  "method": "crossref",
+  "n_total": 175,
+  "n_with_dates": 146,
+  "median_days": 256.5,
+  "q1": 152.8,
+  "q3": 411.0,
+  "mean": 300.9,
+  "share_le_72d": 0.082,
+  "share_le_60d": 0.062
+ },
+ "Virtual and Physical Prototyping": {
+  "publisher": "Taylor & Francis",
+  "issn": [
+   "1745-2759"
+  ],
+  "method": "crossref",
+  "n_total": 340,
+  "n_with_dates": 271,
+  "median_days": 90,
+  "q1": 58.0,
+  "q3": 173.0,
+  "mean": 127.5,
+  "share_le_72d": 0.369,
+  "share_le_60d": 0.273
+ },
+ "GIScience & Remote Sensing": {
+  "publisher": "Taylor & Francis",
+  "issn": [
+   "1548-1603"
+  ],
+  "method": "crossref",
+  "n_total": 250,
+  "n_with_dates": 217,
+  "median_days": 161,
+  "q1": 115.0,
+  "q3": 237.5,
+  "mean": 189.8,
+  "share_le_72d": 0.12,
+  "share_le_60d": 0.088
+ },
+ "Applied Artificial Intelligence": {
+  "publisher": "Taylor & Francis",
+  "issn": [
+   "0883-9514"
+  ],
+  "method": "crossref",
+  "n_total": 172,
+  "n_with_dates": 117,
+  "median_days": 180,
+  "q1": 92.0,
+  "q3": 293.5,
+  "mean": 222.4,
+  "share_le_72d": 0.137,
+  "share_le_60d": 0.103
+ },
+ "Bioinformatics": {
+  "publisher": "Oxford University Press",
+  "issn": [
+   "1367-4803",
+   "1367-4811"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "2342",
+  "n_total": 400,
+  "n_with_dates": 397,
+  "median_days": 157,
+  "q1": 124.0,
+  "q3": 202.0,
+  "mean": 175.2,
+  "share_le_72d": 0.013,
+  "share_le_60d": 0.005
+ },
+ "Briefings in Bioinformatics": {
+  "publisher": "Oxford University Press",
+  "issn": [
+   "1467-5463",
+   "1477-4054"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "2100",
+  "n_total": 400,
+  "n_with_dates": 399,
+  "median_days": 129,
+  "q1": 92.0,
+  "q3": 178.0,
+  "mean": 140.5,
+  "share_le_72d": 0.1,
+  "share_le_60d": 0.05
+ },
+ "JAMIA": {
+  "publisher": "Oxford University Press",
+  "issn": [
+   "1067-5027",
+   "1527-974X"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "802",
+  "n_total": 400,
+  "n_with_dates": 389,
+  "median_days": 119,
+  "q1": 85.0,
+  "q3": 159.0,
+  "mean": 126.7,
+  "share_le_72d": 0.165,
+  "share_le_60d": 0.129
+ },
+ "GigaScience": {
+  "publisher": "Oxford University Press",
+  "issn": [
+   "2047-217X"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "403",
+  "n_total": 400,
+  "n_with_dates": 391,
+  "median_days": 180,
+  "q1": 131.0,
+  "q3": 237.0,
+  "mean": 189.4,
+  "share_le_72d": 0.077,
+  "share_le_60d": 0.051
+ },
+ "Database (Oxford)": {
+  "publisher": "Oxford University Press",
+  "issn": [
+   "1758-0463"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "281",
+  "n_total": 281,
+  "n_with_dates": 280,
+  "median_days": 160.5,
+  "q1": 122.0,
+  "q3": 215.8,
+  "mean": 174.3,
+  "share_le_72d": 0.036,
+  "share_le_60d": 0.021
+ },
+ "Computers in Biology and Medicine": {
+  "publisher": "Elsevier",
+  "issn": [
+   "0010-4825",
+   "1879-0534"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "3724",
+  "n_total": 400,
+  "n_with_dates": 359,
+  "median_days": 120,
+  "q1": 76.0,
+  "q3": 196.0,
+  "mean": 161.4,
+  "share_le_72d": 0.22,
+  "share_le_60d": 0.128
+ },
+ "Comput Methods Programs Biomed": {
+  "publisher": "Elsevier",
+  "issn": [
+   "0169-2607",
+   "1872-7565"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "1456",
+  "n_total": 400,
+  "n_with_dates": 400,
+  "median_days": 189.0,
+  "q1": 137.2,
+  "q3": 246.8,
+  "mean": 201.5,
+  "share_le_72d": 0.028,
+  "share_le_60d": 0.007
+ },
+ "Journal of Biomedical Informatics": {
+  "publisher": "Elsevier",
+  "issn": [
+   "1532-0464",
+   "1532-0480"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "517",
+  "n_total": 400,
+  "n_with_dates": 399,
+  "median_days": 143,
+  "q1": 110.0,
+  "q3": 181.0,
+  "mean": 151.0,
+  "share_le_72d": 0.03,
+  "share_le_60d": 0.01
+ },
+ "Artificial Intelligence in Medicine": {
+  "publisher": "Elsevier",
+  "issn": [
+   "0933-3657",
+   "1873-2860"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "573",
+  "n_total": 400,
+  "n_with_dates": 399,
+  "median_days": 269,
+  "q1": 180.0,
+  "q3": 367.0,
+  "mean": 286.1,
+  "share_le_72d": 0.008,
+  "share_le_60d": 0.005
+ },
+ "Medical Image Analysis": {
+  "publisher": "Elsevier",
+  "issn": [
+   "1361-8415",
+   "1361-8423"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "1189",
+  "n_total": 400,
+  "n_with_dates": 398,
+  "median_days": 231.5,
+  "q1": 169.8,
+  "q3": 315.0,
+  "mean": 256.9,
+  "share_le_72d": 0.003,
+  "share_le_60d": 0.0
+ },
+ "Int. J. Medical Informatics": {
+  "publisher": "Elsevier",
+  "issn": [
+   "1386-5056",
+   "1872-8243"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "1157",
+  "n_total": 400,
+  "n_with_dates": 400,
+  "median_days": 92.0,
+  "q1": 59.2,
+  "q3": 150.8,
+  "mean": 118.3,
+  "share_le_72d": 0.355,
+  "share_le_60d": 0.253
+ },
+ "Neural Networks": {
+  "publisher": "Elsevier",
+  "issn": [
+   "0893-6080",
+   "1879-2782"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "3624",
+  "n_total": 400,
+  "n_with_dates": 399,
+  "median_days": 220,
+  "q1": 166.0,
+  "q3": 291.0,
+  "mean": 237.8,
+  "share_le_72d": 0.008,
+  "share_le_60d": 0.003
+ },
+ "IEEE J. Biomed. Health Inform.": {
+  "publisher": "IEEE",
+  "issn": [
+   "2168-2194",
+   "2168-2208"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "2891",
+  "n_with_dates": 0,
+  "n_total": 400
+ },
+ "IEEE Trans. Neural Syst. Rehabil. Eng.": {
+  "publisher": "IEEE",
+  "issn": [
+   "1534-4320",
+   "1558-0210"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "1264",
+  "n_with_dates": 0,
+  "n_total": 400
+ },
+ "Nucleic Acids Research": {
+  "publisher": "Oxford University Press",
+  "issn": [
+   "0305-1048",
+   "1362-4962"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "4352",
+  "n_total": 400,
+  "n_with_dates": 397,
+  "median_days": 75,
+  "q1": 41.0,
+  "q3": 191.0,
+  "mean": 127.2,
+  "share_le_72d": 0.484,
+  "share_le_60d": 0.423
+ },
+ "npj Digital Medicine": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "2398-6352"
+  ],
+  "method": "crossref",
+  "n_total": 454,
+  "n_with_dates": 446,
+  "median_days": 149.0,
+  "q1": 108.0,
+  "q3": 214.0,
+  "mean": 165.6,
+  "share_le_72d": 0.103,
+  "share_le_60d": 0.083
+ },
+ "BMC Bioinformatics": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "1471-2105"
+  ],
+  "method": "crossref",
+  "n_total": 368,
+  "n_with_dates": 361,
+  "median_days": 146,
+  "q1": 98.0,
+  "q3": 222.5,
+  "mean": 177.7,
+  "share_le_72d": 0.122,
+  "share_le_60d": 0.069
+ },
+ "J. Medical Internet Research": {
+  "publisher": "JMIR Publications",
+  "issn": [
+   "1438-8871"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "4061",
+  "n_total": 400,
+  "n_with_dates": 397,
+  "median_days": 148,
+  "q1": 94.5,
+  "q3": 207.0,
+  "mean": 152.8,
+  "share_le_72d": 0.169,
+  "share_le_60d": 0.144
+ },
+ "Diagnostics/PLOS Comput Biol": {
+  "publisher": "PLOS",
+  "issn": [
+   "1553-7358"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "2524",
+  "n_total": 400,
+  "n_with_dates": 368,
+  "median_days": 196.0,
+  "q1": 146.0,
+  "q3": 273.0,
+  "mean": 219.7,
+  "share_le_72d": 0.005,
+  "share_le_60d": 0.003
+ }
+}

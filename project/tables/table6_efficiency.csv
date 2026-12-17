@@ -1,0 +1,12 @@
+Model,params,flops_per_window,size_kb,latency_ms_batch1,throughput_beats_per_s_batch1024,flops_per_beat,ratio_flops_vs_base,ratio_latency_vs_base_batch1,extra_params_vs_base,latency_ms_per_beat_batched
+cnn_out4,34692.0,2771456.0,146.44,0.12,14218.14,,,,,
+cnn_out5,34757.0,2771584.0,146.69,0.13,13569.01,,,,,
+resnet_out4,244884.0,23704064.0,993.93,0.63,2981.49,,,,,
+resnet_out5,244949.0,23704192.0,994.18,0.67,3007.44,,,,,
+tiny_out4,4548.0,149648.0,28.13,0.22,95886.60,,,,,
+tiny_out5,4581.0,149712.0,28.26,0.22,95931.65,,,,,
+cnn_DAT_T3,,,,,,8314752.0,3.00,3.13,65.0,
+resnet_DAT_T3,,,,,,71112576.0,3.00,3.23,65.0,
+tiny_DAT_T3,,,,,,449136.0,3.00,3.10,33.0,
+lgbm,,,,,6771.33,,,,,0.15
+logreg,,,,,36799.97,,,,,0.03

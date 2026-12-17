@@ -1,0 +1,2 @@
+# v2 (post-hoc stronger neural recipe, selected by DS1-only cross-validation; see results/deviations.md items 9-10)
+train: {wd: 0.01, dropout: 0.5}

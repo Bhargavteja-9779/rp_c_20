@@ -1,0 +1,58 @@
+== CAAI Trans. Intelligence Technology
+   {'n_with_dates': 183, 'median_days': 222, 'q1': 147.0, 'q3': 352.0, 'share_le_72d': 0.066}
+== Advanced Intelligent Systems
+   {'n_with_dates': 69, 'median_days': 164, 'q1': 101.5, 'q3': 285.5, 'share_le_72d': 0.101}
+== Human-centric Computing and Information Sciences
+   {'n_with_dates': 0}
+== Journal of Cloud Computing
+   {'n_with_dates': 234, 'median_days': 138.5, 'q1': 81.8, 'q3': 238.0, 'share_le_72d': 0.222}
+== Cybersecurity
+   {'n_with_dates': 295, 'median_days': 120, 'q1': 87.0, 'q3': 171.0, 'share_le_72d': 0.159}
+== Journal of Supercomputing
+   {'n_with_dates': 0}
+== Soft Computing
+   {'n_with_dates': 61, 'median_days': 337, 'q1': 174.5, 'q3': 479.0, 'share_le_72d': 0.016}
+== Cluster Computing
+   {'n_with_dates': 451, 'median_days': 182, 'q1': 127.0, 'q3': 226.0, 'share_le_72d': 0.033}
+== Int. J. Computational Intelligence Systems
+   {'n_with_dates': 380, 'median_days': 126.5, 'q1': 86.0, 'q3': 178.8, 'share_le_72d': 0.158}
+== Int. J. Digital Earth
+   {'n_with_dates': 331, 'median_days': 174, 'q1': 120.0, 'q3': 255.0, 'share_le_72d': 0.091}
+== Geocarto International
+   {'n_with_dates': 207, 'median_days': 142, 'q1': 93.0, 'q3': 234.0, 'share_le_72d': 0.135}
+== Big Earth Data
+   {'n_with_dates': 115, 'median_days': 142, 'q1': 97.0, 'q3': 227.0, 'share_le_72d': 0.157}
+== Journal of Medical Internet Research
+   {'n_with_dates': 397, 'median_days': 148, 'q1': 94.5, 'q3': 207.0, 'share_le_72d': 0.169}
+== JMIR Medical Informatics
+   {'n_with_dates': 399, 'median_days': 189, 'q1': 135.0, 'q3': 242.0, 'share_le_72d': 0.1}
+== JACS Au
+   {'n_with_dates': 399, 'median_days': 60, 'q1': 45.0, 'q3': 78.0, 'share_le_72d': 0.697}
+== J. Chem. Inf. Model.
+   {'n_with_dates': 397, 'median_days': 85, 'q1': 62.0, 'q3': 113.0, 'share_le_72d': 0.353}
+== Chemical Science
+   {'n_with_dates': 394, 'median_days': 72.0, 'q1': 51.0, 'q3': 100.0, 'share_le_72d': 0.503}
+== Materials Today Bio
+   {'n_with_dates': 400, 'median_days': 103.0, 'q1': 75.2, 'q3': 146.0, 'share_le_72d': 0.23}
+== Comput. Struct. Biotechnol. J.
+   {'n_with_dates': 400, 'median_days': 90.0, 'q1': 64.0, 'q3': 119.0, 'share_le_72d': 0.35}
+== Frontiers in Plant Science
+   {'n_with_dates': 400, 'median_days': 58.0, 'q1': 41.0, 'q3': 79.0, 'share_le_72d': 0.698}
+== Frontiers in Bioeng. & Biotechnol.
+   {'n_with_dates': 400, 'median_days': 63.0, 'q1': 43.0, 'q3': 90.0, 'share_le_72d': 0.603}
+== Frontiers in Artificial Intelligence
+   {'n_with_dates': 400, 'median_days': 77.0, 'q1': 57.0, 'q3': 106.0, 'share_le_72d': 0.458}
+== Frontiers in Pharmacology
+   {'n_with_dates': 400, 'median_days': 63.0, 'q1': 46.0, 'q3': 93.0, 'share_le_72d': 0.588}
+== Frontiers in Public Health
+   {'n_with_dates': 400, 'median_days': 70.5, 'q1': 49.0, 'q3': 99.8, 'share_le_72d': 0.525}
+== Photoacoustics
+   {'n_with_dates': 305, 'median_days': 79, 'q1': 52.0, 'q3': 119.5, 'share_le_72d': 0.443}
+== Scientific Data
+   {'n_with_dates': 476, 'median_days': 170.0, 'q1': 125.0, 'q3': 224.0, 'share_le_72d': 0.063}
+== Communications Medicine
+   {'n_with_dates': 409, 'median_days': 292, 'q1': 215.0, 'q3': 399.0, 'share_le_72d': 0.005}
+== Journal of Healthcare Informatics Research
+   {'n_with_dates': 70, 'median_days': 180.5, 'q1': 127.8, 'q3': 256.0, 'share_le_72d': 0.086}
+== Environ. Sci. Pollut. Res.
+   {'n_with_dates': 0}

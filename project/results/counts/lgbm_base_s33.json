@@ -1,0 +1,1 @@
+{"task": {"id": "lgbm_base_s33", "kind": "lgbm", "arch": "lgbm", "variant": "base", "seed": 33, "tta": true, "noise": false, "shift": false}, "train_sec": 15.196723222732544, "total_sec": 571.7418496608734, "history": null}

@@ -1,0 +1,1 @@
+{"task": {"id": "logreg_JX_s11", "kind": "logreg", "arch": "logreg", "variant": "JX", "seed": 11, "tta": true, "noise": false, "shift": false}, "train_sec": 4.483827590942383, "total_sec": 139.3843276500702, "history": null}

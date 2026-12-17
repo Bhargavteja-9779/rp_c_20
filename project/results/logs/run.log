@@ -1,0 +1,135 @@
+11:07:00 mode=full stages=['prepare'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+11:07:19 prepared mitdb ds1: 22 records (19s)
+11:07:49 prepared mitdb ds2_full: 22 records (49s)
+11:08:31 prepared svdb None: 78 records (91s)
+11:09:09 prepared incartdb None: 75 records (129s)
+11:11:15 prepared noisy DS2 (em): 84 records (255s)
+11:13:22 prepared noisy DS2 (ma): 84 records (382s)
+11:13:22 finished in 6.4 min
+11:17:10 mode=full stages=['audit', 'train', 'analysis', 'efficiency', 'tables', 'figures'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+11:18:35 audit done -> audit.json
+11:18:36 train/eval: 57 tasks, 4 workers
+14:34:43 mode=full stages=['train', 'analysis', 'efficiency', 'tables', 'figures'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+14:35:11 train/eval: 57 tasks, 4 workers
+14:59:33 [1/57] cnn_base_s22: done (1460s; elapsed 24.4 min)
+14:59:55 [2/57] cnn_base_s11: done (1482s; elapsed 24.7 min)
+15:00:07 [3/57] cnn_base_s33: done (1494s; elapsed 24.9 min)
+15:00:25 [4/57] cnn_base_s44: done (1512s; elapsed 25.2 min)
+15:21:21 [5/57] cnn_JX_s11: done (1286s; elapsed 46.2 min)
+15:22:05 [6/57] cnn_JX_s33: done (1300s; elapsed 46.9 min)
+15:22:06 [7/57] cnn_base_s55: done (1354s; elapsed 46.9 min)
+15:22:37 [8/57] cnn_JX_s22: done (1350s; elapsed 47.4 min)
+15:23:59 [9/57] tiny_base_s11: done (112s; elapsed 48.8 min)
+15:24:28 [10/57] tiny_base_s22: done (111s; elapsed 49.3 min)
+15:25:46 [11/57] tiny_base_s33: done (107s; elapsed 50.6 min)
+15:26:14 [12/57] tiny_base_s44: done (106s; elapsed 51.1 min)
+15:27:49 [13/57] tiny_base_s55: done (123s; elapsed 52.6 min)
+15:28:16 [14/57] tiny_JX_s11: done (122s; elapsed 53.1 min)
+15:29:49 [15/57] tiny_JX_s22: done (121s; elapsed 54.6 min)
+15:30:15 [16/57] tiny_JX_s33: done (119s; elapsed 55.1 min)
+15:31:47 [17/57] tiny_JX_s44: done (118s; elapsed 56.6 min)
+15:32:08 [18/57] tiny_JX_s55: done (113s; elapsed 56.9 min)
+15:41:06 [19/57] lgbm_base_s11: done (558s; elapsed 65.9 min)
+15:41:32 [20/57] lgbm_base_s22: done (565s; elapsed 66.4 min)
+15:42:21 [21/57] cnn_JX_s44: done (1259s; elapsed 67.2 min)
+15:43:52 [22/57] cnn_JX_s55: done (1307s; elapsed 68.7 min)
+15:50:37 [23/57] lgbm_base_s33: done (572s; elapsed 75.4 min)
+15:51:16 [24/57] lgbm_base_s44: done (583s; elapsed 76.1 min)
+15:52:04 [25/57] lgbm_base_s55: done (583s; elapsed 76.9 min)
+15:58:20 [26/57] lgbm_JX_s11: done (868s; elapsed 83.2 min)
+16:05:37 [27/57] lgbm_JX_s22: done (900s; elapsed 90.4 min)
+16:05:55 [28/57] lgbm_JX_s33: done (879s; elapsed 90.7 min)
+16:06:56 [29/57] lgbm_JX_s44: done (892s; elapsed 91.7 min)
+16:07:58 [30/57] logreg_base_s11: done (141s; elapsed 92.8 min)
+16:08:14 [31/57] logreg_JX_s11: done (139s; elapsed 93.1 min)
+16:13:04 [32/57] lgbm_JX_s55: done (884s; elapsed 97.9 min)
+16:46:27 [33/57] resnet_base_s11: done (2372s; elapsed 131.3 min)
+16:46:58 [34/57] resnet_base_s22: done (2339s; elapsed 131.8 min)
+16:47:07 [35/57] resnet_base_s33: done (2333s; elapsed 131.9 min)
+16:47:28 mode=full stages=['analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+16:47:50 analysis: 1960 raw rows, 193 paired comparisons
+16:47:50 finished in 0.4 min
+16:52:59 [36/57] resnet_base_s44: done (2395s; elapsed 137.8 min)
+17:24:29 [37/57] resnet_base_s55: done (2282s; elapsed 169.3 min)
+17:26:23 [38/57] resnet_JX_s11: done (2365s; elapsed 171.2 min)
+17:26:40 [39/57] resnet_JX_s22: done (2373s; elapsed 171.5 min)
+17:30:33 [40/57] resnet_JX_s33: done (2255s; elapsed 175.4 min)
+17:33:21 [41/57] cnn_J_s11: done (401s; elapsed 178.2 min)
+17:36:57 [42/57] cnn_J_s22: done (383s; elapsed 181.8 min)
+17:39:51 [43/57] cnn_J_s33: done (390s; elapsed 184.7 min)
+17:43:27 [44/57] cnn_X_s11: done (391s; elapsed 188.3 min)
+17:46:13 [45/57] cnn_X_s22: done (382s; elapsed 191.0 min)
+17:49:49 [46/57] cnn_X_s33: done (382s; elapsed 194.6 min)
+17:52:47 [47/57] cnn_U_s11: done (394s; elapsed 197.6 min)
+17:56:19 [48/57] cnn_U_s22: done (390s; elapsed 201.1 min)
+17:59:38 [49/57] cnn_U_s33: done (410s; elapsed 204.5 min)
+18:01:25 [50/57] resnet_JX_s44: done (2215s; elapsed 206.2 min)
+18:03:50 [51/57] resnet_JX_s55: done (2247s; elapsed 208.7 min)
+18:14:59 [52/57] cnn_CA_s11: done (1120s; elapsed 219.8 min)
+18:19:26 [53/57] cnn_CA_s22: done (1189s; elapsed 224.3 min)
+18:20:50 [54/57] cnn_CA_s33: done (1165s; elapsed 225.7 min)
+18:23:42 [55/57] cnn_DIL_s11: done (1191s; elapsed 228.5 min)
+18:39:33 [56/57] cnn_DIL_s22: done (1474s; elapsed 244.4 min)
+18:43:09 [57/57] cnn_DIL_s33: done (1423s; elapsed 248.0 min)
+18:43:16 analysis: 3168 raw rows, 286 paired comparisons
+18:43:31 efficiency done
+18:43:34 finished in 249.1 min
+18:45:39 mode=full stages=['posthoc_shift'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+18:45:39 mode=full stages=['posthoc_fusion'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+18:45:54 posthoc shift: tiny base seed 11 done
+18:46:05 posthoc shift: tiny base seed 22 done
+18:46:17 posthoc shift: tiny base seed 33 done
+18:46:30 posthoc shift: tiny base seed 44 done
+18:46:40 posthoc shift: tiny base seed 55 done
+18:46:50 posthoc shift: tiny JX seed 11 done
+18:46:56 posthoc fusion: cnn base seed 11 done
+18:47:00 posthoc shift: tiny JX seed 22 done
+18:47:12 posthoc shift: tiny JX seed 33 done
+18:47:24 posthoc shift: tiny JX seed 44 done
+18:47:36 posthoc shift: tiny JX seed 55 done
+18:48:07 posthoc fusion: cnn base seed 22 done
+18:48:40 posthoc shift: lgbm base seed 11 done
+18:49:19 posthoc fusion: cnn base seed 33 done
+18:49:49 posthoc shift: lgbm base seed 22 done
+18:50:33 posthoc fusion: cnn base seed 44 done
+18:50:57 posthoc shift: lgbm base seed 33 done
+18:51:43 posthoc fusion: cnn base seed 55 done
+18:51:58 posthoc shift: lgbm base seed 44 done
+18:52:54 posthoc shift: lgbm base seed 55 done
+18:53:04 posthoc fusion: cnn JX seed 11 done
+18:54:28 posthoc shift: lgbm JX seed 11 done
+18:54:28 posthoc fusion: cnn JX seed 22 done
+18:55:40 posthoc fusion: cnn JX seed 33 done
+18:56:23 posthoc shift: lgbm JX seed 22 done
+18:56:52 posthoc fusion: cnn JX seed 44 done
+18:58:04 posthoc fusion: cnn JX seed 55 done
+18:58:04 finished in 12.5 min
+18:58:20 posthoc shift: lgbm JX seed 33 done
+18:59:51 mode=full stages=['posthoc_analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+18:59:53 posthoc analysis done
+18:59:53 finished in 0.1 min
+19:00:23 posthoc shift: lgbm JX seed 44 done
+19:02:00 posthoc shift: lgbm JX seed 55 done
+19:07:09 posthoc shift: resnet base seed 11 done
+19:11:52 mode=full stages=['analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+19:12:07 posthoc shift: resnet JX seed 11 done
+19:12:07 finished in 26.5 min
+19:12:22 analysis: 3168 raw rows, 286 paired comparisons
+19:12:22 finished in 0.5 min
+19:21:26 mode=full stages=['posthoc_analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+19:21:29 posthoc analysis done
+19:21:29 finished in 0.1 min
+19:21:32 mode=full stages=['efficiency', 'tables', 'figures'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+19:21:49 efficiency done
+19:21:53 finished in 0.4 min
+19:31:43 mode=full stages=['analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+19:32:19 analysis: 3168 raw rows, 406 paired comparisons
+19:32:19 finished in 0.6 min
+19:33:15 mode=full stages=['analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+19:33:52 analysis: 3168 raw rows, 406 paired comparisons
+19:33:52 finished in 0.6 min
+20:12:11 mode=full stages=['efficiency'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+20:12:25 efficiency done
+20:12:25 finished in 0.3 min
+20:16:59 mode=full stages=['tables', 'figures'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+20:17:04 finished in 0.1 min

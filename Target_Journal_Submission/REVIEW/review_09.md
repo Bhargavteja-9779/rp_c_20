@@ -1,0 +1,14 @@
+# Review round 9 — associate editor (scope, significance, desk-rejection risk, ethics, journal fit)
+
+**Brief.** Decide as an editor whether the paper goes to review, and whether it fits the journal and its stated process.
+
+| # | Severity | Finding | Action taken | Status |
+|---|---|---|---|---|
+| 9.1 | Moderate | **Scope fit.** JKSU-CIS describes itself (secondary sources; guidelines not readable) as covering computing foundations and applications, including AI and signal processing, and recent issues contain ECG/wearable-sensor learning papers (DOIs in `journal_selection/selected_journal.md`). The paper is an evaluation-methodology study of ML on a physiological signal; fit is plausible, judged, not verified. | Cover letter states the fit without claiming more. | Open (guidelines unverified). |
+| 9.2 | Major | **Significance / novelty.** An editor will weigh: (a) the central hypotheses are mostly not supported; (b) the strongest positive finding (LightGBM is damaged by detector offsets and DAT repairs it) is partly built into the features (position-dependent by construction); (c) novelty over Dias 2021 / DeepArrhythmia is modest. | The paper is framed as a measurement and methodology study with honest negative results and a reproducible protocol, not as a new state of the art; no SOTA claim is made. The LightGBM control experiment (round 8) tests whether measured offsets matter for the model that benefits. | Open / disclosed — this is the main acceptance risk. |
+| 9.3 | Moderate | **Process claims.** The user's ceiling is 72 days to acceptance. The measured Springer-era 2026 median is 69 d (IQR 53–94 d), 54.8 % of 2026 acceptances ≤ 72 d; first-decision time, acceptance rate, APC and guidelines are unverified. | `journal_verification.md` and the final message state that 72 days is a median for this journal, **not a guarantee**, and that about 45 % of papers took longer. | Closed / disclosed. |
+| 9.4 | Moderate | **Ethics.** Public, de-identified PhysioNet data only; no human or animal subjects; no clinical claim. | Declarations state this; Limitations state the benchmark nature. | Closed. |
+| 9.5 | Moderate | **AI-authorship.** The design, code, analysis and draft were produced by an AI agent. Many publishers do not accept AI systems as authors and require disclosure; the journal's policy could not be read. | Disclosure in "Use of AI tools" and in Limitations; authors must check the policy and take responsibility; author contributions are left for the authors. | **Open — author action.** |
+| 9.6 | Minor | Reproducibility package, data/code availability. | Code, configs, pre-registration, deviation log, result files and run commands are provided; a DOI-bearing repository still has to be created by the authors. | Open — author action. |
+
+**Editor's decision if received today:** send for review; the likeliest outcomes are **major revision or reject-with-encouragement-to-resubmit**, driven by 9.2.

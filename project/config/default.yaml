@@ -1,0 +1,19 @@
+# Full-mode configuration (all values fixed in experiments/PREREGISTRATION.md)
+paths: {raw: data/raw, cache: results/cache, results: results, models: results/models}
+signal: {fs: 360, band: [0.5, 40.0], snap_band: [5.0, 20.0], snap_win_ms: 75, norm_pct: [1, 99]}
+window: {left: 108, right: 144}          # samples at 360 Hz: -0.30 s ... +0.40 s
+matching: {tol_ms: 150}
+detectors: {seen: [xqrs, pantompkins1985, hamilton2002], unseen: [elgendi2010, rodrigues2021]}
+data:
+  external_max_sec: 600
+  ds2_primary_exclude: [202]
+  val_positions: [2, 7, 12, 17]
+  val_positions_fallback: [3, 8, 13, 18]
+  max_train_records: null
+  max_test_records: null
+tta: {delta: 4}
+train: {epochs: 12, batch: 256, lr: 0.002, wd: 0.0001, amp_scale: [0.9, 1.1], noise_sd: 0.01, workers: 4}
+seeds: {main: [11, 22, 33, 44, 55], ablation: [11, 22, 33]}
+bootstrap: {B: 2000, seed: 20261217}
+robustness: {noise_types: [em, ma], snr_db: [24, 12, 6, 0]}
+shift_curve: {max_shift: 30, step: 3}

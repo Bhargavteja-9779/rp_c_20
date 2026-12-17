@@ -1,0 +1,4354 @@
+{
+ "cnn:base": {
+  "ds2": {
+   "annotation": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.878847338736433,
+     "confused_as": [
+      0.878847338736433,
+      0.018702308166263806,
+      0.0649651642257927,
+      0.0374851888715105
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 37085.6
+    },
+    "S": {
+     "n_ref": 1782.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.08731762065095398,
+     "confused_as": [
+      0.8542087542087542,
+      0.08731762065095398,
+      0.036139169472502806,
+      0.022334455667789
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 155.6
+    },
+    "V": {
+     "n_ref": 3201.9999999999995,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8792004996876953,
+     "confused_as": [
+      0.07520299812617116,
+      0.018988132417239227,
+      0.8792004996876953,
+      0.026608369768894444
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 2815.2
+    },
+    "F": {
+     "n_ref": 387.00000000000006,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.01498708010335917,
+     "confused_as": [
+      0.7622739018087854,
+      0.0067183462532299735,
+      0.21602067183462528,
+      0.01498708010335917
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 5.8
+    },
+    "false_detections_total": 0.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "xqrs": {
+    "N": {
+     "n_ref": 42197.99999999999,
+     "missed_rate": 0.000568747333996872,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8862616778109736,
+     "confused_as": [
+      0.8857576188444951,
+      0.018910848855395995,
+      0.055964737665292204,
+      0.038798047300819954
+     ],
+     "false_detections_labelled_as_class": 15.2,
+     "true_positives": 37377.2
+    },
+    "S": {
+     "n_ref": 1782.0,
+     "missed_rate": 0.002244668911335578,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.09876265466816647,
+     "confused_as": [
+      0.8343434343434343,
+      0.09854096520763186,
+      0.042312008978675646,
+      0.02255892255892256
+     ],
+     "false_detections_labelled_as_class": 6.2,
+     "true_positives": 175.6
+    },
+    "V": {
+     "n_ref": 3202.0000000000005,
+     "missed_rate": 0.038725796377264206,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8617283950617283,
+     "confused_as": [
+      0.07995003123048094,
+      0.022111180512179883,
+      0.8283572767020612,
+      0.030855715178013735
+     ],
+     "false_detections_labelled_as_class": 35.6,
+     "true_positives": 2652.4
+    },
+    "F": {
+     "n_ref": 386.99999999999994,
+     "missed_rate": 0.010335917312661501,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.017754569190600523,
+     "confused_as": [
+      0.799483204134367,
+      0.005684754521963826,
+      0.16692506459948322,
+      0.01757105943152455
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 6.8
+    },
+    "false_detections_total": 57.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "pantompkins1985": {
+    "N": {
+     "n_ref": 42198.00000000001,
+     "missed_rate": 0.0011137968624105406,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7981779791701263,
+     "confused_as": [
+      0.7972889710412815,
+      0.020508080951703866,
+      0.08962036115455707,
+      0.09146878999004691
+     ],
+     "false_detections_labelled_as_class": 53.0,
+     "true_positives": 33644.0
+    },
+    "S": {
+     "n_ref": 1782.0,
+     "missed_rate": 0.0028058361391694723,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.13764772087788407,
+     "confused_as": [
+      0.5932659932659933,
+      0.1372615039281706,
+      0.22794612794612795,
+      0.03872053872053872
+     ],
+     "false_detections_labelled_as_class": 9.2,
+     "true_positives": 244.6
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.010306058713304185,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8381192805301357,
+     "confused_as": [
+      0.08906933166770768,
+      0.025921299188007497,
+      0.8294815740162399,
+      0.04522173641474079
+     ],
+     "false_detections_labelled_as_class": 54.0,
+     "true_positives": 2656.0
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.002583979328165375,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.06010362694300518,
+     "confused_as": [
+      0.6842377260981912,
+      0.0031007751937984496,
+      0.2501291989664083,
+      0.059948320413436694
+     ],
+     "false_detections_labelled_as_class": 3.8,
+     "true_positives": 23.2
+    },
+    "false_detections_total": 120.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "hamilton2002": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.004123418171477321,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7954882924043404,
+     "confused_as": [
+      0.7922081615242428,
+      0.013891653632873598,
+      0.07854400682496801,
+      0.11123275984643823
+     ],
+     "false_detections_labelled_as_class": 193.2,
+     "true_positives": 33429.6
+    },
+    "S": {
+     "n_ref": 1782.0,
+     "missed_rate": 0.0016835016835016834,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.12051714446318157,
+     "confused_as": [
+      0.581705948372615,
+      0.12031425364758698,
+      0.2526374859708193,
+      0.04365881032547699
+     ],
+     "false_detections_labelled_as_class": 34.2,
+     "true_positives": 214.4
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.02873204247345409,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8587138263665595,
+     "confused_as": [
+      0.08544659587757653,
+      0.0179262960649594,
+      0.8340412242348532,
+      0.033853841349156776
+     ],
+     "false_detections_labelled_as_class": 118.2,
+     "true_positives": 2670.6
+    },
+    "F": {
+     "n_ref": 386.99999999999994,
+     "missed_rate": 0.01550387596899225,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.07926509186351707,
+     "confused_as": [
+      0.7984496124031009,
+      0.003617571059431525,
+      0.10439276485788115,
+      0.07803617571059432
+     ],
+     "false_detections_labelled_as_class": 12.4,
+     "true_positives": 30.2
+    },
+    "false_detections_total": 357.99999999999994,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "elgendi2010": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.06545333902080668,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8770818541434222,
+     "confused_as": [
+      0.8196739181951751,
+      0.017071899142139437,
+      0.05978482392530452,
+      0.03801601971657425
+     ],
+     "false_detections_labelled_as_class": 5233.2,
+     "true_positives": 34588.6
+    },
+    "S": {
+     "n_ref": 1782.0,
+     "missed_rate": 0.031425364758698095,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.09362688296639629,
+     "confused_as": [
+      0.780246913580247,
+      0.09068462401795735,
+      0.07474747474747474,
+      0.022895622895622893
+     ],
+     "false_detections_labelled_as_class": 564.0,
+     "true_positives": 161.6
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.3985009369144285,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.814122533748702,
+     "confused_as": [
+      0.06895690193628982,
+      0.013803872579637727,
+      0.4896939412866958,
+      0.029044347282948156
+     ],
+     "false_detections_labelled_as_class": 8878.4,
+     "true_positives": 1568.0
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.04392764857881137,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.016216216216216217,
+     "confused_as": [
+      0.7224806201550388,
+      0.0036175710594315244,
+      0.2144702842377261,
+      0.015503875968992248
+     ],
+     "false_detections_labelled_as_class": 712.4,
+     "true_positives": 6.0
+    },
+    "false_detections_total": 15387.999999999998,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "rodrigues2021": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.0011611924735769469,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8754086692448219,
+     "confused_as": [
+      0.8743921512867908,
+      0.014901180150718042,
+      0.07797999905208777,
+      0.03156547703682639
+     ],
+     "false_detections_labelled_as_class": 441.0,
+     "true_positives": 36897.6
+    },
+    "S": {
+     "n_ref": 1782.0,
+     "missed_rate": 0.007295173961840628,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.034595816845675524,
+     "confused_as": [
+      0.6396184062850729,
+      0.03434343434343434,
+      0.28989898989898993,
+      0.028843995510662176
+     ],
+     "false_detections_labelled_as_class": 13.6,
+     "true_positives": 61.2
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.2023735165521549,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8239624119028974,
+     "confused_as": [
+      0.08457214241099313,
+      0.02048719550281074,
+      0.6572142410993129,
+      0.03535290443472829
+     ],
+     "false_detections_labelled_as_class": 44.6,
+     "true_positives": 2104.4
+    },
+    "F": {
+     "n_ref": 387.00000000000006,
+     "missed_rate": 0.015503875968992246,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.009448818897637793,
+     "confused_as": [
+      0.8366925064599482,
+      0.0025839793281653744,
+      0.1359173126614987,
+      0.009302325581395347
+     ],
+     "false_detections_labelled_as_class": 4.8,
+     "true_positives": 3.6
+    },
+    "false_detections_total": 504.00000000000006,
+    "false_detections_rejected_as_X": 0.0
+   }
+  },
+  "svdb": {
+   "annotation": {
+    "N": {
+     "n_ref": 54586.00000000001,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7262814641116769,
+     "confused_as": [
+      0.7262814641116769,
+      0.062136811636683394,
+      0.14682885721613598,
+      0.06475286703550359
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 39644.8
+    },
+    "S": {
+     "n_ref": 3550.9999999999995,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.13348352576738948,
+     "confused_as": [
+      0.594367783722895,
+      0.13348352576738948,
+      0.22804843705998312,
+      0.04410025344973247
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 474.0
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8055386488131466,
+     "confused_as": [
+      0.10846013390139987,
+      0.0451004260499087,
+      0.8055386488131466,
+      0.040900791235544735
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 2647.0
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.1,
+     "confused_as": [
+      0.3,
+      0.05,
+      0.55,
+      0.1
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 0.4
+    },
+    "false_detections_total": 0.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "xqrs": {
+    "N": {
+     "n_ref": 54586.0,
+     "missed_rate": 0.0011541420877147987,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7259945344166682,
+     "confused_as": [
+      0.725156633569047,
+      0.09218480929175979,
+      0.12949474224160043,
+      0.05200967280987799
+     ],
+     "false_detections_labelled_as_class": 38.0,
+     "true_positives": 39583.4
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.001126443255421008,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.1877079221877643,
+     "confused_as": [
+      0.5678400450577302,
+      0.1874964798648268,
+      0.2137426077161363,
+      0.029794424105885665
+     ],
+     "false_detections_labelled_as_class": 19.8,
+     "true_positives": 665.8
+    },
+    "V": {
+     "n_ref": 3286.0000000000005,
+     "missed_rate": 0.09190505173463176,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7804289544235924,
+     "confused_as": [
+      0.11844187461959828,
+      0.0454047474132684,
+      0.7087035909920876,
+      0.03554473524041387
+     ],
+     "false_detections_labelled_as_class": 75.6,
+     "true_positives": 2328.8
+    },
+    "F": {
+     "n_ref": 3.9999999999999996,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.10000000000000002,
+     "confused_as": [
+      0.35000000000000003,
+      0.05000000000000001,
+      0.5000000000000001,
+      0.10000000000000002
+     ],
+     "false_detections_labelled_as_class": 0.6,
+     "true_positives": 0.4
+    },
+    "false_detections_total": 133.99999999999997,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "pantompkins1985": {
+    "N": {
+     "n_ref": 54586.0,
+     "missed_rate": 0.001868610999157293,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.6930695249981645,
+     "confused_as": [
+      0.6917744476605723,
+      0.06801744036932547,
+      0.15339097937200014,
+      0.08494852159894478
+     ],
+     "false_detections_labelled_as_class": 179.2,
+     "true_positives": 37761.2
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.0028161081385525205,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.1396780570460322,
+     "confused_as": [
+      0.5422697831596733,
+      0.13928470853280767,
+      0.21988172345818077,
+      0.0957476767107857
+     ],
+     "false_detections_labelled_as_class": 56.4,
+     "true_positives": 494.6
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.002130249543517955,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.784263494967978,
+     "confused_as": [
+      0.11564211807668898,
+      0.0451004260499087,
+      0.7825928180158247,
+      0.05453438831405964
+     ],
+     "false_detections_labelled_as_class": 287.0,
+     "true_positives": 2571.6
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.05,
+     "confused_as": [
+      0.45,
+      0.0,
+      0.5,
+      0.05
+     ],
+     "false_detections_labelled_as_class": 9.4,
+     "true_positives": 0.2
+    },
+    "false_detections_total": 532.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "hamilton2002": {
+    "N": {
+     "n_ref": 54585.99999999999,
+     "missed_rate": 0.00533103726230169,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7091739570862879,
+     "confused_as": [
+      0.705393324295607,
+      0.07393104459018797,
+      0.14943758472868504,
+      0.06590700912321841
+     ],
+     "false_detections_labelled_as_class": 409.6,
+     "true_positives": 38504.6
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.005632216277105041,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.1450014160294534,
+     "confused_as": [
+      0.5355674457899183,
+      0.14418473669388904,
+      0.2207828780625176,
+      0.09383272317656997
+     ],
+     "false_detections_labelled_as_class": 93.0,
+     "true_positives": 512.0
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.00699939135727328,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7922157523751149,
+     "confused_as": [
+      0.11369446135118685,
+      0.044978697504564825,
+      0.7866707242848447,
+      0.04765672550213025
+     ],
+     "false_detections_labelled_as_class": 348.6,
+     "true_positives": 2585.0
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.05,
+     "confused_as": [
+      0.45,
+      0.0,
+      0.5,
+      0.05
+     ],
+     "false_detections_labelled_as_class": 38.8,
+     "true_positives": 0.2
+    },
+    "false_detections_total": 890.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "elgendi2010": {
+    "N": {
+     "n_ref": 54586.0,
+     "missed_rate": 0.09769904371084161,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7517633443648102,
+     "confused_as": [
+      0.6783167845235042,
+      0.06447807130033342,
+      0.10698713955959403,
+      0.05251896090572675
+     ],
+     "false_detections_labelled_as_class": 5164.4,
+     "true_positives": 37026.6
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.10194311461560124,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.15290059579805582,
+     "confused_as": [
+      0.5578147000844832,
+      0.1373134328358209,
+      0.1652492255702619,
+      0.03767952689383273
+     ],
+     "false_detections_labelled_as_class": 1163.4,
+     "true_positives": 487.6
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.2717589774802191,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7618052653572921,
+     "confused_as": [
+      0.11247717589774803,
+      0.023493609251369448,
+      0.5547778454047474,
+      0.03749239196591601
+     ],
+     "false_detections_labelled_as_class": 6706.8,
+     "true_positives": 1823.0
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.0,
+     "confused_as": [
+      0.5,
+      0.0,
+      0.5,
+      0.0
+     ],
+     "false_detections_labelled_as_class": 823.4,
+     "true_positives": 0.0
+    },
+    "false_detections_total": 13857.999999999998,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "rodrigues2021": {
+    "N": {
+     "n_ref": 54586.0,
+     "missed_rate": 0.0022350053127175467,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7689482961222092,
+     "confused_as": [
+      0.7672296925951709,
+      0.061085259956765475,
+      0.12634375114498222,
+      0.04310629099036383
+     ],
+     "false_detections_labelled_as_class": 355.2,
+     "true_positives": 41880.0
+    },
+    "S": {
+     "n_ref": 3550.9999999999995,
+     "missed_rate": 0.005632216277105042,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.1522514868309261,
+     "confused_as": [
+      0.5980287243030132,
+      0.15139397352858353,
+      0.2096874119966207,
+      0.03525767389467756
+     ],
+     "false_detections_labelled_as_class": 63.6,
+     "true_positives": 537.6
+    },
+    "V": {
+     "n_ref": 3286.0000000000005,
+     "missed_rate": 0.12142422398052341,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7747835122965016,
+     "confused_as": [
+      0.11929397443700546,
+      0.042726719415702975,
+      0.6807060255629945,
+      0.03584905660377358
+     ],
+     "false_detections_labelled_as_class": 208.8,
+     "true_positives": 2236.8
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.05,
+     "confused_as": [
+      0.45,
+      0.0,
+      0.5,
+      0.05
+     ],
+     "false_detections_labelled_as_class": 31.4,
+     "true_positives": 0.2
+    },
+    "false_detections_total": 659.0,
+    "false_detections_rejected_as_X": 0.0
+   }
+  },
+  "incartdb": {
+   "annotation": {
+    "N": {
+     "n_ref": 50637.99999999999,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8163237094671987,
+     "confused_as": [
+      0.8163237094671987,
+      0.06899166633753309,
+      0.0631186065800387,
+      0.05156601761522967
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 41337.0
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.049820788530465954,
+     "confused_as": [
+      0.7430107526881721,
+      0.049820788530465954,
+      0.1318996415770609,
+      0.07526881720430108
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 27.8
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7494543867306853,
+     "confused_as": [
+      0.059857413065619085,
+      0.020282263931325477,
+      0.7494543867306853,
+      0.17040593627237016
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 5151.0
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.4657534246575342,
+     "confused_as": [
+      0.2821917808219178,
+      0.11506849315068493,
+      0.136986301369863,
+      0.4657534246575342
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 34.0
+    },
+    "false_detections_total": 0.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "xqrs": {
+    "N": {
+     "n_ref": 50638.0,
+     "missed_rate": 0.003890359018918599,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8050355861303305,
+     "confused_as": [
+      0.801903708677278,
+      0.09422173071606303,
+      0.05789328172518662,
+      0.04209091986255382
+     ],
+     "false_detections_labelled_as_class": 179.2,
+     "true_positives": 40606.8
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.03225806451612903,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.0374074074074074,
+     "confused_as": [
+      0.7523297491039427,
+      0.03620071684587813,
+      0.10860215053763442,
+      0.07060931899641577
+     ],
+     "false_detections_labelled_as_class": 150.2,
+     "true_positives": 20.2
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.020951549541684853,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.768583742012186,
+     "confused_as": [
+      0.06483340608176924,
+      0.0270042194092827,
+      0.7524807216644842,
+      0.134730103302779
+     ],
+     "false_detections_labelled_as_class": 86.2,
+     "true_positives": 5171.8
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0410958904109589,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.44857142857142857,
+     "confused_as": [
+      0.29863013698630136,
+      0.11232876712328767,
+      0.1178082191780822,
+      0.4301369863013698
+     ],
+     "false_detections_labelled_as_class": 5.4,
+     "true_positives": 31.4
+    },
+    "false_detections_total": 420.99999999999994,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "pantompkins1985": {
+    "N": {
+     "n_ref": 50638.00000000001,
+     "missed_rate": 0.013053438129467987,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7906516997818996,
+     "confused_as": [
+      0.7803309767368378,
+      0.06857300841265453,
+      0.06652711402504048,
+      0.07151546269599904
+     ],
+     "false_detections_labelled_as_class": 305.4,
+     "true_positives": 39514.4
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.014336917562724014,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.04436363636363636,
+     "confused_as": [
+      0.6150537634408602,
+      0.04372759856630824,
+      0.12222222222222223,
+      0.20465949820788532
+     ],
+     "false_detections_labelled_as_class": 150.0,
+     "true_positives": 24.4
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.01033027789902517,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7559247280211703,
+     "confused_as": [
+      0.061923468645424126,
+      0.025840244434744652,
+      0.7481158155099665,
+      0.15379019351083953
+     ],
+     "false_detections_labelled_as_class": 100.6,
+     "true_positives": 5141.8
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0547945205479452,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.43478260869565216,
+     "confused_as": [
+      0.3095890410958904,
+      0.1178082191780822,
+      0.10684931506849314,
+      0.410958904109589
+     ],
+     "false_detections_labelled_as_class": 10.0,
+     "true_positives": 30.0
+    },
+    "false_detections_total": 566.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "hamilton2002": {
+    "N": {
+     "n_ref": 50638.0,
+     "missed_rate": 0.03149808444251353,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.803087086842159,
+     "confused_as": [
+      0.7777913819661124,
+      0.06677198941506378,
+      0.05675579604249773,
+      0.06718274813381256
+     ],
+     "false_detections_labelled_as_class": 1387.2,
+     "true_positives": 39385.8
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.034050179211469536,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.05083487940630797,
+     "confused_as": [
+      0.6308243727598566,
+      0.04910394265232974,
+      0.11827956989247312,
+      0.16774193548387095
+     ],
+     "false_detections_labelled_as_class": 250.0,
+     "true_positives": 27.4
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.013385712207187546,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7526618492847663,
+     "confused_as": [
+      0.07062418158009602,
+      0.021038847664775207,
+      0.7425869343809108,
+      0.1523643241670304
+     ],
+     "false_detections_labelled_as_class": 398.0,
+     "true_positives": 5103.8
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0547945205479452,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.42898550724637685,
+     "confused_as": [
+      0.3068493150684931,
+      0.1095890410958904,
+      0.1232876712328767,
+      0.4054794520547945
+     ],
+     "false_detections_labelled_as_class": 149.8,
+     "true_positives": 29.6
+    },
+    "false_detections_total": 2185.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "elgendi2010": {
+    "N": {
+     "n_ref": 50638.0,
+     "missed_rate": 0.08659504719775662,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8529954813741811,
+     "confused_as": [
+      0.7791302974051107,
+      0.06453651408033492,
+      0.03759232197164185,
+      0.03214581934515581
+     ],
+     "false_detections_labelled_as_class": 5175.6,
+     "true_positives": 39453.6
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.20967741935483872,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.036281179138321996,
+     "confused_as": [
+      0.6598566308243727,
+      0.02867383512544803,
+      0.05125448028673835,
+      0.05053763440860215
+     ],
+     "false_detections_labelled_as_class": 951.6,
+     "true_positives": 16.0
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.10752218827295214,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7478643625692859,
+     "confused_as": [
+      0.05348465008002328,
+      0.019263785828604687,
+      0.6674523497744798,
+      0.15227702604394006
+     ],
+     "false_detections_labelled_as_class": 6972.2,
+     "true_positives": 4587.4
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0821917808219178,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.4388059701492537,
+     "confused_as": [
+      0.2684931506849315,
+      0.14794520547945206,
+      0.09863013698630137,
+      0.4027397260273972
+     ],
+     "false_detections_labelled_as_class": 550.6,
+     "true_positives": 29.4
+    },
+    "false_detections_total": 13650.000000000002,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "rodrigues2021": {
+    "N": {
+     "n_ref": 50638.0,
+     "missed_rate": 0.0023895098542596467,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.858202189361997,
+     "confused_as": [
+      0.8561515067735693,
+      0.04844188159090011,
+      0.0605592637939887,
+      0.03245783798728227
+     ],
+     "false_detections_labelled_as_class": 515.6,
+     "true_positives": 43353.8
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.03225806451612903,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.035555555555555556,
+     "confused_as": [
+      0.7824372759856631,
+      0.034408602150537634,
+      0.11290322580645161,
+      0.03799283154121864
+     ],
+     "false_detections_labelled_as_class": 179.2,
+     "true_positives": 19.2
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.12527280663465734,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7434797072521624,
+     "confused_as": [
+      0.058053251855085114,
+      0.02552015131674669,
+      0.6503419176487706,
+      0.14081187254474029
+     ],
+     "false_detections_labelled_as_class": 111.8,
+     "true_positives": 4469.8
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0273972602739726,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.4309859154929578,
+     "confused_as": [
+      0.336986301369863,
+      0.1178082191780822,
+      0.09863013698630137,
+      0.4191780821917808
+     ],
+     "false_detections_labelled_as_class": 27.4,
+     "true_positives": 30.6
+    },
+    "false_detections_total": 833.9999999999999,
+    "false_detections_rejected_as_X": 0.0
+   }
+  }
+ },
+ "cnn:JX+T": {
+  "ds2": {
+   "annotation": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.005227735911654581,
+     "correct_given_detected": 0.8764254230058297,
+     "confused_as": [
+      0.8764254230058297,
+      0.043774586473292576,
+      0.05740556424475094,
+      0.01716669036447225
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 36983.4
+    },
+    "S": {
+     "n_ref": 1781.9999999999998,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0053872053872053875,
+     "correct_given_detected": 0.07283950617283952,
+     "confused_as": [
+      0.7974186307519642,
+      0.07283950617283952,
+      0.11391694725028059,
+      0.01043771043771044
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 129.8
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0019362898188632106,
+     "correct_given_detected": 0.827108057464085,
+     "confused_as": [
+      0.14209868831980013,
+      0.014366021236727046,
+      0.827108057464085,
+      0.01449094316052467
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 2648.4
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.002583979328165375,
+     "confused_as": [
+      0.8739018087855297,
+      0.002583979328165375,
+      0.12093023255813953,
+      0.002583979328165375
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 1.0
+    },
+    "false_detections_total": 0.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "xqrs": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.0005687473339968719,
+     "rejected_as_X_rate": 0.005208777667188019,
+     "correct_given_detected": 0.8754256176791387,
+     "confused_as": [
+      0.8749277216929712,
+      0.044101616190340774,
+      0.05798853026209773,
+      0.017204606853405375
+     ],
+     "false_detections_labelled_as_class": 17.6,
+     "true_positives": 36920.2
+    },
+    "S": {
+     "n_ref": 1782.0,
+     "missed_rate": 0.002244668911335578,
+     "rejected_as_X_rate": 0.005274971941638609,
+     "correct_given_detected": 0.07412823397075366,
+     "confused_as": [
+      0.7903479236812571,
+      0.0739618406285073,
+      0.11762065095398429,
+      0.010549943883277218
+     ],
+     "false_detections_labelled_as_class": 4.4,
+     "true_positives": 131.8
+    },
+    "V": {
+     "n_ref": 3201.9999999999995,
+     "missed_rate": 0.03872579637726421,
+     "rejected_as_X_rate": 0.0008119925046845723,
+     "correct_given_detected": 0.8204028589993503,
+     "confused_as": [
+      0.13935040599625237,
+      0.015302935665209247,
+      0.788632104934416,
+      0.017176764522173645
+     ],
+     "false_detections_labelled_as_class": 23.2,
+     "true_positives": 2525.2
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.0103359173126615,
+     "rejected_as_X_rate": 0.000516795865633075,
+     "correct_given_detected": 0.009399477806788513,
+     "confused_as": [
+      0.8945736434108527,
+      0.0020671834625323,
+      0.08320413436692507,
+      0.009302325581395349
+     ],
+     "false_detections_labelled_as_class": 0.2,
+     "true_positives": 3.6
+    },
+    "false_detections_total": 57.00000000000001,
+    "false_detections_rejected_as_X": 11.6
+   },
+   "pantompkins1985": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.0011137968624105408,
+     "rejected_as_X_rate": 0.004478885255225366,
+     "correct_given_detected": 0.8679414486014566,
+     "confused_as": [
+      0.8669747381392483,
+      0.05237215033887862,
+      0.05673254656618797,
+      0.018327882838049196
+     ],
+     "false_detections_labelled_as_class": 45.0,
+     "true_positives": 36584.6
+    },
+    "S": {
+     "n_ref": 1781.9999999999998,
+     "missed_rate": 0.0028058361391694727,
+     "rejected_as_X_rate": 0.0058361391694725035,
+     "correct_given_detected": 0.1276308384918402,
+     "confused_as": [
+      0.6748597081930415,
+      0.1272727272727273,
+      0.17811447811447811,
+      0.011111111111111113
+     ],
+     "false_detections_labelled_as_class": 9.8,
+     "true_positives": 226.8
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.010306058713304185,
+     "rejected_as_X_rate": 0.0013741411617738913,
+     "correct_given_detected": 0.8220889870621647,
+     "confused_as": [
+      0.13666458463460338,
+      0.01755153029356652,
+      0.8136164896939412,
+      0.02048719550281074
+     ],
+     "false_detections_labelled_as_class": 34.6,
+     "true_positives": 2605.2
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.002583979328165375,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.004145077720207254,
+     "confused_as": [
+      0.8837209302325582,
+      0.0031007751937984496,
+      0.10645994832041344,
+      0.0041343669250646
+     ],
+     "false_detections_labelled_as_class": 2.0,
+     "true_positives": 1.6
+    },
+    "false_detections_total": 120.0,
+    "false_detections_rejected_as_X": 28.6
+   },
+   "hamilton2002": {
+    "N": {
+     "n_ref": 42198.000000000015,
+     "missed_rate": 0.0041234181714773195,
+     "rejected_as_X_rate": 0.004379354471775912,
+     "correct_given_detected": 0.8762802208261943,
+     "confused_as": [
+      0.8726669510403334,
+      0.04575572302004833,
+      0.055400729892411946,
+      0.017673823403952786
+     ],
+     "false_detections_labelled_as_class": 144.6,
+     "true_positives": 36824.8
+    },
+    "S": {
+     "n_ref": 1782.0,
+     "missed_rate": 0.0016835016835016834,
+     "rejected_as_X_rate": 0.006172839506172839,
+     "correct_given_detected": 0.12625070264193367,
+     "confused_as": [
+      0.6703703703703703,
+      0.1260381593714927,
+      0.18428731762065095,
+      0.011447811447811446
+     ],
+     "false_detections_labelled_as_class": 53.8,
+     "true_positives": 224.6
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.02873204247345409,
+     "rejected_as_X_rate": 0.0012492192379762648,
+     "correct_given_detected": 0.827266881028939,
+     "confused_as": [
+      0.13329169269206745,
+      0.017114303560274827,
+      0.8034978138663336,
+      0.01611492816989382
+     ],
+     "false_detections_labelled_as_class": 100.2,
+     "true_positives": 2572.8
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.015503875968992248,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.003674540682414698,
+     "confused_as": [
+      0.8930232558139536,
+      0.0020671834625323,
+      0.08578811369509044,
+      0.0036175710594315244
+     ],
+     "false_detections_labelled_as_class": 3.2,
+     "true_positives": 1.4
+    },
+    "false_detections_total": 357.99999999999994,
+    "false_detections_rejected_as_X": 56.2
+   },
+   "elgendi2010": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.06545333902080668,
+     "rejected_as_X_rate": 0.0038295653822456037,
+     "correct_given_detected": 0.8755350441221219,
+     "confused_as": [
+      0.8182283520545998,
+      0.04337646333949476,
+      0.052158870088629794,
+      0.01695341011422342
+     ],
+     "false_detections_labelled_as_class": 4661.2,
+     "true_positives": 34527.6
+    },
+    "S": {
+     "n_ref": 1781.9999999999998,
+     "missed_rate": 0.031425364758698095,
+     "rejected_as_X_rate": 0.004826038159371493,
+     "correct_given_detected": 0.07334878331402087,
+     "confused_as": [
+      0.7737373737373738,
+      0.07104377104377105,
+      0.1102132435465769,
+      0.008754208754208756
+     ],
+     "false_detections_labelled_as_class": 894.6,
+     "true_positives": 126.6
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.3985009369144285,
+     "rejected_as_X_rate": 0.001311680199875078,
+     "correct_given_detected": 0.7980269989615784,
+     "confused_as": [
+      0.08925671455340413,
+      0.013741411617738912,
+      0.48001249219237974,
+      0.017176764522173642
+     ],
+     "false_detections_labelled_as_class": 7617.8,
+     "true_positives": 1537.0
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.04392764857881137,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.002162162162162162,
+     "confused_as": [
+      0.8397932816537468,
+      0.0020671834625323,
+      0.11214470284237726,
+      0.0020671834625323
+     ],
+     "false_detections_labelled_as_class": 187.2,
+     "true_positives": 0.8
+    },
+    "false_detections_total": 15388.000000000002,
+    "false_detections_rejected_as_X": 2027.2
+   },
+   "rodrigues2021": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.0011611924735769469,
+     "rejected_as_X_rate": 0.00442675008294232,
+     "correct_given_detected": 0.8768464257752259,
+     "confused_as": [
+      0.8758282383051329,
+      0.04795487937816958,
+      0.05478458694724869,
+      0.015844352812929525
+     ],
+     "false_detections_labelled_as_class": 400.4,
+     "true_positives": 36958.2
+    },
+    "S": {
+     "n_ref": 1782.0000000000002,
+     "missed_rate": 0.007295173961840627,
+     "rejected_as_X_rate": 0.0044893378226711555,
+     "correct_given_detected": 0.07654041831543244,
+     "confused_as": [
+      0.8195286195286194,
+      0.07598204264870931,
+      0.08327721661054993,
+      0.009427609427609427
+     ],
+     "false_detections_labelled_as_class": 21.2,
+     "true_positives": 135.4
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.2023735165521549,
+     "rejected_as_X_rate": 0.0009369144284821987,
+     "correct_given_detected": 0.793657008613939,
+     "confused_as": [
+      0.13079325421611493,
+      0.01655215490318551,
+      0.6330418488444722,
+      0.016302311055590258
+     ],
+     "false_detections_labelled_as_class": 20.4,
+     "true_positives": 2027.0
+    },
+    "F": {
+     "n_ref": 386.99999999999994,
+     "missed_rate": 0.01550387596899225,
+     "rejected_as_X_rate": 0.000516795865633075,
+     "correct_given_detected": 0.006299212598425198,
+     "confused_as": [
+      0.8940568475452197,
+      0.0025839793281653752,
+      0.08113695090439277,
+      0.0062015503875969
+     ],
+     "false_detections_labelled_as_class": 4.4,
+     "true_positives": 2.4
+    },
+    "false_detections_total": 503.99999999999994,
+    "false_detections_rejected_as_X": 57.6
+   }
+  },
+  "svdb": {
+   "annotation": {
+    "N": {
+     "n_ref": 54585.99999999999,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.004499322170519914,
+     "correct_given_detected": 0.8182610925878431,
+     "confused_as": [
+      0.8182610925878431,
+      0.04607774887333749,
+      0.09801047887736784,
+      0.033151357490931746
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 44665.6
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.009180512531681216,
+     "correct_given_detected": 0.10718107575330893,
+     "confused_as": [
+      0.7124190368910167,
+      0.10718107575330893,
+      0.14964798648268093,
+      0.021571388341312305
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 380.6
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0035301278149726108,
+     "correct_given_detected": 0.7402921485088253,
+     "confused_as": [
+      0.19233110164333536,
+      0.039318320146074254,
+      0.7402921485088253,
+      0.02452830188679245
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 2432.6
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.0,
+     "confused_as": [
+      0.4,
+      0.1,
+      0.5,
+      0.0
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 0.0
+    },
+    "false_detections_total": 0.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "xqrs": {
+    "N": {
+     "n_ref": 54585.99999999999,
+     "missed_rate": 0.001154142087714799,
+     "rejected_as_X_rate": 0.004766790019418899,
+     "correct_given_detected": 0.8141701667186326,
+     "confused_as": [
+      0.8132304986626608,
+      0.046260946030117614,
+      0.0983842010771993,
+      0.03620342212288866
+     ],
+     "false_detections_labelled_as_class": 39.6,
+     "true_positives": 44391.0
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.001126443255421008,
+     "rejected_as_X_rate": 0.009180512531681216,
+     "correct_given_detected": 0.10386241894558781,
+     "confused_as": [
+      0.7043649676147563,
+      0.10374542382427485,
+      0.1574204449450859,
+      0.024162207828780626
+     ],
+     "false_detections_labelled_as_class": 11.0,
+     "true_positives": 368.4
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.09190505173463177,
+     "rejected_as_X_rate": 0.0034083992696287277,
+     "correct_given_detected": 0.7109249329758713,
+     "confused_as": [
+      0.1959220937309799,
+      0.03676202069385271,
+      0.6455873402312843,
+      0.02641509433962264
+     ],
+     "false_detections_labelled_as_class": 54.4,
+     "true_positives": 2121.4
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.0,
+     "confused_as": [
+      0.4,
+      0.05,
+      0.55,
+      0.0
+     ],
+     "false_detections_labelled_as_class": 0.2,
+     "true_positives": 0.0
+    },
+    "false_detections_total": 134.0,
+    "false_detections_rejected_as_X": 28.8
+   },
+   "pantompkins1985": {
+    "N": {
+     "n_ref": 54586.00000000001,
+     "missed_rate": 0.0018686109991572929,
+     "rejected_as_X_rate": 0.00466786355475763,
+     "correct_given_detected": 0.8151640848689523,
+     "confused_as": [
+      0.8136408602938482,
+      0.04313193859231304,
+      0.10384714029238265,
+      0.03284358626754112
+     ],
+     "false_detections_labelled_as_class": 153.8,
+     "true_positives": 44413.4
+    },
+    "S": {
+     "n_ref": 3551.0000000000005,
+     "missed_rate": 0.00281610813855252,
+     "rejected_as_X_rate": 0.008673613066741762,
+     "correct_given_detected": 0.10646709968935328,
+     "confused_as": [
+      0.7074063644043931,
+      0.10616727682343001,
+      0.15088707406364402,
+      0.024049563503238523
+     ],
+     "false_detections_labelled_as_class": 42.6,
+     "true_positives": 377.0
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.002130249543517955,
+     "rejected_as_X_rate": 0.0029214850882531953,
+     "correct_given_detected": 0.727355901189387,
+     "confused_as": [
+      0.2030432136335971,
+      0.038892270237370664,
+      0.7258064516129032,
+      0.027206329884357883
+     ],
+     "false_detections_labelled_as_class": 206.0,
+     "true_positives": 2385.0
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.0,
+     "confused_as": [
+      0.5,
+      0.05,
+      0.45,
+      0.0
+     ],
+     "false_detections_labelled_as_class": 4.8,
+     "true_positives": 0.0
+    },
+    "false_detections_total": 532.0,
+    "false_detections_rejected_as_X": 124.8
+   },
+   "hamilton2002": {
+    "N": {
+     "n_ref": 54586.0,
+     "missed_rate": 0.005331037262301689,
+     "rejected_as_X_rate": 0.0048254131095885385,
+     "correct_given_detected": 0.8159462197255734,
+     "confused_as": [
+      0.8115963800241821,
+      0.04372183343714505,
+      0.10067782948008648,
+      0.03384750668669622
+     ],
+     "false_detections_labelled_as_class": 361.2,
+     "true_positives": 44301.8
+    },
+    "S": {
+     "n_ref": 3550.9999999999995,
+     "missed_rate": 0.005632216277105042,
+     "rejected_as_X_rate": 0.00805406927626021,
+     "correct_given_detected": 0.10625885018408383,
+     "confused_as": [
+      0.7062799211489722,
+      0.10566037735849057,
+      0.15139397352858353,
+      0.02297944241058857
+     ],
+     "false_detections_labelled_as_class": 59.2,
+     "true_positives": 375.2
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.00699939135727328,
+     "rejected_as_X_rate": 0.002799756542909312,
+     "correct_given_detected": 0.735580753907447,
+     "confused_as": [
+      0.1961655508216677,
+      0.03870967741935484,
+      0.7304321363359707,
+      0.024893487522824102
+     ],
+     "false_detections_labelled_as_class": 239.0,
+     "true_positives": 2400.2
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.0,
+     "confused_as": [
+      0.5,
+      0.05,
+      0.45,
+      0.0
+     ],
+     "false_detections_labelled_as_class": 13.2,
+     "true_positives": 0.0
+    },
+    "false_detections_total": 890.0,
+    "false_detections_rejected_as_X": 217.4
+   },
+   "elgendi2010": {
+    "N": {
+     "n_ref": 54585.99999999999,
+     "missed_rate": 0.09769904371084162,
+     "rejected_as_X_rate": 0.0024731616165317117,
+     "correct_given_detected": 0.8395671329665199,
+     "confused_as": [
+      0.7575422269446379,
+      0.040383981240611155,
+      0.06727365991279816,
+      0.03462792657457957
+     ],
+     "false_detections_labelled_as_class": 5478.4,
+     "true_positives": 41351.2
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.10194311461560124,
+     "rejected_as_X_rate": 0.006871303858068149,
+     "correct_given_detected": 0.10379429288178112,
+     "confused_as": [
+      0.6598141368628555,
+      0.09321317938608843,
+      0.11213742607716136,
+      0.02602083920022529
+     ],
+     "false_detections_labelled_as_class": 597.0,
+     "true_positives": 331.0
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.2717589774802191,
+     "rejected_as_X_rate": 0.002982349360925137,
+     "correct_given_detected": 0.7126619306310071,
+     "confused_as": [
+      0.16275106512477175,
+      0.015763846622032864,
+      0.5189896530736458,
+      0.027754108338405355
+     ],
+     "false_detections_labelled_as_class": 5168.6,
+     "true_positives": 1705.4
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.0,
+     "confused_as": [
+      0.3,
+      0.1,
+      0.6,
+      0.0
+     ],
+     "false_detections_labelled_as_class": 317.4,
+     "true_positives": 0.0
+    },
+    "false_detections_total": 13858.0,
+    "false_detections_rejected_as_X": 2296.6
+   },
+   "rodrigues2021": {
+    "N": {
+     "n_ref": 54586.0,
+     "missed_rate": 0.0022350053127175467,
+     "rejected_as_X_rate": 0.003927747041365918,
+     "correct_given_detected": 0.8143213866039952,
+     "confused_as": [
+      0.8125013739786758,
+      0.04599347818121863,
+      0.099428424870846,
+      0.03591397061517605
+     ],
+     "false_detections_labelled_as_class": 322.2,
+     "true_positives": 44351.2
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.005632216277105041,
+     "rejected_as_X_rate": 0.009349479019994368,
+     "correct_given_detected": 0.10671197960917587,
+     "confused_as": [
+      0.7006477048718671,
+      0.10611095466065898,
+      0.15533652492255703,
+      0.022923120247817518
+     ],
+     "false_detections_labelled_as_class": 56.4,
+     "true_positives": 376.8
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.12142422398052344,
+     "rejected_as_X_rate": 0.0032258064516129032,
+     "correct_given_detected": 0.7093176307585729,
+     "confused_as": [
+      0.19135727328058427,
+      0.03505782105903835,
+      0.6231892878880098,
+      0.02574558734023128
+     ],
+     "false_detections_labelled_as_class": 140.8,
+     "true_positives": 2047.8
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.0,
+     "confused_as": [
+      0.4,
+      0.1,
+      0.5,
+      0.0
+     ],
+     "false_detections_labelled_as_class": 15.2,
+     "true_positives": 0.0
+    },
+    "false_detections_total": 659.0,
+    "false_detections_rejected_as_X": 124.4
+   }
+  },
+  "incartdb": {
+   "annotation": {
+    "N": {
+     "n_ref": 50638.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.010679726687467908,
+     "correct_given_detected": 0.8572139499980251,
+     "confused_as": [
+      0.8572139499980251,
+      0.07465539713258817,
+      0.02619771712942849,
+      0.031253209052490225
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 43407.6
+    },
+    "S": {
+     "n_ref": 558.0000000000001,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0039426523297491035,
+     "correct_given_detected": 0.042293906810035836,
+     "confused_as": [
+      0.8544802867383511,
+      0.042293906810035836,
+      0.08996415770609317,
+      0.009318996415770608
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 23.6
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.012803724719918521,
+     "correct_given_detected": 0.6639313254765022,
+     "confused_as": [
+      0.1909500945729667,
+      0.02438527571657209,
+      0.6639313254765022,
+      0.10792957951404045
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 4563.2
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0136986301369863,
+     "correct_given_detected": 0.3643835616438356,
+     "confused_as": [
+      0.4410958904109589,
+      0.06027397260273973,
+      0.12054794520547946,
+      0.3643835616438356
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 26.6
+    },
+    "false_detections_total": 0.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "xqrs": {
+    "N": {
+     "n_ref": 50637.99999999999,
+     "missed_rate": 0.0038903590189185992,
+     "rejected_as_X_rate": 0.011122082230735814,
+     "correct_given_detected": 0.8543446799230786,
+     "confused_as": [
+      0.8510209723922747,
+      0.07604170780836526,
+      0.024941743354792847,
+      0.032983135194912916
+     ],
+     "false_detections_labelled_as_class": 160.0,
+     "true_positives": 43094.0
+    },
+    "S": {
+     "n_ref": 557.9999999999999,
+     "missed_rate": 0.03225806451612904,
+     "rejected_as_X_rate": 0.004301075268817205,
+     "correct_given_detected": 0.03962962962962963,
+     "confused_as": [
+      0.831182795698925,
+      0.03835125448028674,
+      0.0799283154121864,
+      0.013978494623655916
+     ],
+     "false_detections_labelled_as_class": 112.4,
+     "true_positives": 21.4
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.020951549541684853,
+     "rejected_as_X_rate": 0.01297832096609923,
+     "correct_given_detected": 0.6716599791945312,
+     "confused_as": [
+      0.1828895678742907,
+      0.02397788447548378,
+      0.65758766186527,
+      0.10161501527717154
+     ],
+     "false_detections_labelled_as_class": 42.4,
+     "true_positives": 4519.6
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0410958904109589,
+     "rejected_as_X_rate": 0.010958904109589041,
+     "correct_given_detected": 0.3771428571428571,
+     "confused_as": [
+      0.42739726027397257,
+      0.0684931506849315,
+      0.09041095890410958,
+      0.3616438356164383
+     ],
+     "false_detections_labelled_as_class": 6.0,
+     "true_positives": 26.4
+    },
+    "false_detections_total": 420.99999999999994,
+    "false_detections_rejected_as_X": 100.2
+   },
+   "pantompkins1985": {
+    "N": {
+     "n_ref": 50638.00000000001,
+     "missed_rate": 0.013053438129467987,
+     "rejected_as_X_rate": 0.00976736837947786,
+     "correct_given_detected": 0.8475458711007062,
+     "confused_as": [
+      0.8364824835104071,
+      0.07742011927801255,
+      0.028978237687112444,
+      0.034298353015521935
+     ],
+     "false_detections_labelled_as_class": 251.4,
+     "true_positives": 42357.8
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.014336917562724014,
+     "rejected_as_X_rate": 0.002867383512544803,
+     "correct_given_detected": 0.042545454545454546,
+     "confused_as": [
+      0.828673835125448,
+      0.04193548387096774,
+      0.09211469534050179,
+      0.02007168458781362
+     ],
+     "false_detections_labelled_as_class": 133.4,
+     "true_positives": 23.4
+    },
+    "V": {
+     "n_ref": 6872.999999999999,
+     "missed_rate": 0.010330277899025173,
+     "rejected_as_X_rate": 0.015742761530627095,
+     "correct_given_detected": 0.6858571008526905,
+     "confused_as": [
+      0.1784955623454096,
+      0.02685872253746545,
+      0.6787720064018624,
+      0.08980066928561038
+     ],
+     "false_detections_labelled_as_class": 47.0,
+     "true_positives": 4665.2
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0547945205479452,
+     "rejected_as_X_rate": 0.010958904109589041,
+     "correct_given_detected": 0.35942028985507246,
+     "confused_as": [
+      0.4520547945205479,
+      0.05205479452054794,
+      0.09041095890410958,
+      0.33972602739726027
+     ],
+     "false_detections_labelled_as_class": 5.6,
+     "true_positives": 24.8
+    },
+    "false_detections_total": 566.0,
+    "false_detections_rejected_as_X": 128.6
+   },
+   "hamilton2002": {
+    "N": {
+     "n_ref": 50637.99999999999,
+     "missed_rate": 0.031498084442513535,
+     "rejected_as_X_rate": 0.009846360440775704,
+     "correct_given_detected": 0.8533980384560489,
+     "confused_as": [
+      0.8265176349776848,
+      0.07471069157549667,
+      0.024333504482799483,
+      0.03309372408072989
+     ],
+     "false_detections_labelled_as_class": 1327.2,
+     "true_positives": 41853.2
+    },
+    "S": {
+     "n_ref": 557.9999999999999,
+     "missed_rate": 0.03405017921146954,
+     "rejected_as_X_rate": 0.004301075268817205,
+     "correct_given_detected": 0.03896103896103897,
+     "confused_as": [
+      0.8222222222222224,
+      0.037634408602150546,
+      0.0896057347670251,
+      0.012186379928315415
+     ],
+     "false_detections_labelled_as_class": 216.8,
+     "true_positives": 21.0
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.013385712207187546,
+     "rejected_as_X_rate": 0.013647606576458606,
+     "correct_given_detected": 0.6706975372363958,
+     "confused_as": [
+      0.18475192783355157,
+      0.022988505747126436,
+      0.6617197730248799,
+      0.10350647461079586
+     ],
+     "false_detections_labelled_as_class": 395.4,
+     "true_positives": 4548.0
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0547945205479452,
+     "rejected_as_X_rate": 0.005479452054794521,
+     "correct_given_detected": 0.3681159420289855,
+     "confused_as": [
+      0.4410958904109589,
+      0.05205479452054794,
+      0.09863013698630137,
+      0.347945205479452
+     ],
+     "false_detections_labelled_as_class": 66.2,
+     "true_positives": 25.4
+    },
+    "false_detections_total": 2185.0,
+    "false_detections_rejected_as_X": 179.4
+   },
+   "elgendi2010": {
+    "N": {
+     "n_ref": 50638.0,
+     "missed_rate": 0.08659504719775662,
+     "rejected_as_X_rate": 0.005853311742169911,
+     "correct_given_detected": 0.8715888699111408,
+     "confused_as": [
+      0.7961135905841462,
+      0.060736995931908844,
+      0.018436747106915754,
+      0.03226430743710257
+     ],
+     "false_detections_labelled_as_class": 4832.4,
+     "true_positives": 40313.6
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.20967741935483872,
+     "rejected_as_X_rate": 0.0007168458781362007,
+     "correct_given_detected": 0.04353741496598639,
+     "confused_as": [
+      0.7053763440860216,
+      0.034408602150537634,
+      0.035483870967741936,
+      0.014336917562724014
+     ],
+     "false_detections_labelled_as_class": 1180.8,
+     "true_positives": 19.2
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.10752218827295214,
+     "rejected_as_X_rate": 0.007798632329404918,
+     "correct_given_detected": 0.684805999347897,
+     "confused_as": [
+      0.15041466608467918,
+      0.01943838207478539,
+      0.6111741597555653,
+      0.10365197148261313
+     ],
+     "false_detections_labelled_as_class": 5372.2,
+     "true_positives": 4200.6
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0821917808219178,
+     "rejected_as_X_rate": 0.005479452054794521,
+     "correct_given_detected": 0.3970149253731344,
+     "confused_as": [
+      0.3972602739726027,
+      0.08493150684931507,
+      0.06575342465753424,
+      0.3643835616438356
+     ],
+     "false_detections_labelled_as_class": 173.2,
+     "true_positives": 26.6
+    },
+    "false_detections_total": 13650.0,
+    "false_detections_rejected_as_X": 2091.4
+   },
+   "rodrigues2021": {
+    "N": {
+     "n_ref": 50638.0,
+     "missed_rate": 0.0023895098542596467,
+     "rejected_as_X_rate": 0.010794265176349778,
+     "correct_given_detected": 0.8528614129896867,
+     "confused_as": [
+      0.85082349223903,
+      0.07693431810103085,
+      0.027339152415182276,
+      0.03171926221414748
+     ],
+     "false_detections_labelled_as_class": 401.2,
+     "true_positives": 43084.0
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.03225806451612903,
+     "rejected_as_X_rate": 0.004659498207885305,
+     "correct_given_detected": 0.042222222222222223,
+     "confused_as": [
+      0.8232974910394265,
+      0.04086021505376344,
+      0.08637992831541219,
+      0.012544802867383513
+     ],
+     "false_detections_labelled_as_class": 168.8,
+     "true_positives": 22.8
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.12527280663465734,
+     "rejected_as_X_rate": 0.010592172268296231,
+     "correct_given_detected": 0.6610778443113773,
+     "confused_as": [
+      0.1667976138513022,
+      0.024181580096027933,
+      0.578262767350502,
+      0.09489305979921432
+     ],
+     "false_detections_labelled_as_class": 58.8,
+     "true_positives": 3974.4
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0273972602739726,
+     "rejected_as_X_rate": 0.0136986301369863,
+     "correct_given_detected": 0.37746478873239436,
+     "confused_as": [
+      0.4383561643835616,
+      0.06575342465753424,
+      0.08767123287671233,
+      0.36712328767123287
+     ],
+     "false_detections_labelled_as_class": 22.2,
+     "true_positives": 26.8
+    },
+    "false_detections_total": 834.0,
+    "false_detections_rejected_as_X": 183.0
+   }
+  }
+ },
+ "tiny:base": {
+  "ds2": {
+   "annotation": {
+    "N": {
+     "n_ref": 42198.00000000001,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8658182852267879,
+     "confused_as": [
+      0.8658182852267879,
+      0.012431868808948289,
+      0.07284231480164936,
+      0.048907531162614336
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 36535.8
+    },
+    "S": {
+     "n_ref": 1781.9999999999998,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.14085297418630754,
+     "confused_as": [
+      0.7939393939393941,
+      0.14085297418630754,
+      0.034567901234567905,
+      0.030639730639730644
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 251.0
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.858213616489694,
+     "confused_as": [
+      0.09019362898188632,
+      0.007870081199250468,
+      0.858213616489694,
+      0.04372267332916927
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 2748.0
+    },
+    "F": {
+     "n_ref": 386.99999999999994,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.003617571059431525,
+     "confused_as": [
+      0.8175710594315246,
+      0.00310077519379845,
+      0.1757105943152455,
+      0.003617571059431525
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 1.4
+    },
+    "false_detections_total": 0.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "xqrs": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.0005687473339968719,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8808033385498174,
+     "confused_as": [
+      0.8803023839992417,
+      0.01225650504763259,
+      0.061064505426797484,
+      0.04580785819233139
+     ],
+     "false_detections_labelled_as_class": 14.2,
+     "true_positives": 37147.0
+    },
+    "S": {
+     "n_ref": 1781.9999999999998,
+     "missed_rate": 0.002244668911335578,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.12587176602924638,
+     "confused_as": [
+      0.7932659932659933,
+      0.1255892255892256,
+      0.047025813692480364,
+      0.03187429854096521
+     ],
+     "false_detections_labelled_as_class": 5.4,
+     "true_positives": 223.8
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.03872579637726421,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8200129954515919,
+     "confused_as": [
+      0.10331043098063711,
+      0.007870081199250468,
+      0.7882573391630231,
+      0.06183635227982511
+     ],
+     "false_detections_labelled_as_class": 37.0,
+     "true_positives": 2524.0
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.0103359173126615,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.01723237597911227,
+     "confused_as": [
+      0.8387596899224807,
+      0.0036175710594315244,
+      0.13023255813953488,
+      0.017054263565891473
+     ],
+     "false_detections_labelled_as_class": 0.4,
+     "true_positives": 6.6
+    },
+    "false_detections_total": 57.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "pantompkins1985": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.0011137968624105408,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7302744893359588,
+     "confused_as": [
+      0.7294611119010379,
+      0.013152282098677663,
+      0.08980994359922272,
+      0.1664628655386511
+     ],
+     "false_detections_labelled_as_class": 47.2,
+     "true_positives": 30781.8
+    },
+    "S": {
+     "n_ref": 1782.0000000000002,
+     "missed_rate": 0.0028058361391694723,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.12009003939223409,
+     "confused_as": [
+      0.5774410774410774,
+      0.11975308641975307,
+      0.24365881032547695,
+      0.05634118967452301
+     ],
+     "false_detections_labelled_as_class": 9.2,
+     "true_positives": 213.4
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.010306058713304185,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7970337645945094,
+     "confused_as": [
+      0.11755153029356652,
+      0.01330418488444722,
+      0.7888194878201125,
+      0.07001873828856964
+     ],
+     "false_detections_labelled_as_class": 57.4,
+     "true_positives": 2525.8
+    },
+    "F": {
+     "n_ref": 386.99999999999994,
+     "missed_rate": 0.0025839793281653752,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.14818652849740935,
+     "confused_as": [
+      0.6614987080103361,
+      0.00310077519379845,
+      0.18501291989664084,
+      0.14780361757105945
+     ],
+     "false_detections_labelled_as_class": 6.2,
+     "true_positives": 57.2
+    },
+    "false_detections_total": 120.00000000000001,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "hamilton2002": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.004123418171477321,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.6973634113839711,
+     "confused_as": [
+      0.694487890421347,
+      0.009905682733778853,
+      0.08883833357031139,
+      0.20264467510308548
+     ],
+     "false_detections_labelled_as_class": 168.2,
+     "true_positives": 29306.0
+    },
+    "S": {
+     "n_ref": 1782.0,
+     "missed_rate": 0.0016835016835016834,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.0867903316469927,
+     "confused_as": [
+      0.560942760942761,
+      0.08664421997755331,
+      0.28585858585858587,
+      0.0648709315375982
+     ],
+     "false_detections_labelled_as_class": 28.4,
+     "true_positives": 154.4
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.02873204247345409,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7929260450160772,
+     "confused_as": [
+      0.11049344159900062,
+      0.013803872579637727,
+      0.7701436602123672,
+      0.07682698313554029
+     ],
+     "false_detections_labelled_as_class": 132.2,
+     "true_positives": 2466.0
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.015503875968992248,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.11548556430446194,
+     "confused_as": [
+      0.7178294573643411,
+      0.000516795865633075,
+      0.1524547803617571,
+      0.11369509043927649
+     ],
+     "false_detections_labelled_as_class": 29.2,
+     "true_positives": 44.0
+    },
+    "false_detections_total": 357.99999999999994,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "elgendi2010": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.06545333902080668,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8684095750076072,
+     "confused_as": [
+      0.8115692686857197,
+      0.01233707758661548,
+      0.05736764775581782,
+      0.05327266695104033
+     ],
+     "false_detections_labelled_as_class": 5675.2,
+     "true_positives": 34246.6
+    },
+    "S": {
+     "n_ref": 1782.0,
+     "missed_rate": 0.031425364758698095,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.14611819235225956,
+     "confused_as": [
+      0.695398428731762,
+      0.14152637485970818,
+      0.10314253647586981,
+      0.02850729517396184
+     ],
+     "false_detections_labelled_as_class": 661.6,
+     "true_positives": 252.2
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.3985009369144285,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7707165109034269,
+     "confused_as": [
+      0.09431605246720799,
+      0.005246720799500312,
+      0.46358525921299193,
+      0.03835103060587133
+     ],
+     "false_detections_labelled_as_class": 8349.6,
+     "true_positives": 1484.4
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.04392764857881137,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.008108108108108109,
+     "confused_as": [
+      0.7881136950904393,
+      0.0015503875968992248,
+      0.158656330749354,
+      0.007751937984496124
+     ],
+     "false_detections_labelled_as_class": 701.6,
+     "true_positives": 3.0
+    },
+    "false_detections_total": 15388.000000000002,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "rodrigues2021": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.0011611924735769469,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.861567296970272,
+     "confused_as": [
+      0.8605668515095501,
+      0.009716100289113228,
+      0.10133181667377601,
+      0.0272240390539836
+     ],
+     "false_detections_labelled_as_class": 420.2,
+     "true_positives": 36314.2
+    },
+    "S": {
+     "n_ref": 1782.0,
+     "missed_rate": 0.007295173961840628,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.028490672696438665,
+     "confused_as": [
+      0.43445566778900113,
+      0.02828282828282828,
+      0.48092031425364756,
+      0.049046015712682384
+     ],
+     "false_detections_labelled_as_class": 12.6,
+     "true_positives": 50.4
+    },
+    "V": {
+     "n_ref": 3201.9999999999995,
+     "missed_rate": 0.20237351655215494,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7602192638997651,
+     "confused_as": [
+      0.1055590256089944,
+      0.008806995627732668,
+      0.606371018113679,
+      0.07688944409743911
+     ],
+     "false_detections_labelled_as_class": 57.2,
+     "true_positives": 1941.6
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.015503875968992248,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.014173228346456694,
+     "confused_as": [
+      0.8299741602067183,
+      0.0015503875968992248,
+      0.13901808785529715,
+      0.013953488372093025
+     ],
+     "false_detections_labelled_as_class": 14.0,
+     "true_positives": 5.4
+    },
+    "false_detections_total": 504.0,
+    "false_detections_rejected_as_X": 0.0
+   }
+  },
+  "svdb": {
+   "annotation": {
+    "N": {
+     "n_ref": 54586.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7293518484593119,
+     "confused_as": [
+      0.7293518484593119,
+      0.031235115231011613,
+      0.16218444289744624,
+      0.07722859341223025
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 39812.4
+    },
+    "S": {
+     "n_ref": 3551.0000000000005,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.050802590819487466,
+     "confused_as": [
+      0.5661503801745986,
+      0.050802590819487466,
+      0.30549141087017734,
+      0.0775556181357364
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 180.4
+    },
+    "V": {
+     "n_ref": 3285.9999999999995,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7772976262933659,
+     "confused_as": [
+      0.13530127814972615,
+      0.025441265976871578,
+      0.7772976262933659,
+      0.06195982958003653
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 2554.2
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.35,
+     "confused_as": [
+      0.1,
+      0.0,
+      0.55,
+      0.35
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 1.4
+    },
+    "false_detections_total": 0.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "xqrs": {
+    "N": {
+     "n_ref": 54586.0,
+     "missed_rate": 0.0011541420877147987,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7364708471654164,
+     "confused_as": [
+      0.7356208551643278,
+      0.07353167478840729,
+      0.14563074781079396,
+      0.04406258014875609
+     ],
+     "false_detections_labelled_as_class": 37.0,
+     "true_positives": 40154.6
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.001126443255421008,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.1397237101776149,
+     "confused_as": [
+      0.5864263587721769,
+      0.13956631934666291,
+      0.2378484933821459,
+      0.03503238524359335
+     ],
+     "false_detections_labelled_as_class": 15.0,
+     "true_positives": 495.6
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.09190505173463177,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7496648793565683,
+     "confused_as": [
+      0.14443091905051736,
+      0.03225806451612903,
+      0.6807668898356665,
+      0.05063907486305539
+     ],
+     "false_detections_labelled_as_class": 80.2,
+     "true_positives": 2237.0
+    },
+    "F": {
+     "n_ref": 3.9999999999999996,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.10000000000000002,
+     "confused_as": [
+      0.25000000000000006,
+      0.05000000000000001,
+      0.6000000000000001,
+      0.10000000000000002
+     ],
+     "false_detections_labelled_as_class": 1.8,
+     "true_positives": 0.4
+    },
+    "false_detections_total": 134.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "pantompkins1985": {
+    "N": {
+     "n_ref": 54585.99999999999,
+     "missed_rate": 0.0018686109991572933,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.6814294104691286,
+     "confused_as": [
+      0.6801560839775768,
+      0.0322097241050819,
+      0.16445975158465545,
+      0.12130582933352876
+     ],
+     "false_detections_labelled_as_class": 183.4,
+     "true_positives": 37127.0
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.0028161081385525205,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.07156170573284383,
+     "confused_as": [
+      0.5191776964235426,
+      0.07136018023092087,
+      0.2609969022810476,
+      0.14564911292593638
+     ],
+     "false_detections_labelled_as_class": 46.8,
+     "true_positives": 253.4
+    },
+    "V": {
+     "n_ref": 3286.0000000000005,
+     "missed_rate": 0.0021302495435179545,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7638914303141201,
+     "confused_as": [
+      0.13889227023737064,
+      0.023128423615337793,
+      0.7622641509433962,
+      0.07358490566037736
+     ],
+     "false_detections_labelled_as_class": 283.2,
+     "true_positives": 2504.8
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.1,
+     "confused_as": [
+      0.35,
+      0.0,
+      0.55,
+      0.1
+     ],
+     "false_detections_labelled_as_class": 18.6,
+     "true_positives": 0.4
+    },
+    "false_detections_total": 532.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "hamilton2002": {
+    "N": {
+     "n_ref": 54586.00000000001,
+     "missed_rate": 0.0053310372623016885,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.6906123952481812,
+     "confused_as": [
+      0.6869307148353058,
+      0.043992965229179636,
+      0.15374638185615355,
+      0.10999890081705929
+     ],
+     "false_detections_labelled_as_class": 436.2,
+     "true_positives": 37496.8
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.005632216277105041,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.09085244973095441,
+     "confused_as": [
+      0.4989017178259645,
+      0.09034074908476486,
+      0.2611658687693607,
+      0.14395944804280483
+     ],
+     "false_detections_labelled_as_class": 79.6,
+     "true_positives": 320.8
+    },
+    "V": {
+     "n_ref": 3286.0000000000005,
+     "missed_rate": 0.006999391357273279,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.779589334967821,
+     "confused_as": [
+      0.1251978088861838,
+      0.02051125989044431,
+      0.7741326841144248,
+      0.07315885575167376
+     ],
+     "false_detections_labelled_as_class": 327.0,
+     "true_positives": 2543.8
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.15,
+     "confused_as": [
+      0.4,
+      0.0,
+      0.45,
+      0.15
+     ],
+     "false_detections_labelled_as_class": 47.2,
+     "true_positives": 0.6
+    },
+    "false_detections_total": 890.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "elgendi2010": {
+    "N": {
+     "n_ref": 54585.99999999999,
+     "missed_rate": 0.09769904371084162,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7651148153411975,
+     "confused_as": [
+      0.6903638295533654,
+      0.04380976807239952,
+      0.11387901659766242,
+      0.05424834206573114
+     ],
+     "false_detections_labelled_as_class": 5140.2,
+     "true_positives": 37684.2
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.10194311461560124,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.09344622138601442,
+     "confused_as": [
+      0.5669388904533934,
+      0.08392002252886512,
+      0.19650802590819486,
+      0.05068994649394537
+     ],
+     "false_detections_labelled_as_class": 566.8,
+     "true_positives": 298.0
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.2717589774802191,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7429168407856247,
+     "confused_as": [
+      0.12032866707242848,
+      0.01205112598904443,
+      0.5410225197808886,
+      0.05483870967741935
+     ],
+     "false_detections_labelled_as_class": 7310.4,
+     "true_positives": 1777.8
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.05,
+     "confused_as": [
+      0.4,
+      0.0,
+      0.55,
+      0.05
+     ],
+     "false_detections_labelled_as_class": 840.6,
+     "true_positives": 0.2
+    },
+    "false_detections_total": 13858.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "rodrigues2021": {
+    "N": {
+     "n_ref": 54586.0,
+     "missed_rate": 0.0022350053127175467,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7864424206815511,
+     "confused_as": [
+      0.7846847176931815,
+      0.037811893159418165,
+      0.146543069651559,
+      0.02872531418312388
+     ],
+     "false_detections_labelled_as_class": 331.2,
+     "true_positives": 42832.8
+    },
+    "S": {
+     "n_ref": 3550.9999999999995,
+     "missed_rate": 0.005632216277105042,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.10212404418011897,
+     "confused_as": [
+      0.6092931568572234,
+      0.1015488594762039,
+      0.24488876372852722,
+      0.03863700366094058
+     ],
+     "false_detections_labelled_as_class": 49.4,
+     "true_positives": 360.6
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.12142422398052344,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7496363006581226,
+     "confused_as": [
+      0.1427875836883749,
+      0.02604990870359099,
+      0.6586122945830797,
+      0.05112598904443092
+     ],
+     "false_detections_labelled_as_class": 243.0,
+     "true_positives": 2164.2
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.1,
+     "confused_as": [
+      0.35,
+      0.0,
+      0.55,
+      0.1
+     ],
+     "false_detections_labelled_as_class": 35.4,
+     "true_positives": 0.4
+    },
+    "false_detections_total": 658.9999999999999,
+    "false_detections_rejected_as_X": 0.0
+   }
+  },
+  "incartdb": {
+   "annotation": {
+    "N": {
+     "n_ref": 50638.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.799522098029148,
+     "confused_as": [
+      0.799522098029148,
+      0.03774635649117264,
+      0.09767368379477863,
+      0.06505786168490067
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 40486.2
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.07132616487455197,
+     "confused_as": [
+      0.7057347670250896,
+      0.07132616487455197,
+      0.1870967741935484,
+      0.035842293906810034
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 39.8
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7574567146806344,
+     "confused_as": [
+      0.06937290848246763,
+      0.009428197293758184,
+      0.7574567146806344,
+      0.16374217954313983
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 5206.0
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.4438356164383561,
+     "confused_as": [
+      0.2958904109589041,
+      0.08493150684931507,
+      0.17534246575342466,
+      0.4438356164383561
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 32.4
+    },
+    "false_detections_total": 0.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "xqrs": {
+    "N": {
+     "n_ref": 50638.0,
+     "missed_rate": 0.003890359018918599,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8180250193295137,
+     "confused_as": [
+      0.814842608317864,
+      0.06778308779967614,
+      0.07859710099135037,
+      0.03488684387219084
+     ],
+     "false_detections_labelled_as_class": 145.8,
+     "true_positives": 41262.0
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.03225806451612903,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.03407407407407407,
+     "confused_as": [
+      0.7043010752688172,
+      0.03297491039426523,
+      0.12616487455197134,
+      0.10430107526881721
+     ],
+     "false_detections_labelled_as_class": 122.6,
+     "true_positives": 18.4
+    },
+    "V": {
+     "n_ref": 6872.999999999999,
+     "missed_rate": 0.020951549541684857,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7778867588051717,
+     "confused_as": [
+      0.08651243998254039,
+      0.014054997817546924,
+      0.7615888258402445,
+      0.11689218681798343
+     ],
+     "false_detections_labelled_as_class": 143.6,
+     "true_positives": 5234.4
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0410958904109589,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.41714285714285715,
+     "confused_as": [
+      0.31780821917808216,
+      0.10136986301369863,
+      0.13972602739726026,
+      0.39999999999999997
+     ],
+     "false_detections_labelled_as_class": 9.0,
+     "true_positives": 29.2
+    },
+    "false_detections_total": 421.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "pantompkins1985": {
+    "N": {
+     "n_ref": 50638.0,
+     "missed_rate": 0.013053438129467989,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7902195009704465,
+     "confused_as": [
+      0.7799044196058297,
+      0.038496781073502115,
+      0.09430862198349067,
+      0.07423673920770962
+     ],
+     "false_detections_labelled_as_class": 278.0,
+     "true_positives": 39492.8
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.014336917562724014,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.0669090909090909,
+     "confused_as": [
+      0.5293906810035842,
+      0.06594982078853046,
+      0.14659498207885305,
+      0.24372759856630824
+     ],
+     "false_detections_labelled_as_class": 105.4,
+     "true_positives": 36.8
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.01033027789902517,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7323728315201412,
+     "confused_as": [
+      0.07897570202240652,
+      0.010126582278481011,
+      0.7248072166448422,
+      0.17576022115524517
+     ],
+     "false_detections_labelled_as_class": 164.2,
+     "true_positives": 4981.6
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0547945205479452,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.43478260869565216,
+     "confused_as": [
+      0.2794520547945205,
+      0.07945205479452054,
+      0.17534246575342466,
+      0.410958904109589
+     ],
+     "false_detections_labelled_as_class": 18.4,
+     "true_positives": 30.0
+    },
+    "false_detections_total": 565.9999999999999,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "hamilton2002": {
+    "N": {
+     "n_ref": 50638.00000000001,
+     "missed_rate": 0.03149808444251352,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7943315050058112,
+     "confused_as": [
+      0.7693115841857893,
+      0.03491054149058019,
+      0.08726253011572337,
+      0.07701725976539357
+     ],
+     "false_detections_labelled_as_class": 1248.6,
+     "true_positives": 38956.4
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.034050179211469536,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.08126159554730983,
+     "confused_as": [
+      0.5483870967741935,
+      0.07849462365591398,
+      0.14336917562724014,
+      0.1956989247311828
+     ],
+     "false_detections_labelled_as_class": 155.8,
+     "true_positives": 43.8
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.013385712207187546,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7211325763161776,
+     "confused_as": [
+      0.07688054706823803,
+      0.0098355885348465,
+      0.7114797031863815,
+      0.18841844900334642
+     ],
+     "false_detections_labelled_as_class": 637.0,
+     "true_positives": 4890.0
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0547945205479452,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.3507246376811594,
+     "confused_as": [
+      0.33972602739726027,
+      0.09863013698630137,
+      0.17534246575342466,
+      0.33150684931506846
+     ],
+     "false_detections_labelled_as_class": 143.6,
+     "true_positives": 24.2
+    },
+    "false_detections_total": 2185.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "elgendi2010": {
+    "N": {
+     "n_ref": 50638.0,
+     "missed_rate": 0.08659504719775662,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8593820941344346,
+     "confused_as": [
+      0.7849638611319563,
+      0.041960582961412383,
+      0.05804336664165251,
+      0.028437142067222244
+     ],
+     "false_detections_labelled_as_class": 5165.0,
+     "true_positives": 39749.0
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.20967741935483872,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.022675736961451247,
+     "confused_as": [
+      0.6505376344086021,
+      0.017921146953405017,
+      0.058064516129032254,
+      0.06379928315412187
+     ],
+     "false_detections_labelled_as_class": 649.0,
+     "true_positives": 10.0
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.10752218827295214,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7290837952396478,
+     "confused_as": [
+      0.06751054852320675,
+      0.007885930452495271,
+      0.6506911101411319,
+      0.16639022261021386
+     ],
+     "false_detections_labelled_as_class": 7250.2,
+     "true_positives": 4472.2
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0821917808219178,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.382089552238806,
+     "confused_as": [
+      0.3506849315068493,
+      0.07397260273972603,
+      0.14246575342465753,
+      0.3506849315068493
+     ],
+     "false_detections_labelled_as_class": 585.8,
+     "true_positives": 25.6
+    },
+    "false_detections_total": 13650.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "rodrigues2021": {
+    "N": {
+     "n_ref": 50637.99999999999,
+     "missed_rate": 0.002389509854259647,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.8274085951263932,
+     "confused_as": [
+      0.8254314941348395,
+      0.02955093013152179,
+      0.10612978395671237,
+      0.03649828192266678
+     ],
+     "false_detections_labelled_as_class": 493.6,
+     "true_positives": 41798.2
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.03225806451612903,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.03,
+     "confused_as": [
+      0.7688172043010753,
+      0.029032258064516127,
+      0.14121863799283155,
+      0.02867383512544803
+     ],
+     "false_detections_labelled_as_class": 130.2,
+     "true_positives": 16.2
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.12527280663465734,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.7472388556220891,
+     "confused_as": [
+      0.08691983122362869,
+      0.013851302197002764,
+      0.6536301469518405,
+      0.12032591299287065
+     ],
+     "false_detections_labelled_as_class": 161.6,
+     "true_positives": 4492.4
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0273972602739726,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.3352112676056338,
+     "confused_as": [
+      0.39452054794520547,
+      0.11506849315068493,
+      0.136986301369863,
+      0.32602739726027397
+     ],
+     "false_detections_labelled_as_class": 48.6,
+     "true_positives": 23.8
+    },
+    "false_detections_total": 834.0,
+    "false_detections_rejected_as_X": 0.0
+   }
+  }
+ },
+ "tiny:JX+T": {
+  "ds2": {
+   "annotation": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.005521588700886298,
+     "correct_given_detected": 0.9075122043698752,
+     "confused_as": [
+      0.9075122043698752,
+      0.008194701170671595,
+      0.03512014787430684,
+      0.04365135788425992
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 38295.2
+    },
+    "S": {
+     "n_ref": 1782.0000000000002,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.005723905723905723,
+     "correct_given_detected": 0.03535353535353535,
+     "confused_as": [
+      0.8250280583613916,
+      0.03535353535353535,
+      0.09663299663299661,
+      0.03726150392817059
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 63.0
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0014366021236727044,
+     "correct_given_detected": 0.8623360399750155,
+     "confused_as": [
+      0.09775140537164273,
+      0.011680199875078076,
+      0.8623360399750155,
+      0.02679575265459088
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 2761.2
+    },
+    "F": {
+     "n_ref": 387.00000000000006,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.003100775193798449,
+     "correct_given_detected": 0.0020671834625322996,
+     "confused_as": [
+      0.8516795865633074,
+      0.0015503875968992246,
+      0.1416020671834625,
+      0.0020671834625322996
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 0.8
+    },
+    "false_detections_total": 0.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "xqrs": {
+    "N": {
+     "n_ref": 42198.00000000001,
+     "missed_rate": 0.0005687473339968718,
+     "rejected_as_X_rate": 0.005583202995402625,
+     "correct_given_detected": 0.9063024612320386,
+     "confused_as": [
+      0.9057870041234181,
+      0.008422200104270342,
+      0.03620550737001753,
+      0.04343333807289444
+     ],
+     "false_detections_labelled_as_class": 6.8,
+     "true_positives": 38222.4
+    },
+    "S": {
+     "n_ref": 1782.0000000000002,
+     "missed_rate": 0.0022446689113355778,
+     "rejected_as_X_rate": 0.005723905723905723,
+     "correct_given_detected": 0.036107986501687284,
+     "confused_as": [
+      0.8243546576879909,
+      0.036026936026936025,
+      0.09450056116722783,
+      0.037149270482603816
+     ],
+     "false_detections_labelled_as_class": 7.8,
+     "true_positives": 64.2
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.03872579637726421,
+     "rejected_as_X_rate": 0.00043722673329169264,
+     "correct_given_detected": 0.8508771929824561,
+     "confused_as": [
+      0.10249843847595252,
+      0.009618988132417239,
+      0.8179262960649594,
+      0.030793254216114927
+     ],
+     "false_detections_labelled_as_class": 22.2,
+     "true_positives": 2619.0
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.0103359173126615,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.0026109660574412533,
+     "confused_as": [
+      0.8702842377260982,
+      0.0020671834625323,
+      0.11472868217054263,
+      0.002583979328165375
+     ],
+     "false_detections_labelled_as_class": 0.4,
+     "true_positives": 1.0
+    },
+    "false_detections_total": 57.0,
+    "false_detections_rejected_as_X": 19.8
+   },
+   "pantompkins1985": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.0011137968624105408,
+     "rejected_as_X_rate": 0.005839139295701218,
+     "correct_given_detected": 0.9122583094114018,
+     "confused_as": [
+      0.9112422389686715,
+      0.010303805867576663,
+      0.031958860609507554,
+      0.03954215839613252
+     ],
+     "false_detections_labelled_as_class": 26.4,
+     "true_positives": 38452.6
+    },
+    "S": {
+     "n_ref": 1782.0,
+     "missed_rate": 0.0028058361391694723,
+     "rejected_as_X_rate": 0.006285072951739618,
+     "correct_given_detected": 0.038041643218908266,
+     "confused_as": [
+      0.8438832772166105,
+      0.037934904601571263,
+      0.07250280583613916,
+      0.036588103254769924
+     ],
+     "false_detections_labelled_as_class": 11.2,
+     "true_positives": 67.6
+    },
+    "V": {
+     "n_ref": 3202.0000000000005,
+     "missed_rate": 0.010306058713304183,
+     "rejected_as_X_rate": 0.0008744534665833852,
+     "correct_given_detected": 0.8568633638371725,
+     "confused_as": [
+      0.09600249843847593,
+      0.013429106808244846,
+      0.8480324797001872,
+      0.03135540287320424
+     ],
+     "false_detections_labelled_as_class": 34.8,
+     "true_positives": 2715.4
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.002583979328165375,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.0005181347150259067,
+     "confused_as": [
+      0.8682170542635659,
+      0.0015503875968992248,
+      0.12713178294573643,
+      0.000516795865633075
+     ],
+     "false_detections_labelled_as_class": 2.0,
+     "true_positives": 0.2
+    },
+    "false_detections_total": 120.0,
+    "false_detections_rejected_as_X": 45.6
+   },
+   "hamilton2002": {
+    "N": {
+     "n_ref": 42198.00000000001,
+     "missed_rate": 0.00412341817147732,
+     "rejected_as_X_rate": 0.0056021612398691875,
+     "correct_given_detected": 0.9122596611460118,
+     "confused_as": [
+      0.9084980330821365,
+      0.010493388312242285,
+      0.03297312668846864,
+      0.038309872505805954
+     ],
+     "false_detections_labelled_as_class": 136.6,
+     "true_positives": 38336.8
+    },
+    "S": {
+     "n_ref": 1782.0,
+     "missed_rate": 0.0016835016835016834,
+     "rejected_as_X_rate": 0.006846240179573512,
+     "correct_given_detected": 0.040022484541877464,
+     "confused_as": [
+      0.8375982042648709,
+      0.03995510662177329,
+      0.07811447811447811,
+      0.03580246913580247
+     ],
+     "false_detections_labelled_as_class": 39.6,
+     "true_positives": 71.2
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.02873204247345409,
+     "rejected_as_X_rate": 0.0007495315427857588,
+     "correct_given_detected": 0.869967845659164,
+     "confused_as": [
+      0.0896939412866958,
+      0.010306058713304185,
+      0.8449718925671456,
+      0.025546533416614614
+     ],
+     "false_detections_labelled_as_class": 89.0,
+     "true_positives": 2705.6
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.015503875968992248,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.0010498687664041995,
+     "confused_as": [
+      0.8651162790697675,
+      0.0020671834625323,
+      0.11627906976744186,
+      0.00103359173126615
+     ],
+     "false_detections_labelled_as_class": 3.4,
+     "true_positives": 0.4
+    },
+    "false_detections_total": 358.0,
+    "false_detections_rejected_as_X": 89.4
+   },
+   "elgendi2010": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.06545333902080668,
+     "rejected_as_X_rate": 0.003967012654628181,
+     "correct_given_detected": 0.9029465463028704,
+     "confused_as": [
+      0.8438456798900421,
+      0.008588084743352766,
+      0.031887767192757946,
+      0.046258116498412244
+     ],
+     "false_detections_labelled_as_class": 4237.6,
+     "true_positives": 35608.6
+    },
+    "S": {
+     "n_ref": 1781.9999999999998,
+     "missed_rate": 0.031425364758698095,
+     "rejected_as_X_rate": 0.004264870931537598,
+     "correct_given_detected": 0.07508690614136733,
+     "confused_as": [
+      0.8074074074074075,
+      0.07272727272727274,
+      0.048148148148148155,
+      0.03602693602693603
+     ],
+     "false_detections_labelled_as_class": 666.0,
+     "true_positives": 129.6
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.3985009369144285,
+     "rejected_as_X_rate": 0.0010618363522798251,
+     "correct_given_detected": 0.8055036344755971,
+     "confused_as": [
+      0.07776389756402248,
+      0.007807620237351655,
+      0.48450968144909434,
+      0.030356027482823237
+     ],
+     "false_detections_labelled_as_class": 7296.0,
+     "true_positives": 1551.4
+    },
+    "F": {
+     "n_ref": 387.00000000000006,
+     "missed_rate": 0.04392764857881136,
+     "rejected_as_X_rate": 0.0020671834625322996,
+     "correct_given_detected": 0.0021621621621621618,
+     "confused_as": [
+      0.821705426356589,
+      0.0020671834625322996,
+      0.12816537467700256,
+      0.0020671834625322996
+     ],
+     "false_detections_labelled_as_class": 287.6,
+     "true_positives": 0.8
+    },
+    "false_detections_total": 15388.0,
+    "false_detections_rejected_as_X": 2900.8
+   },
+   "rodrigues2021": {
+    "N": {
+     "n_ref": 42198.0,
+     "missed_rate": 0.0011611924735769469,
+     "rejected_as_X_rate": 0.005303568889520831,
+     "correct_given_detected": 0.9106550570594794,
+     "confused_as": [
+      0.9095976112611971,
+      0.012986397459595242,
+      0.030262097729750224,
+      0.04068913218635954
+     ],
+     "false_detections_labelled_as_class": 339.0,
+     "true_positives": 38383.2
+    },
+    "S": {
+     "n_ref": 1782.0000000000002,
+     "missed_rate": 0.007295173961840627,
+     "rejected_as_X_rate": 0.006285072951739617,
+     "correct_given_detected": 0.03787450537026568,
+     "confused_as": [
+      0.885746352413019,
+      0.03759820426487093,
+      0.02693602693602693,
+      0.036139169472502806
+     ],
+     "false_detections_labelled_as_class": 27.6,
+     "true_positives": 67.0
+    },
+    "V": {
+     "n_ref": 3202.0,
+     "missed_rate": 0.2023735165521549,
+     "rejected_as_X_rate": 0.00024984384759525296,
+     "correct_given_detected": 0.8298355520751762,
+     "confused_as": [
+      0.09581511555277952,
+      0.010430980637101812,
+      0.661898813241724,
+      0.029231730168644596
+     ],
+     "false_detections_labelled_as_class": 22.2,
+     "true_positives": 2119.4
+    },
+    "F": {
+     "n_ref": 387.0,
+     "missed_rate": 0.015503875968992248,
+     "rejected_as_X_rate": 0.00103359173126615,
+     "correct_given_detected": 0.002099737532808399,
+     "confused_as": [
+      0.874935400516796,
+      0.0020671834625323,
+      0.10439276485788114,
+      0.0020671834625323
+     ],
+     "false_detections_labelled_as_class": 2.6,
+     "true_positives": 0.8
+    },
+    "false_detections_total": 504.0,
+    "false_detections_rejected_as_X": 112.6
+   }
+  },
+  "svdb": {
+   "annotation": {
+    "N": {
+     "n_ref": 54585.99999999999,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.009423661744769721,
+     "correct_given_detected": 0.815615725643938,
+     "confused_as": [
+      0.815615725643938,
+      0.07839372732935186,
+      0.07605613160883745,
+      0.020510753673102993
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 44521.2
+    },
+    "S": {
+     "n_ref": 3551.0000000000005,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.012334553646860038,
+     "correct_given_detected": 0.17685159110109827,
+     "confused_as": [
+      0.6245564629681779,
+      0.17685159110109827,
+      0.15809631089833848,
+      0.0281610813855252
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 628.0
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0037127206329884356,
+     "correct_given_detected": 0.7834449178332319,
+     "confused_as": [
+      0.1241631162507608,
+      0.06609860012172854,
+      0.7834449178332319,
+      0.022580645161290325
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 2574.4
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.05,
+     "confused_as": [
+      0.4,
+      0.0,
+      0.55,
+      0.05
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 0.2
+    },
+    "false_detections_total": 0.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "xqrs": {
+    "N": {
+     "n_ref": 54586.0,
+     "missed_rate": 0.0011541420877147987,
+     "rejected_as_X_rate": 0.009361374711464478,
+     "correct_given_detected": 0.8159125506666911,
+     "confused_as": [
+      0.8149708716520719,
+      0.07057120873484043,
+      0.08337302605063569,
+      0.020569376763272633
+     ],
+     "false_detections_labelled_as_class": 17.4,
+     "true_positives": 44486.0
+    },
+    "S": {
+     "n_ref": 3550.9999999999995,
+     "missed_rate": 0.0011264432554210083,
+     "rejected_as_X_rate": 0.011715009856378487,
+     "correct_given_detected": 0.17287848886382862,
+     "confused_as": [
+      0.6251196845958886,
+      0.17268375105604059,
+      0.1614193185018305,
+      0.027935792734441005
+     ],
+     "false_detections_labelled_as_class": 23.2,
+     "true_positives": 613.2
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.09190505173463177,
+     "rejected_as_X_rate": 0.0032258064516129032,
+     "correct_given_detected": 0.7595844504021447,
+     "confused_as": [
+      0.12903225806451613,
+      0.060255629945222156,
+      0.6897748021911138,
+      0.025806451612903226
+     ],
+     "false_detections_labelled_as_class": 66.2,
+     "true_positives": 2266.6
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.0,
+     "confused_as": [
+      0.45,
+      0.0,
+      0.55,
+      0.0
+     ],
+     "false_detections_labelled_as_class": 1.4,
+     "true_positives": 0.0
+    },
+    "false_detections_total": 134.0,
+    "false_detections_rejected_as_X": 25.8
+   },
+   "pantompkins1985": {
+    "N": {
+     "n_ref": 54586.0,
+     "missed_rate": 0.001868610999157293,
+     "rejected_as_X_rate": 0.009240464587989595,
+     "correct_given_detected": 0.8136517142647383,
+     "confused_as": [
+      0.8121313157219799,
+      0.0750009159857839,
+      0.08399589638368812,
+      0.01776279632140109
+     ],
+     "false_detections_labelled_as_class": 96.6,
+     "true_positives": 44331.0
+    },
+    "S": {
+     "n_ref": 3551.0000000000005,
+     "missed_rate": 0.00281610813855252,
+     "rejected_as_X_rate": 0.010701210926499576,
+     "correct_given_detected": 0.18356396498164357,
+     "confused_as": [
+      0.6230357645733595,
+      0.1830470290059138,
+      0.15437904815544917,
+      0.026020839200225288
+     ],
+     "false_detections_labelled_as_class": 78.4,
+     "true_positives": 650.0
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.002130249543517955,
+     "rejected_as_X_rate": 0.0035301278149726108,
+     "correct_given_detected": 0.7637694419030192,
+     "confused_as": [
+      0.137492391965916,
+      0.06409007912355447,
+      0.7621424223980524,
+      0.03061472915398661
+     ],
+     "false_detections_labelled_as_class": 249.6,
+     "true_positives": 2504.4
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.05,
+     "confused_as": [
+      0.45,
+      0.0,
+      0.5,
+      0.05
+     ],
+     "false_detections_labelled_as_class": 3.6,
+     "true_positives": 0.2
+    },
+    "false_detections_total": 532.0,
+    "false_detections_rejected_as_X": 103.8
+   },
+   "hamilton2002": {
+    "N": {
+     "n_ref": 54586.0,
+     "missed_rate": 0.005331037262301689,
+     "rejected_as_X_rate": 0.00965449016231268,
+     "correct_given_detected": 0.8179316695828345,
+     "confused_as": [
+      0.8135712453742717,
+      0.07314329681603342,
+      0.07892133514087861,
+      0.01937859524420181
+     ],
+     "false_detections_labelled_as_class": 279.8,
+     "true_positives": 44409.6
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.005632216277105041,
+     "rejected_as_X_rate": 0.009969022810475922,
+     "correct_given_detected": 0.18736901727555935,
+     "confused_as": [
+      0.6185863137144466,
+      0.18631371444663475,
+      0.1521824838073782,
+      0.027316248943959447
+     ],
+     "false_detections_labelled_as_class": 100.6,
+     "true_positives": 661.6
+    },
+    "V": {
+     "n_ref": 3285.9999999999995,
+     "missed_rate": 0.006999391357273282,
+     "rejected_as_X_rate": 0.0035301278149726116,
+     "correct_given_detected": 0.7778118296046584,
+     "confused_as": [
+      0.12848447961046866,
+      0.06695069993913573,
+      0.7723676202069386,
+      0.0216676810712112
+     ],
+     "false_detections_labelled_as_class": 261.0,
+     "true_positives": 2538.0
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.05,
+     "confused_as": [
+      0.45,
+      0.0,
+      0.5,
+      0.05
+     ],
+     "false_detections_labelled_as_class": 13.4,
+     "true_positives": 0.2
+    },
+    "false_detections_total": 890.0,
+    "false_detections_rejected_as_X": 235.2
+   },
+   "elgendi2010": {
+    "N": {
+     "n_ref": 54585.99999999999,
+     "missed_rate": 0.09769904371084162,
+     "rejected_as_X_rate": 0.003766533543399407,
+     "correct_given_detected": 0.8321645382007188,
+     "confused_as": [
+      0.7508628586084345,
+      0.06569816436448907,
+      0.05769977649946873,
+      0.0242736232733668
+     ],
+     "false_detections_labelled_as_class": 4216.0,
+     "true_positives": 40986.6
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.10194311461560124,
+     "rejected_as_X_rate": 0.0047873838355392846,
+     "correct_given_detected": 0.17980558168704922,
+     "confused_as": [
+      0.5870459025626584,
+      0.16147564066460152,
+      0.11230639256547452,
+      0.032441565756125036
+     ],
+     "false_detections_labelled_as_class": 1703.4,
+     "true_positives": 573.4
+    },
+    "V": {
+     "n_ref": 3285.9999999999995,
+     "missed_rate": 0.27175897748021915,
+     "rejected_as_X_rate": 0.0024954351795496046,
+     "correct_given_detected": 0.759799414960301,
+     "confused_as": [
+      0.11911138161898967,
+      0.028301886792452834,
+      0.5533171028606209,
+      0.02501521606816799
+     ],
+     "false_detections_labelled_as_class": 4390.8,
+     "true_positives": 1818.2
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.05,
+     "confused_as": [
+      0.35,
+      0.05,
+      0.55,
+      0.05
+     ],
+     "false_detections_labelled_as_class": 206.8,
+     "true_positives": 0.2
+    },
+    "false_detections_total": 13858.0,
+    "false_detections_rejected_as_X": 3341.0
+   },
+   "rodrigues2021": {
+    "N": {
+     "n_ref": 54586.0,
+     "missed_rate": 0.0022350053127175467,
+     "rejected_as_X_rate": 0.008493020188326678,
+     "correct_given_detected": 0.8063858695652174,
+     "confused_as": [
+      0.8045835928626388,
+      0.07679624812222914,
+      0.08483493936174111,
+      0.023057194152346753
+     ],
+     "false_detections_labelled_as_class": 240.8,
+     "true_positives": 43919.0
+    },
+    "S": {
+     "n_ref": 3551.0,
+     "missed_rate": 0.005632216277105041,
+     "rejected_as_X_rate": 0.010926499577583779,
+     "correct_given_detected": 0.18957802322288303,
+     "confused_as": [
+      0.6056322162771051,
+      0.18851027879470572,
+      0.15995494226978316,
+      0.029343846803717263
+     ],
+     "false_detections_labelled_as_class": 105.6,
+     "true_positives": 669.4
+    },
+    "V": {
+     "n_ref": 3286.0,
+     "missed_rate": 0.12142422398052344,
+     "rejected_as_X_rate": 0.0032258064516129032,
+     "correct_given_detected": 0.7570488396259092,
+     "confused_as": [
+      0.12233718807060255,
+      0.06372489348752283,
+      0.6651247717589774,
+      0.024163116250760806
+     ],
+     "false_detections_labelled_as_class": 169.8,
+     "true_positives": 2185.6
+    },
+    "F": {
+     "n_ref": 4.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0,
+     "correct_given_detected": 0.05,
+     "confused_as": [
+      0.45,
+      0.0,
+      0.5,
+      0.05
+     ],
+     "false_detections_labelled_as_class": 13.8,
+     "true_positives": 0.2
+    },
+    "false_detections_total": 659.0,
+    "false_detections_rejected_as_X": 129.0
+   }
+  },
+  "incartdb": {
+   "annotation": {
+    "N": {
+     "n_ref": 50638.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.013254867885777481,
+     "correct_given_detected": 0.877037007780718,
+     "confused_as": [
+      0.877037007780718,
+      0.05527469489316324,
+      0.039077372724041236,
+      0.015356056716300012
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 44411.4
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.008243727598566307,
+     "correct_given_detected": 0.03261648745519713,
+     "confused_as": [
+      0.7770609318996416,
+      0.03261648745519713,
+      0.14193548387096774,
+      0.04014336917562724
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 18.2
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.019089189582423977,
+     "correct_given_detected": 0.7839080459770115,
+     "confused_as": [
+      0.08022697512003492,
+      0.03235850429215772,
+      0.7839080459770115,
+      0.0844172850283719
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 5387.8
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0,
+     "rejected_as_X_rate": 0.0136986301369863,
+     "correct_given_detected": 0.3698630136986301,
+     "confused_as": [
+      0.3068493150684931,
+      0.14246575342465753,
+      0.16712328767123286,
+      0.3698630136986301
+     ],
+     "false_detections_labelled_as_class": 0.0,
+     "true_positives": 27.0
+    },
+    "false_detections_total": 0.0,
+    "false_detections_rejected_as_X": 0.0
+   },
+   "xqrs": {
+    "N": {
+     "n_ref": 50638.00000000001,
+     "missed_rate": 0.003890359018918598,
+     "rejected_as_X_rate": 0.014965046012875703,
+     "correct_given_detected": 0.8817985369045023,
+     "confused_as": [
+      0.8783680240135866,
+      0.05013626130573877,
+      0.037888542201508744,
+      0.014751767447371536
+     ],
+     "false_detections_labelled_as_class": 28.4,
+     "true_positives": 44478.8
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.03225806451612903,
+     "rejected_as_X_rate": 0.006093189964157706,
+     "correct_given_detected": 0.02,
+     "confused_as": [
+      0.7953405017921147,
+      0.01935483870967742,
+      0.12473118279569892,
+      0.022222222222222223
+     ],
+     "false_detections_labelled_as_class": 170.6,
+     "true_positives": 10.8
+    },
+    "V": {
+     "n_ref": 6873.000000000001,
+     "missed_rate": 0.02095154954168485,
+     "rejected_as_X_rate": 0.014695184053542847,
+     "correct_given_detected": 0.7924803091098231,
+     "confused_as": [
+      0.07560017459624617,
+      0.027964498763276585,
+      0.775876618652699,
+      0.08491197439255055
+     ],
+     "false_detections_labelled_as_class": 71.2,
+     "true_positives": 5332.6
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0410958904109589,
+     "rejected_as_X_rate": 0.0136986301369863,
+     "correct_given_detected": 0.4057142857142857,
+     "confused_as": [
+      0.273972602739726,
+      0.13424657534246576,
+      0.14794520547945206,
+      0.3890410958904109
+     ],
+     "false_detections_labelled_as_class": 3.4,
+     "true_positives": 28.4
+    },
+    "false_detections_total": 421.0,
+    "false_detections_rejected_as_X": 147.4
+   },
+   "pantompkins1985": {
+    "N": {
+     "n_ref": 50638.0,
+     "missed_rate": 0.013053438129467989,
+     "rejected_as_X_rate": 0.013140329396895611,
+     "correct_given_detected": 0.8753266502591192,
+     "confused_as": [
+      0.8639006279868873,
+      0.05159761443974881,
+      0.037612069986966305,
+      0.020695920060033967
+     ],
+     "false_detections_labelled_as_class": 119.6,
+     "true_positives": 43746.2
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.014336917562724014,
+     "rejected_as_X_rate": 0.005376344086021506,
+     "correct_given_detected": 0.03636363636363636,
+     "confused_as": [
+      0.7551971326164875,
+      0.035842293906810034,
+      0.13799283154121864,
+      0.05125448028673835
+     ],
+     "false_detections_labelled_as_class": 200.8,
+     "true_positives": 20.0
+    },
+    "V": {
+     "n_ref": 6873.000000000001,
+     "missed_rate": 0.010330277899025169,
+     "rejected_as_X_rate": 0.014666084679179396,
+     "correct_given_detected": 0.785592472802117,
+     "confused_as": [
+      0.08319511130510693,
+      0.03212570929725011,
+      0.7774770842426887,
+      0.08220573257674958
+     ],
+     "false_detections_labelled_as_class": 81.2,
+     "true_positives": 5343.6
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0547945205479452,
+     "rejected_as_X_rate": 0.0136986301369863,
+     "correct_given_detected": 0.3681159420289855,
+     "confused_as": [
+      0.31780821917808216,
+      0.12602739726027395,
+      0.13972602739726026,
+      0.347945205479452
+     ],
+     "false_detections_labelled_as_class": 5.4,
+     "true_positives": 25.4
+    },
+    "false_detections_total": 566.0,
+    "false_detections_rejected_as_X": 159.0
+   },
+   "hamilton2002": {
+    "N": {
+     "n_ref": 50638.0,
+     "missed_rate": 0.03149808444251353,
+     "rejected_as_X_rate": 0.013760417078083651,
+     "correct_given_detected": 0.877837815794303,
+     "confused_as": [
+      0.8501876061455824,
+      0.05047987677238437,
+      0.03341364192898614,
+      0.02066037363244994
+     ],
+     "false_detections_labelled_as_class": 1234.2,
+     "true_positives": 43051.8
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.034050179211469536,
+     "rejected_as_X_rate": 0.0064516129032258064,
+     "correct_given_detected": 0.04155844155844156,
+     "confused_as": [
+      0.7544802867383512,
+      0.04014336917562724,
+      0.1268817204301075,
+      0.03799283154121864
+     ],
+     "false_detections_labelled_as_class": 302.0,
+     "true_positives": 22.4
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.013385712207187546,
+     "rejected_as_X_rate": 0.012454532227557106,
+     "correct_given_detected": 0.7979943961067689,
+     "confused_as": [
+      0.07912119889422377,
+      0.029070274989087735,
+      0.7873126727775352,
+      0.07865560890440856
+     ],
+     "false_detections_labelled_as_class": 364.2,
+     "true_positives": 5411.2
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0547945205479452,
+     "rejected_as_X_rate": 0.010958904109589041,
+     "correct_given_detected": 0.35942028985507246,
+     "confused_as": [
+      0.3068493150684931,
+      0.13424657534246576,
+      0.15342465753424656,
+      0.33972602739726027
+     ],
+     "false_detections_labelled_as_class": 34.0,
+     "true_positives": 24.8
+    },
+    "false_detections_total": 2185.0,
+    "false_detections_rejected_as_X": 250.6
+   },
+   "elgendi2010": {
+    "N": {
+     "n_ref": 50637.99999999999,
+     "missed_rate": 0.08659504719775664,
+     "rejected_as_X_rate": 0.006520794660136657,
+     "correct_given_detected": 0.8864765528722462,
+     "confused_as": [
+      0.8097120739365694,
+      0.050941980330976744,
+      0.02806192977605751,
+      0.018168174098503104
+     ],
+     "false_detections_labelled_as_class": 3931.4,
+     "true_positives": 41002.2
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.20967741935483872,
+     "rejected_as_X_rate": 0.0025089605734767025,
+     "correct_given_detected": 0.025396825396825397,
+     "confused_as": [
+      0.6827956989247311,
+      0.02007168458781362,
+      0.05913978494623656,
+      0.025806451612903226
+     ],
+     "false_detections_labelled_as_class": 1607.2,
+     "true_positives": 11.2
+    },
+    "V": {
+     "n_ref": 6873.0,
+     "missed_rate": 0.10752218827295214,
+     "rejected_as_X_rate": 0.008467917939764296,
+     "correct_given_detected": 0.7515813498532767,
+     "confused_as": [
+      0.06413502109704641,
+      0.020224065182598575,
+      0.6707696784519133,
+      0.1288811290557253
+     ],
+     "false_detections_labelled_as_class": 5399.2,
+     "true_positives": 4610.2
+    },
+    "F": {
+     "n_ref": 73.0,
+     "missed_rate": 0.0821917808219178,
+     "rejected_as_X_rate": 0.0027397260273972603,
+     "correct_given_detected": 0.39104477611940297,
+     "confused_as": [
+      0.3095890410958904,
+      0.14246575342465753,
+      0.10410958904109588,
+      0.35890410958904106
+     ],
+     "false_detections_labelled_as_class": 199.6,
+     "true_positives": 26.2
+    },
+    "false_detections_total": 13650.0,
+    "false_detections_rejected_as_X": 2512.6
+   },
+   "rodrigues2021": {
+    "N": {
+     "n_ref": 50638.00000000001,
+     "missed_rate": 0.0023895098542596467,
+     "rejected_as_X_rate": 0.014147478178443064,
+     "correct_given_detected": 0.8657560821109724,
+     "confused_as": [
+      0.863687349421383,
+      0.0630633121371302,
+      0.03977250286346222,
+      0.01693984754532169
+     ],
+     "false_detections_labelled_as_class": 280.0,
+     "true_positives": 43735.4
+    },
+    "S": {
+     "n_ref": 558.0,
+     "missed_rate": 0.03225806451612903,
+     "rejected_as_X_rate": 0.007885304659498209,
+     "correct_given_detected": 0.02148148148148148,
+     "confused_as": [
+      0.7860215053763441,
+      0.02078853046594982,
+      0.12293906810035841,
+      0.030107526881720432
+     ],
+     "false_detections_labelled_as_class": 203.2,
+     "true_positives": 11.6
+    },
+    "V": {
+     "n_ref": 6872.999999999999,
+     "missed_rate": 0.12527280663465737,
+     "rejected_as_X_rate": 0.012338134730103305,
+     "correct_given_detected": 0.7826679973386561,
+     "confused_as": [
+      0.06879092099519861,
+      0.029477666230176055,
+      0.6846209806489161,
+      0.07949949076094864
+     ],
+     "false_detections_labelled_as_class": 78.0,
+     "true_positives": 4705.4
+    },
+    "F": {
+     "n_ref": 73.00000000000001,
+     "missed_rate": 0.027397260273972598,
+     "rejected_as_X_rate": 0.01095890410958904,
+     "correct_given_detected": 0.3746478873239436,
+     "confused_as": [
+      0.32328767123287666,
+      0.14794520547945203,
+      0.12602739726027393,
+      0.36438356164383556
+     ],
+     "false_detections_labelled_as_class": 18.4,
+     "true_positives": 26.6
+    },
+    "false_detections_total": 834.0,
+    "false_detections_rejected_as_X": 254.4
+   }
+  }
+ }
+}

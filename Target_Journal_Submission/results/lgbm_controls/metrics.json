@@ -1,0 +1,272 @@
+{
+ "ds2": {
+  "lgbm:U": {
+   "xqrs": {
+    "f1_sv_mean": 0.509419758344516,
+    "n_seeds": 3
+   },
+   "pantompkins1985": {
+    "f1_sv_mean": 0.4574443225866442,
+    "n_seeds": 3
+   },
+   "hamilton2002": {
+    "f1_sv_mean": 0.4856719521297266,
+    "n_seeds": 3
+   },
+   "elgendi2010": {
+    "f1_sv_mean": 0.2184449866465212,
+    "n_seeds": 3
+   },
+   "rodrigues2021": {
+    "f1_sv_mean": 0.44717452790959317,
+    "n_seeds": 3
+   }
+  },
+  "lgbm:JX": {
+   "xqrs": {
+    "f1_sv_mean": 0.49844352998532065,
+    "n_seeds": 3
+   },
+   "pantompkins1985": {
+    "f1_sv_mean": 0.47881409956093607,
+    "n_seeds": 3
+   },
+   "hamilton2002": {
+    "f1_sv_mean": 0.4860557815840294,
+    "n_seeds": 3
+   },
+   "elgendi2010": {
+    "f1_sv_mean": 0.19458564517125776,
+    "n_seeds": 3
+   },
+   "rodrigues2021": {
+    "f1_sv_mean": 0.43868652475354925,
+    "n_seeds": 3
+   }
+  },
+  "lgbm:CA": {
+   "xqrs": {
+    "f1_sv_mean": 0.5092253674200734,
+    "n_seeds": 3
+   },
+   "pantompkins1985": {
+    "f1_sv_mean": 0.511850668495998,
+    "n_seeds": 3
+   },
+   "hamilton2002": {
+    "f1_sv_mean": 0.5018771985502487,
+    "n_seeds": 3
+   },
+   "elgendi2010": {
+    "f1_sv_mean": 0.16787725874265527,
+    "n_seeds": 3
+   },
+   "rodrigues2021": {
+    "f1_sv_mean": 0.44795378430178107,
+    "n_seeds": 3
+   }
+  },
+  "lgbm:DIL": {
+   "xqrs": {
+    "f1_sv_mean": 0.4834060395194657,
+    "n_seeds": 3
+   },
+   "pantompkins1985": {
+    "f1_sv_mean": 0.46148380777086095,
+    "n_seeds": 3
+   },
+   "hamilton2002": {
+    "f1_sv_mean": 0.46839285997103713,
+    "n_seeds": 3
+   },
+   "elgendi2010": {
+    "f1_sv_mean": 0.23192951892544847,
+    "n_seeds": 3
+   },
+   "rodrigues2021": {
+    "f1_sv_mean": 0.43226117654651164,
+    "n_seeds": 3
+   }
+  }
+ },
+ "svdb": {
+  "lgbm:U": {
+   "xqrs": {
+    "f1_sv_mean": 0.4903540538540932,
+    "n_seeds": 3
+   },
+   "pantompkins1985": {
+    "f1_sv_mean": 0.4686443445601201,
+    "n_seeds": 3
+   },
+   "hamilton2002": {
+    "f1_sv_mean": 0.5012250625794579,
+    "n_seeds": 3
+   },
+   "elgendi2010": {
+    "f1_sv_mean": 0.3069741729680993,
+    "n_seeds": 3
+   },
+   "rodrigues2021": {
+    "f1_sv_mean": 0.47217301212722335,
+    "n_seeds": 3
+   }
+  },
+  "lgbm:JX": {
+   "xqrs": {
+    "f1_sv_mean": 0.4667336340277921,
+    "n_seeds": 3
+   },
+   "pantompkins1985": {
+    "f1_sv_mean": 0.49821899059185853,
+    "n_seeds": 3
+   },
+   "hamilton2002": {
+    "f1_sv_mean": 0.5431363498159086,
+    "n_seeds": 3
+   },
+   "elgendi2010": {
+    "f1_sv_mean": 0.2790665773978284,
+    "n_seeds": 3
+   },
+   "rodrigues2021": {
+    "f1_sv_mean": 0.44026174931413786,
+    "n_seeds": 3
+   }
+  },
+  "lgbm:CA": {
+   "xqrs": {
+    "f1_sv_mean": 0.46117552113318033,
+    "n_seeds": 3
+   },
+   "pantompkins1985": {
+    "f1_sv_mean": 0.45092718443706753,
+    "n_seeds": 3
+   },
+   "hamilton2002": {
+    "f1_sv_mean": 0.46254598167791694,
+    "n_seeds": 3
+   },
+   "elgendi2010": {
+    "f1_sv_mean": 0.2652259364651787,
+    "n_seeds": 3
+   },
+   "rodrigues2021": {
+    "f1_sv_mean": 0.4337012174475394,
+    "n_seeds": 3
+   }
+  },
+  "lgbm:DIL": {
+   "xqrs": {
+    "f1_sv_mean": 0.45759157586089194,
+    "n_seeds": 3
+   },
+   "pantompkins1985": {
+    "f1_sv_mean": 0.493178610509909,
+    "n_seeds": 3
+   },
+   "hamilton2002": {
+    "f1_sv_mean": 0.5118466229309083,
+    "n_seeds": 3
+   },
+   "elgendi2010": {
+    "f1_sv_mean": 0.31186285142341824,
+    "n_seeds": 3
+   },
+   "rodrigues2021": {
+    "f1_sv_mean": 0.43731089354361763,
+    "n_seeds": 3
+   }
+  }
+ },
+ "incartdb": {
+  "lgbm:U": {
+   "xqrs": {
+    "f1_sv_mean": 0.7263248480622649,
+    "n_seeds": 3
+   },
+   "pantompkins1985": {
+    "f1_sv_mean": 0.7333022901912748,
+    "n_seeds": 3
+   },
+   "hamilton2002": {
+    "f1_sv_mean": 0.7159170454654561,
+    "n_seeds": 3
+   },
+   "elgendi2010": {
+    "f1_sv_mean": 0.5710067597801671,
+    "n_seeds": 3
+   },
+   "rodrigues2021": {
+    "f1_sv_mean": 0.690181665670726,
+    "n_seeds": 3
+   }
+  },
+  "lgbm:JX": {
+   "xqrs": {
+    "f1_sv_mean": 0.743752536287403,
+    "n_seeds": 3
+   },
+   "pantompkins1985": {
+    "f1_sv_mean": 0.7301388007924245,
+    "n_seeds": 3
+   },
+   "hamilton2002": {
+    "f1_sv_mean": 0.7135732627080896,
+    "n_seeds": 3
+   },
+   "elgendi2010": {
+    "f1_sv_mean": 0.5801952324729935,
+    "n_seeds": 3
+   },
+   "rodrigues2021": {
+    "f1_sv_mean": 0.6987900509371586,
+    "n_seeds": 3
+   }
+  },
+  "lgbm:CA": {
+   "xqrs": {
+    "f1_sv_mean": 0.7462612237055218,
+    "n_seeds": 3
+   },
+   "pantompkins1985": {
+    "f1_sv_mean": 0.7398665774053005,
+    "n_seeds": 3
+   },
+   "hamilton2002": {
+    "f1_sv_mean": 0.7076400622211579,
+    "n_seeds": 3
+   },
+   "elgendi2010": {
+    "f1_sv_mean": 0.4741599923273931,
+    "n_seeds": 3
+   },
+   "rodrigues2021": {
+    "f1_sv_mean": 0.6893672810903936,
+    "n_seeds": 3
+   }
+  },
+  "lgbm:DIL": {
+   "xqrs": {
+    "f1_sv_mean": 0.735787277952335,
+    "n_seeds": 3
+   },
+   "pantompkins1985": {
+    "f1_sv_mean": 0.7025746573468088,
+    "n_seeds": 3
+   },
+   "hamilton2002": {
+    "f1_sv_mean": 0.6926691382863148,
+    "n_seeds": 3
+   },
+   "elgendi2010": {
+    "f1_sv_mean": 0.5930569368189957,
+    "n_seeds": 3
+   },
+   "rodrigues2021": {
+    "f1_sv_mean": 0.7042341547960106,
+    "n_seeds": 3
+   }
+  }
+ }
+}

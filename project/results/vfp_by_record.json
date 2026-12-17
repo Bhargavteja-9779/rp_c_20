@@ -1,0 +1,890 @@
+{
+ "ds2": {
+  "cnn:base": {
+   "total_nonV_predicted_V": 3327.6,
+   "total_V_correct": 2802.2,
+   "top_records": [
+    {
+     "record": "111",
+     "nonV_predicted_V": 1421.0,
+     "of_which_N": 1421.0,
+     "n_ref_N": 2123.0,
+     "n_ref_V": 1.0
+    },
+    {
+     "record": "117",
+     "nonV_predicted_V": 402.8,
+     "of_which_N": 402.8,
+     "n_ref_N": 1533.9999999999998,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "214",
+     "nonV_predicted_V": 401.2,
+     "of_which_N": 400.2,
+     "n_ref_N": 2002.9999999999998,
+     "n_ref_V": 256.0
+    },
+    {
+     "record": "212",
+     "nonV_predicted_V": 368.8,
+     "of_which_N": 368.8,
+     "n_ref_N": 2748.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "105",
+     "nonV_predicted_V": 206.2,
+     "of_which_N": 206.2,
+     "n_ref_N": 2526.0,
+     "n_ref_V": 40.99999999999999
+    }
+   ],
+   "top3_share": 0.6686500781343911
+  },
+  "resnet:base": {
+   "total_nonV_predicted_V": 3571.0,
+   "total_V_correct": 2849.0,
+   "top_records": [
+    {
+     "record": "111",
+     "nonV_predicted_V": 1758.2,
+     "of_which_N": 1758.2,
+     "n_ref_N": 2123.0,
+     "n_ref_V": 1.0
+    },
+    {
+     "record": "117",
+     "nonV_predicted_V": 504.0,
+     "of_which_N": 504.0,
+     "n_ref_N": 1534.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "214",
+     "nonV_predicted_V": 216.2,
+     "of_which_N": 215.2,
+     "n_ref_N": 2002.9999999999998,
+     "n_ref_V": 256.0
+    },
+    {
+     "record": "232",
+     "nonV_predicted_V": 192.79999999999998,
+     "of_which_N": 10.2,
+     "n_ref_N": 398.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "228",
+     "nonV_predicted_V": 187.0,
+     "of_which_N": 187.0,
+     "n_ref_N": 1688.0,
+     "n_ref_V": 362.0
+    }
+   ],
+   "top3_share": 0.694035284234108
+  },
+  "tiny:base": {
+   "total_nonV_predicted_V": 3442.7999999999993,
+   "total_V_correct": 2767.2,
+   "top_records": [
+    {
+     "record": "111",
+     "nonV_predicted_V": 1252.8,
+     "of_which_N": 1252.8,
+     "n_ref_N": 2123.0,
+     "n_ref_V": 1.0
+    },
+    {
+     "record": "117",
+     "nonV_predicted_V": 632.8,
+     "of_which_N": 632.8,
+     "n_ref_N": 1534.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "214",
+     "nonV_predicted_V": 429.4,
+     "of_which_N": 428.4,
+     "n_ref_N": 2003.0,
+     "n_ref_V": 256.0
+    },
+    {
+     "record": "231",
+     "nonV_predicted_V": 367.8,
+     "of_which_N": 367.6,
+     "n_ref_N": 1568.0,
+     "n_ref_V": 2.0
+    },
+    {
+     "record": "105",
+     "nonV_predicted_V": 197.0,
+     "of_which_N": 197.0,
+     "n_ref_N": 2526.0,
+     "n_ref_V": 41.0
+    }
+   ],
+   "top3_share": 0.6724177994655515
+  },
+  "lgbm:base": {
+   "total_nonV_predicted_V": 561.5999999999999,
+   "total_V_correct": 3051.0,
+   "top_records": [
+    {
+     "record": "232",
+     "nonV_predicted_V": 164.6,
+     "of_which_N": 0.0,
+     "n_ref_N": 398.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "117",
+     "nonV_predicted_V": 141.8,
+     "of_which_N": 140.8,
+     "n_ref_N": 1534.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "222",
+     "nonV_predicted_V": 128.0,
+     "of_which_N": 95.6,
+     "n_ref_N": 2273.9999999999995,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "213",
+     "nonV_predicted_V": 28.200000000000003,
+     "of_which_N": 0.6,
+     "n_ref_N": 2641.0,
+     "n_ref_V": 220.0
+    },
+    {
+     "record": "111",
+     "nonV_predicted_V": 25.8,
+     "of_which_N": 25.8,
+     "n_ref_N": 2123.0,
+     "n_ref_V": 1.0
+    }
+   ],
+   "top3_share": 0.7735042735042736
+  },
+  "logreg:base": {
+   "total_nonV_predicted_V": 4197.0,
+   "total_V_correct": 2742.0,
+   "top_records": [
+    {
+     "record": "117",
+     "nonV_predicted_V": 1529.0,
+     "of_which_N": 1528.0,
+     "n_ref_N": 1534.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "113",
+     "nonV_predicted_V": 1131.0,
+     "of_which_N": 1125.0,
+     "n_ref_N": 1789.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "111",
+     "nonV_predicted_V": 403.0,
+     "of_which_N": 403.0,
+     "n_ref_N": 2123.0,
+     "n_ref_V": 1.0
+    },
+    {
+     "record": "232",
+     "nonV_predicted_V": 257.0,
+     "of_which_N": 0.0,
+     "n_ref_N": 398.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "105",
+     "nonV_predicted_V": 208.0,
+     "of_which_N": 208.0,
+     "n_ref_N": 2526.0,
+     "n_ref_V": 41.0
+    }
+   ],
+   "top3_share": 0.729807005003574
+  },
+  "cnn:JX+T": {
+   "total_nonV_predicted_V": 2129.2,
+   "total_V_correct": 2781.2000000000007,
+   "top_records": [
+    {
+     "record": "111",
+     "nonV_predicted_V": 943.6,
+     "of_which_N": 943.6,
+     "n_ref_N": 2123.0,
+     "n_ref_V": 1.0
+    },
+    {
+     "record": "214",
+     "nonV_predicted_V": 486.8,
+     "of_which_N": 486.0,
+     "n_ref_N": 2003.0000000000002,
+     "n_ref_V": 256.0
+    },
+    {
+     "record": "212",
+     "nonV_predicted_V": 214.8,
+     "of_which_N": 214.8,
+     "n_ref_N": 2748.0000000000005,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "105",
+     "nonV_predicted_V": 147.2,
+     "of_which_N": 147.2,
+     "n_ref_N": 2525.9999999999995,
+     "n_ref_V": 41.0
+    },
+    {
+     "record": "232",
+     "nonV_predicted_V": 98.39999999999999,
+     "of_which_N": 0.6,
+     "n_ref_N": 398.0,
+     "n_ref_V": 0.0
+    }
+   ],
+   "top3_share": 0.7726845763667106
+  },
+  "lgbm:JX": {
+   "total_nonV_predicted_V": 356.3999999999999,
+   "total_V_correct": 2887.8,
+   "top_records": [
+    {
+     "record": "222",
+     "nonV_predicted_V": 94.8,
+     "of_which_N": 58.0,
+     "n_ref_N": 2274.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "117",
+     "nonV_predicted_V": 91.8,
+     "of_which_N": 90.8,
+     "n_ref_N": 1534.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "232",
+     "nonV_predicted_V": 75.0,
+     "of_which_N": 1.4,
+     "n_ref_N": 398.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "213",
+     "nonV_predicted_V": 38.400000000000006,
+     "of_which_N": 0.6,
+     "n_ref_N": 2641.0,
+     "n_ref_V": 220.0
+    },
+    {
+     "record": "105",
+     "nonV_predicted_V": 27.4,
+     "of_which_N": 27.4,
+     "n_ref_N": 2526.0000000000005,
+     "n_ref_V": 41.0
+    }
+   ],
+   "top3_share": 0.7340067340067342
+  }
+ },
+ "svdb": {
+  "cnn:base": {
+   "total_nonV_predicted_V": 8177.599999999999,
+   "total_V_correct": 2648.3999999999996,
+   "top_records": [
+    {
+     "record": "891",
+     "nonV_predicted_V": 765.1999999999999,
+     "of_which_N": 666.8,
+     "n_ref_N": 724.0,
+     "n_ref_V": 76.0
+    },
+    {
+     "record": "886",
+     "nonV_predicted_V": 687.2,
+     "of_which_N": 687.2,
+     "n_ref_N": 717.0,
+     "n_ref_V": 4.0
+    },
+    {
+     "record": "890",
+     "nonV_predicted_V": 622.0,
+     "of_which_N": 615.6,
+     "n_ref_N": 680.0,
+     "n_ref_V": 36.0
+    },
+    {
+     "record": "841",
+     "nonV_predicted_V": 600.4,
+     "of_which_N": 583.4,
+     "n_ref_N": 584.0,
+     "n_ref_V": 3.0
+    },
+    {
+     "record": "862",
+     "nonV_predicted_V": 479.4,
+     "of_which_N": 478.0,
+     "n_ref_N": 621.0,
+     "n_ref_V": 9.0
+    }
+   ],
+   "top3_share": 0.25366855801213073
+  },
+  "resnet:base": {
+   "total_nonV_predicted_V": 10645.2,
+   "total_V_correct": 2797.0,
+   "top_records": [
+    {
+     "record": "825",
+     "nonV_predicted_V": 700.6,
+     "of_which_N": 620.4,
+     "n_ref_N": 860.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "886",
+     "nonV_predicted_V": 662.6,
+     "of_which_N": 662.6,
+     "n_ref_N": 717.0,
+     "n_ref_V": 4.0
+    },
+    {
+     "record": "821",
+     "nonV_predicted_V": 636.8,
+     "of_which_N": 467.0,
+     "n_ref_N": 836.0,
+     "n_ref_V": 11.0
+    },
+    {
+     "record": "891",
+     "nonV_predicted_V": 612.4,
+     "of_which_N": 517.6,
+     "n_ref_N": 724.0,
+     "n_ref_V": 76.0
+    },
+    {
+     "record": "890",
+     "nonV_predicted_V": 601.6,
+     "of_which_N": 593.6,
+     "n_ref_N": 680.0,
+     "n_ref_V": 36.0
+    }
+   ],
+   "top3_share": 0.18787810468567992
+  },
+  "tiny:base": {
+   "total_nonV_predicted_V": 8516.400000000001,
+   "total_V_correct": 2553.0,
+   "top_records": [
+    {
+     "record": "891",
+     "nonV_predicted_V": 736.1999999999999,
+     "of_which_N": 637.8,
+     "n_ref_N": 724.0,
+     "n_ref_V": 76.00000000000001
+    },
+    {
+     "record": "886",
+     "nonV_predicted_V": 707.2,
+     "of_which_N": 707.2,
+     "n_ref_N": 717.0,
+     "n_ref_V": 4.0
+    },
+    {
+     "record": "841",
+     "nonV_predicted_V": 597.4,
+     "of_which_N": 580.4,
+     "n_ref_N": 584.0,
+     "n_ref_V": 3.0
+    },
+    {
+     "record": "871",
+     "nonV_predicted_V": 427.0,
+     "of_which_N": 423.2,
+     "n_ref_N": 639.0,
+     "n_ref_V": 2.0
+    },
+    {
+     "record": "862",
+     "nonV_predicted_V": 400.6,
+     "of_which_N": 399.0,
+     "n_ref_N": 621.0,
+     "n_ref_V": 9.0
+    }
+   ],
+   "top3_share": 0.23963176929218916
+  },
+  "lgbm:base": {
+   "total_nonV_predicted_V": 3290.3999999999996,
+   "total_V_correct": 2914.0000000000005,
+   "top_records": [
+    {
+     "record": "868",
+     "nonV_predicted_V": 736.8000000000001,
+     "of_which_N": 627.2,
+     "n_ref_N": 788.0000000000001,
+     "n_ref_V": 212.0
+    },
+    {
+     "record": "841",
+     "nonV_predicted_V": 550.2,
+     "of_which_N": 533.2,
+     "n_ref_N": 584.0,
+     "n_ref_V": 3.0
+    },
+    {
+     "record": "880",
+     "nonV_predicted_V": 527.0,
+     "of_which_N": 444.4,
+     "n_ref_N": 989.0,
+     "n_ref_V": 60.0
+    },
+    {
+     "record": "861",
+     "nonV_predicted_V": 178.2,
+     "of_which_N": 29.6,
+     "n_ref_N": 688.0000000000001,
+     "n_ref_V": 26.0
+    },
+    {
+     "record": "866",
+     "nonV_predicted_V": 140.8,
+     "of_which_N": 94.8,
+     "n_ref_N": 682.9999999999999,
+     "n_ref_V": 81.0
+    }
+   ],
+   "top3_share": 0.551300753707756
+  },
+  "logreg:base": {
+   "total_nonV_predicted_V": 4584.0,
+   "total_V_correct": 2572.0,
+   "top_records": [
+    {
+     "record": "801",
+     "nonV_predicted_V": 608.0,
+     "of_which_N": 565.0,
+     "n_ref_N": 647.0,
+     "n_ref_V": 257.0
+    },
+    {
+     "record": "850",
+     "nonV_predicted_V": 539.0,
+     "of_which_N": 535.0,
+     "n_ref_N": 630.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "847",
+     "nonV_predicted_V": 534.0,
+     "of_which_N": 511.0,
+     "n_ref_N": 630.0,
+     "n_ref_V": 24.0
+    },
+    {
+     "record": "844",
+     "nonV_predicted_V": 370.0,
+     "of_which_N": 356.0,
+     "n_ref_N": 558.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "865",
+     "nonV_predicted_V": 288.0,
+     "of_which_N": 267.0,
+     "n_ref_N": 659.0,
+     "n_ref_V": 58.0
+    }
+   ],
+   "top3_share": 0.3667102966841187
+  },
+  "cnn:JX+T": {
+   "total_nonV_predicted_V": 6393.5999999999985,
+   "total_V_correct": 2568.6,
+   "top_records": [
+    {
+     "record": "886",
+     "nonV_predicted_V": 672.6,
+     "of_which_N": 672.6,
+     "n_ref_N": 717.0,
+     "n_ref_V": 4.0
+    },
+    {
+     "record": "891",
+     "nonV_predicted_V": 672.4,
+     "of_which_N": 581.6,
+     "n_ref_N": 724.0000000000001,
+     "n_ref_V": 76.0
+    },
+    {
+     "record": "841",
+     "nonV_predicted_V": 599.0,
+     "of_which_N": 582.0,
+     "n_ref_N": 584.0,
+     "n_ref_V": 3.0
+    },
+    {
+     "record": "890",
+     "nonV_predicted_V": 517.4,
+     "of_which_N": 511.2,
+     "n_ref_N": 680.0,
+     "n_ref_V": 36.0
+    },
+    {
+     "record": "862",
+     "nonV_predicted_V": 383.0,
+     "of_which_N": 381.4,
+     "n_ref_N": 621.0,
+     "n_ref_V": 9.0
+    }
+   ],
+   "top3_share": 0.3040540540540541
+  },
+  "lgbm:JX": {
+   "total_nonV_predicted_V": 2268.4,
+   "total_V_correct": 2796.0000000000005,
+   "top_records": [
+    {
+     "record": "801",
+     "nonV_predicted_V": 319.4,
+     "of_which_N": 280.4,
+     "n_ref_N": 647.0,
+     "n_ref_V": 257.0
+    },
+    {
+     "record": "868",
+     "nonV_predicted_V": 316.8,
+     "of_which_N": 291.2,
+     "n_ref_N": 787.9999999999999,
+     "n_ref_V": 212.0
+    },
+    {
+     "record": "880",
+     "nonV_predicted_V": 278.0,
+     "of_which_N": 234.2,
+     "n_ref_N": 989.0000000000001,
+     "n_ref_V": 60.00000000000001
+    },
+    {
+     "record": "861",
+     "nonV_predicted_V": 189.20000000000002,
+     "of_which_N": 26.8,
+     "n_ref_N": 688.0,
+     "n_ref_V": 26.0
+    },
+    {
+     "record": "841",
+     "nonV_predicted_V": 110.6,
+     "of_which_N": 97.6,
+     "n_ref_N": 584.0,
+     "n_ref_V": 3.0
+    }
+   ],
+   "top3_share": 0.4030153412096632
+  }
+ },
+ "incartdb": {
+  "cnn:base": {
+   "total_nonV_predicted_V": 3384.3999999999996,
+   "total_V_correct": 5311.599999999999,
+   "top_records": [
+    {
+     "record": "I68",
+     "nonV_predicted_V": 425.4,
+     "of_which_N": 425.4,
+     "n_ref_N": 814.0,
+     "n_ref_V": 55.0
+    },
+    {
+     "record": "I24",
+     "nonV_predicted_V": 386.2,
+     "of_which_N": 386.2,
+     "n_ref_N": 950.0,
+     "n_ref_V": 1.0
+    },
+    {
+     "record": "I03",
+     "nonV_predicted_V": 292.0,
+     "of_which_N": 292.0,
+     "n_ref_N": 783.0,
+     "n_ref_V": 63.0
+    },
+    {
+     "record": "I56",
+     "nonV_predicted_V": 280.2,
+     "of_which_N": 280.2,
+     "n_ref_N": 665.0000000000001,
+     "n_ref_V": 4.0
+    },
+    {
+     "record": "I73",
+     "nonV_predicted_V": 258.0,
+     "of_which_N": 255.0,
+     "n_ref_N": 641.0,
+     "n_ref_V": 30.0
+    }
+   ],
+   "top3_share": 0.32608438718827565
+  },
+  "resnet:base": {
+   "total_nonV_predicted_V": 5948.799999999999,
+   "total_V_correct": 5713.199999999999,
+   "top_records": [
+    {
+     "record": "I03",
+     "nonV_predicted_V": 525.8,
+     "of_which_N": 525.8,
+     "n_ref_N": 783.0,
+     "n_ref_V": 63.0
+    },
+    {
+     "record": "I56",
+     "nonV_predicted_V": 516.2,
+     "of_which_N": 516.2,
+     "n_ref_N": 665.0,
+     "n_ref_V": 4.0
+    },
+    {
+     "record": "I70",
+     "nonV_predicted_V": 419.4,
+     "of_which_N": 367.4,
+     "n_ref_N": 502.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "I17",
+     "nonV_predicted_V": 396.4,
+     "of_which_N": 396.4,
+     "n_ref_N": 520.0,
+     "n_ref_V": 7.0
+    },
+    {
+     "record": "I16",
+     "nonV_predicted_V": 371.6,
+     "of_which_N": 371.6,
+     "n_ref_N": 502.0,
+     "n_ref_V": 1.0
+    }
+   ],
+   "top3_share": 0.24566299085529858
+  },
+  "tiny:base": {
+   "total_nonV_predicted_V": 3853.8,
+   "total_V_correct": 5290.6,
+   "top_records": [
+    {
+     "record": "I68",
+     "nonV_predicted_V": 445.59999999999997,
+     "of_which_N": 445.4,
+     "n_ref_N": 814.0,
+     "n_ref_V": 55.0
+    },
+    {
+     "record": "I03",
+     "nonV_predicted_V": 388.8,
+     "of_which_N": 388.8,
+     "n_ref_N": 783.0,
+     "n_ref_V": 63.0
+    },
+    {
+     "record": "I17",
+     "nonV_predicted_V": 260.2,
+     "of_which_N": 260.2,
+     "n_ref_N": 520.0,
+     "n_ref_V": 7.0
+    },
+    {
+     "record": "I16",
+     "nonV_predicted_V": 251.0,
+     "of_which_N": 251.0,
+     "n_ref_N": 502.0,
+     "n_ref_V": 1.0
+    },
+    {
+     "record": "I04",
+     "nonV_predicted_V": 195.39999999999998,
+     "of_which_N": 185.2,
+     "n_ref_N": 553.9999999999999,
+     "n_ref_V": 13.0
+    }
+   ],
+   "top3_share": 0.2840313456847786
+  },
+  "lgbm:base": {
+   "total_nonV_predicted_V": 520.1999999999999,
+   "total_V_correct": 5916.2,
+   "top_records": [
+    {
+     "record": "I04",
+     "nonV_predicted_V": 175.0,
+     "of_which_N": 160.0,
+     "n_ref_N": 554.0,
+     "n_ref_V": 13.0
+    },
+    {
+     "record": "I16",
+     "nonV_predicted_V": 94.8,
+     "of_which_N": 94.8,
+     "n_ref_N": 502.0,
+     "n_ref_V": 1.0
+    },
+    {
+     "record": "I70",
+     "nonV_predicted_V": 55.0,
+     "of_which_N": 0.0,
+     "n_ref_N": 502.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "I17",
+     "nonV_predicted_V": 46.0,
+     "of_which_N": 46.0,
+     "n_ref_N": 520.0,
+     "n_ref_V": 7.0
+    },
+    {
+     "record": "I08",
+     "nonV_predicted_V": 21.8,
+     "of_which_N": 21.8,
+     "n_ref_N": 555.0,
+     "n_ref_V": 67.0
+    }
+   ],
+   "top3_share": 0.6243752402921954
+  },
+  "logreg:base": {
+   "total_nonV_predicted_V": 4228.0,
+   "total_V_correct": 6036.0,
+   "top_records": [
+    {
+     "record": "I03",
+     "nonV_predicted_V": 710.0,
+     "of_which_N": 710.0,
+     "n_ref_N": 783.0,
+     "n_ref_V": 63.0
+    },
+    {
+     "record": "I17",
+     "nonV_predicted_V": 509.0,
+     "of_which_N": 509.0,
+     "n_ref_N": 520.0,
+     "n_ref_V": 7.0
+    },
+    {
+     "record": "I71",
+     "nonV_predicted_V": 505.0,
+     "of_which_N": 494.0,
+     "n_ref_N": 501.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "I16",
+     "nonV_predicted_V": 499.0,
+     "of_which_N": 499.0,
+     "n_ref_N": 502.0,
+     "n_ref_V": 1.0
+    },
+    {
+     "record": "I70",
+     "nonV_predicted_V": 466.0,
+     "of_which_N": 411.0,
+     "n_ref_N": 502.0,
+     "n_ref_V": 0.0
+    }
+   ],
+   "top3_share": 0.4077578051087985
+  },
+  "cnn:JX+T": {
+   "total_nonV_predicted_V": 1055.4,
+   "total_V_correct": 5113.2,
+   "top_records": [
+    {
+     "record": "I16",
+     "nonV_predicted_V": 223.8,
+     "of_which_N": 223.8,
+     "n_ref_N": 502.00000000000006,
+     "n_ref_V": 1.0
+    },
+    {
+     "record": "I17",
+     "nonV_predicted_V": 175.4,
+     "of_which_N": 175.4,
+     "n_ref_N": 520.0,
+     "n_ref_V": 7.0
+    },
+    {
+     "record": "I56",
+     "nonV_predicted_V": 105.0,
+     "of_which_N": 105.0,
+     "n_ref_N": 665.0,
+     "n_ref_V": 3.9999999999999996
+    },
+    {
+     "record": "I03",
+     "nonV_predicted_V": 82.2,
+     "of_which_N": 82.2,
+     "n_ref_N": 783.0,
+     "n_ref_V": 63.0
+    },
+    {
+     "record": "I70",
+     "nonV_predicted_V": 67.2,
+     "of_which_N": 18.0,
+     "n_ref_N": 501.99999999999994,
+     "n_ref_V": 0.0
+    }
+   ],
+   "top3_share": 0.47773356073526624
+  },
+  "lgbm:JX": {
+   "total_nonV_predicted_V": 921.5999999999999,
+   "total_V_correct": 5954.2,
+   "top_records": [
+    {
+     "record": "I04",
+     "nonV_predicted_V": 297.20000000000005,
+     "of_which_N": 281.0,
+     "n_ref_N": 554.0,
+     "n_ref_V": 13.0
+    },
+    {
+     "record": "I16",
+     "nonV_predicted_V": 258.4,
+     "of_which_N": 258.4,
+     "n_ref_N": 502.0,
+     "n_ref_V": 1.0
+    },
+    {
+     "record": "I01",
+     "nonV_predicted_V": 76.0,
+     "of_which_N": 76.0,
+     "n_ref_N": 842.0,
+     "n_ref_V": 96.0
+    },
+    {
+     "record": "I70",
+     "nonV_predicted_V": 55.0,
+     "of_which_N": 0.0,
+     "n_ref_N": 502.0,
+     "n_ref_V": 0.0
+    },
+    {
+     "record": "I05",
+     "nonV_predicted_V": 43.6,
+     "of_which_N": 40.6,
+     "n_ref_N": 542.0,
+     "n_ref_V": 57.0
+    }
+   ],
+   "top3_share": 0.6853298611111112
+  }
+ }
+}

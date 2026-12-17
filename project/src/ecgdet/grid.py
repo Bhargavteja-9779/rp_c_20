@@ -1,0 +1,37 @@
+"""Experiment grid: which (model, variant, seed) combinations are trained/evaluated (fixed ex ante)."""
+from __future__ import annotations
+
+def build_tasks(cfg: dict) -> list[dict]:
+    main, abl = cfg["seeds"]["main"], cfg["seeds"]["ablation"]; quick = cfg["mode"] == "quick"
+    T = []
+    if cfg["mode"] == "lgbmctl":                                               # post-hoc controls for LightGBM (3 seeds; no test-time ensembling, as for the DAT variant JX of the classical models)
+        for v in ("U", "CA", "DIL"):
+            for s in abl: T.append(dict(id=f"lgbm_{v}_s{s}", kind="lgbm", arch="lgbm", variant=v, seed=s, tta=False, noise=False, shift=False))
+        return T
+    if cfg["mode"] == "v2":                                                    # post-hoc stronger-baseline analysis: neural arms only, no noise / shift curves, no ResNet
+        def add2(arch, variant, seeds):
+            for s in seeds: T.append(dict(id=f"{arch}_{variant}_s{s}", kind="torch", arch=arch, variant=variant, seed=s, tta=True, noise=False, shift=False))
+        for v in ("base", "JX"): add2("cnn", v, main)
+        for v in ("base", "JX"): add2("tiny", v, main)
+        for v in ("J", "X", "U", "CA", "DIL"): add2("cnn", v, abl)
+        return T
+    def add(kind, arch, variant, seeds, tta=False, noise=False, shift=False):
+        for s in seeds:
+            T.append(dict(id=f"{arch}_{variant}_s{s}", kind=kind, arch=arch, variant=variant, seed=s, tta=tta, noise=noise, shift=shift))
+    # --- main comparison (5 seeds): standard vs DAT for each architecture family
+    add("torch", "cnn", "base", main, tta=True, noise=True, shift=True)
+    add("torch", "cnn", "JX", main, tta=True, noise=True, shift=True)
+    add("torch", "tiny", "base", main, tta=True); add("torch", "tiny", "JX", main, tta=True)
+    add("lgbm", "lgbm", "base", main, tta=True); add("lgbm", "lgbm", "JX", main, tta=True)
+    add("logreg", "logreg", "base", main[:1], tta=True); add("logreg", "logreg", "JX", main[:1], tta=True)
+    if not quick:
+        add("torch", "resnet", "base", main, tta=True); add("torch", "resnet", "JX", main, tta=True)
+        # --- ablations and controls (3 seeds)
+        add("torch", "cnn", "J", abl, tta=True); add("torch", "cnn", "X", abl, tta=True)
+        add("torch", "cnn", "U", abl, tta=True, noise=False)
+        add("torch", "cnn", "CA", abl, tta=True, noise=True, shift=True)
+        add("torch", "cnn", "DIL", abl, tta=True, noise=True, shift=True)
+    return T
+
+def noise_modes() -> list[str]:
+    return ["annotation", "xqrs", "pantompkins1985", "hamilton2002", "elgendi2010"]

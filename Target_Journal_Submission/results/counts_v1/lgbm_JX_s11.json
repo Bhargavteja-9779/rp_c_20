@@ -1,0 +1,1 @@
+{"task": {"id": "lgbm_JX_s11", "kind": "lgbm", "arch": "lgbm", "variant": "JX", "seed": 11, "tta": true, "noise": false, "shift": false}, "train_sec": 20.257006645202637, "total_sec": 868.2710695266724, "history": null}

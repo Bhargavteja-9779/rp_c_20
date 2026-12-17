@@ -1,0 +1,37 @@
+#!/usr/bin/env python
+"""Assemble /Target_Journal_Submission (inside the repository root) from the project: manuscript, code, results, figures, tables, supplementary, REVIEW stays as written.
+Large regenerable artefacts (data, caches, trained weights) are not copied."""
+import shutil, sys
+from pathlib import Path
+P = Path(__file__).resolve().parents[1]; T = P.parent / "Target_Journal_Submission"
+def cp(src, dst, ignore=None):
+    src, dst = Path(src), Path(dst)
+    if not src.exists(): print("missing", src); return
+    if src.is_dir(): shutil.copytree(src, dst, dirs_exist_ok=True, ignore=ignore)
+    else: dst.parent.mkdir(parents=True, exist_ok=True); shutil.copy2(src, dst)
+IGN = shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache", "cache", "models", "raw")
+# code
+code = T / "code"
+for d in ("src", "tests", "config", "scripts", "experiments", "manuscript", "supplementary"): cp(P / d, code / d, IGN)
+cp(P / "run_all.py", code / "run_all.py"); cp(P / "requirements.txt", code / "requirements.txt"); cp(P / "README.md", code / "README.md"); cp(P / "environment.yml", code / "environment.yml")
+(code / "experiments").mkdir(exist_ok=True)
+# results
+res = T / "results"
+for f in ("raw_results.csv", "metrics.json", "statistics.json", "error_decomposition.json", "per_record_error.json", "noise_robustness.json", "shift_curves.json", "efficiency.json", "task_times.json",
+          "vfp_by_record.json", "bbb_composition.json", "jackknife.json", "posthoc_results.json", "posthoc_fusion_counts.json", "posthoc_shift_counts.json", "dev_baseline_cv.json", "dev_baseline_cv_r67.json", "deviations.md"):
+    cp(P / "results" / f, res / f)
+cp(P / "results" / "audit", res / "audit"); cp(P / "results" / "citations", res / "citations"); cp(P / "results" / "counts", res / "counts_v1"); cp(P / "results" / "logs", res / "experiment_logs")
+if (P / "results_v2").exists():
+    for f in ("raw_results.csv", "metrics.json", "statistics.json", "error_decomposition.json", "per_record_error.json", "jackknife.json", "vfp_by_record.json", "task_times.json"): cp(P / "results_v2" / f, res / "v2" / f)
+    cp(P / "results_v2" / "counts", res / "v2" / "counts"); cp(P / "results_v2" / "logs", res / "v2" / "experiment_logs")
+if (P / "results_lgbmctl").exists():
+    for f in ("metrics.json", "statistics.json"): cp(P / "results_lgbmctl" / f, res / "lgbm_controls" / f)
+    cp(P / "results_lgbmctl" / "counts", res / "lgbm_controls" / "counts"); cp(P / "results_lgbmctl" / "logs", res / "lgbm_controls" / "experiment_logs")
+    cp(P / "results_lgbmctl" / "tables", T / "tables" / "lgbm_controls")
+# figures and tables
+cp(P / "figures", T / "figures"); cp(P / "tables", T / "tables")
+cp(P / "results_v2" / "figures", T / "figures" / "v2"); cp(P / "results_v2" / "tables", T / "tables" / "v2")
+# supplementary
+sup = T / "supplementary"; cp(P / "supplementary", sup); cp(P / "experiments" / "PREREGISTRATION.md", sup / "PREREGISTRATION.md"); cp(P / "results" / "deviations.md", sup / "deviations.md")
+cp(P / "results" / "audit" / "hardcoded_numbers.txt", sup / "hardcoded_numbers_audit.txt")
+print("assembled", T)

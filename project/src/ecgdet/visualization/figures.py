@@ -1,0 +1,198 @@
+"""Publication figures generated only from machine-written result files (results/*.json)."""
+from __future__ import annotations
+import json
+from pathlib import Path
+import numpy as np
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+from matplotlib.lines import Line2D
+from matplotlib.patches import FancyBboxPatch
+
+# validated categorical slots (scripts/validate_palette.js, light surface): blue, orange, aqua, violet, green; markers/linestyles give redundant encoding
+C = {"blue": "#257de0", "orange": "#f47230", "aqua": "#00b894", "violet": "#6a4ce2", "green": "#008a17", "grey": "#666666"}
+STYLE = {"cnn:base": ("Standard training", C["blue"], "o", "-"), "cnn:JX+T": ("DAT (J+X+T)", C["orange"], "s", "-"), "cnn:CA+T": ("Canonical alignment", C["violet"], "^", "--"),
+         "cnn:DIL+T": ("Direct detector-output training", C["green"], "D", "-."), "cnn:U+T": ("Uniform jitter + X + T", C["aqua"], "v", ":")}
+MODE_LABEL = {"annotation": "Annotation", "xqrs": "XQRS", "pantompkins1985": "Pan-Tompkins", "hamilton2002": "Hamilton", "elgendi2010": "Elgendi*", "rodrigues2021": "Rodrigues*"}
+DB_LABEL = {"ds2": "MIT-BIH DS2", "svdb": "MIT-BIH SVDB", "incartdb": "INCART"}
+MODES = list(MODE_LABEL)
+INK, GRID = "#191919", "#d9d9d9"
+
+def _style():
+    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.edgecolor": "#8a8a8a", "axes.linewidth": 0.6, "axes.labelcolor": INK, "xtick.color": INK, "ytick.color": INK,
+                         "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5, "axes.axisbelow": True,
+                         "legend.frameon": False, "figure.dpi": 150, "savefig.dpi": 300, "savefig.bbox": "tight", "axes.titlesize": 9, "axes.titleweight": "bold", "axes.titlelocation": "left"})
+
+def _save(fig, d: Path, name: str):
+    d.mkdir(parents=True, exist_ok=True); fig.savefig(d / f"{name}.png"); fig.savefig(d / f"{name}.pdf"); plt.close(fig)
+
+def _load(res: Path, name: str):
+    p = res / name; return json.load(open(p)) if p.exists() else None
+
+def fig_concept(d: Path):
+    fig, ax = plt.subplots(figsize=(7.2, 2.6)); ax.axis("off"); ax.set_xlim(-1.5, 101.5); ax.set_ylim(-1.5, 34)
+    def box(x, y, w, h, t, fc="#f2f2f2", ec="#8a8a8a", fs=6.4):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.0,rounding_size=1.2", fc=fc, ec=ec, lw=0.8)); ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=fs, color=INK)
+    def arrow(x0, y0, x1, y1): ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color="#555555", lw=0.9))
+    def row(y, specs, gap=4.0):
+        x = 0.0; xs = []
+        for w, t, fc, ec in specs: box(x, y, w, 8, t, fc, ec); xs.append((x, x + w)); x += w + gap
+        for (a0, a1), (b0, b1) in zip(xs[:-1], xs[1:]): arrow(a1 + 0.5, y + 4, b0 - 0.5, y + 4)
+        assert xs[-1][1] <= 101, xs
+    G, GE, O, OE, B_, BE = "#f2f2f2", "#8a8a8a", "#fdeee5", C["orange"], "#e8f1fb", C["blue"]
+    ax.text(0, 32.0, "A  Conventional protocol", fontsize=8.5, fontweight="bold", color=INK); ax.text(0, 17.8, "B  Detector-in-the-loop protocol with DAT", fontsize=8.5, fontweight="bold", color=INK)
+    row(22.0, [(17, "ECG record\n+ reference\nannotations", G, GE), (21, "Windows centred on\nannotated R-peak", G, GE), (19, "Beat classifier\n(N / S / V / F)", G, GE), (24, "Accuracy / F1 on\nannotated beats\n(detector never run)", B_, BE)], gap=5.0)
+    row(7.0, [(10, "ECG\nrecord", G, GE), (17.5, "QRS detector\n(any; offsets and\nfalse alarms)", O, OE), (19.5, "Windows at detected\npositions;\ntest-time offsets \u00b14", O, OE), (18.5, "Classifier N/S/V/F\n+ non-beat class X", O, OE), (18.5, "End-to-end F1\n(missed beats and\nfalse alarms count)", B_, BE)], gap=3.8)
+    ax.text(0, 1.2, "Training: class-conditional empirical offset jitter (J) + false-detection class (X)", fontsize=6.4, color="#555555", ha="left")
+    _save(fig, d, "fig01_concept")
+
+def fig_modes(d: Path, M: dict):
+    fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.6), sharey=False)
+    for ax, db in zip(axs, ["ds2", "svdb", "incartdb"]):
+        for k, (key, off) in enumerate([("cnn:base", -0.19), ("cnn:JX+T", 0.19)]):
+            lab, col, mk, ls = STYLE[key]; xs, ys, lo, hi = [], [], [], []
+            for i, m in enumerate(MODES):
+                e = M.get(db, {}).get(key, {}).get(m)
+                if e: xs.append(i + off); ys.append(e["f1_sv_mean"]); lo.append(e["f1_sv_mean"] - e["f1_sv_ci95"][0]); hi.append(e["f1_sv_ci95"][1] - e["f1_sv_mean"])
+            ax.bar(xs, ys, width=0.36, color=col, label=lab, edgecolor="white", linewidth=0.8); ax.errorbar(xs, ys, yerr=[lo, hi], fmt="none", ecolor=INK, elinewidth=0.7, capsize=1.5)
+        ax.set_xticks(range(len(MODES))); ax.set_xticklabels([MODE_LABEL[m] for m in MODES], rotation=40, ha="right"); ax.set_title(DB_LABEL[db], pad=14)
+    top = max(max((M.get(db, {}).get(k, {}).get(m, {}).get("f1_sv_ci95", [0, 0])[1] for m in MODES for k in ("cnn:base", "cnn:JX+T")), default=0.5) for db in ("ds2", "svdb", "incartdb"))
+    for ax in axs: ax.set_ylim(0, min(1.0, 1.12 * top))
+    axs[0].set_ylabel("End-to-end F1$_{SV}$"); h, l = axs[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=2, fontsize=7.5, bbox_to_anchor=(0.5, 1.04))
+    fig.text(0.99, -0.02, "* detector never used to build training offset / false-alarm pools. Error bars: 95% record-cluster bootstrap interval.", ha="right", fontsize=6.3, color="#555555")
+    fig.tight_layout(); _save(fig, d, "fig02_f1sv_by_mode")
+
+def fig_forest(d: Path, ST: list):
+    rows = [s for s in ST if s["ctype"] == "C2_DAT_vs_standard" and s["tag"] == "cnn"]
+    if not rows: return
+    fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.6), sharex=True)
+    for ax, db in zip(axs, ["ds2", "svdb", "incartdb"]):
+        rr = [s for s in rows if s["db"] == db]
+        for i, m in enumerate(MODES[1:]):
+            s = next((x for x in rr if x["A"].endswith("@" + m)), None)
+            if not s: continue
+            sig = s.get("p_holm") is not None and s["p_holm"] < 0.05
+            ax.errorbar(s["estimate"], i, xerr=[[s["estimate"] - s["ci_lo"]], [s["ci_hi"] - s["estimate"]]], fmt="o" if sig else "o", mfc=C["orange"] if sig else "white", mec=C["orange"], ecolor=C["orange"], capsize=2, ms=4.5, lw=1)
+        ax.axvline(0, color=INK, lw=0.7); ax.set_yticks(range(len(MODES) - 1)); ax.set_yticklabels([MODE_LABEL[m] for m in MODES[1:]] if db == "ds2" else []); ax.invert_yaxis(); ax.set_title(DB_LABEL[db])
+        ax.set_xlabel("$\\Delta$F1$_{SV}$ (DAT $-$ standard)")
+    fig.text(0.99, -0.02, "Filled marker: Holm-adjusted p < 0.05 (record-cluster bootstrap). Bars: 95% interval. CNN, 5 seeds.", ha="right", fontsize=6.3, color="#555555")
+    fig.tight_layout(); _save(fig, d, "fig03_dat_vs_standard_forest")
+
+def fig_ablation(d: Path, M: dict):
+    order = [("cnn:base", "Standard"), ("cnn:base+T", "T only"), ("cnn:X+T", "−J (X+T)"), ("cnn:J+T", "−X (J+T)"), ("cnn:JX", "−T (J+X)"), ("cnn:JX+T", "DAT (J+X+T)"), ("cnn:U+T", "U (uniform)"), ("cnn:CA+T", "CA (canonical)"), ("cnn:DIL+T", "DIL (direct)")]
+    fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.9), sharey=True)
+    for ax, db in zip(axs, ["ds2", "svdb", "incartdb"]):
+        for i, (key, lab) in enumerate(order):
+            v = [M.get(db, {}).get(key, {}).get(m, {}).get("f1_sv_mean") for m in MODES[1:]]; v = [x for x in v if x is not None]
+            if not v: continue
+            col = C["orange"] if key == "cnn:JX+T" else (C["blue"] if key == "cnn:base" else C["grey"])
+            ax.plot([min(v), max(v)], [i, i], color=col, lw=2.2, solid_capstyle="round"); ax.plot(np.mean(v), i, "o", color=col, ms=5, mec="white", mew=0.8)
+        ax.set_yticks(range(len(order))); ax.set_yticklabels([o[1] for o in order]); ax.invert_yaxis(); ax.set_title(DB_LABEL[db]); ax.set_xlabel("End-to-end F1$_{SV}$")
+    fig.text(0.99, -0.02, "Dot: mean over the five detectors; bar: range across detectors (CNN, 3–5 seeds).", ha="right", fontsize=6.3, color="#555555")
+    fig.tight_layout(); _save(fig, d, "fig04_ablation_controls")
+
+def fig_noise(d: Path, N: dict, kind: str):
+    modes = ["annotation", "xqrs", "pantompkins1985", "hamilton2002", "elgendi2010"]; snrs = [24, 12, 6, 0]
+    fig, axs = plt.subplots(1, 5, figsize=(7.4, 2.3), sharey=True)
+    for ax, m in zip(axs, modes):
+        for key, (lab, col, mk, ls) in STYLE.items():
+            if key not in N: continue
+            ys = [N[key].get(f"noise_{kind}_{s}", {}).get(m, {}).get("f1_sv") for s in snrs]
+            if any(y is None for y in ys): continue
+            ax.plot(range(4), ys, color=col, marker=mk, ls=ls, ms=4, lw=1.3, label=lab)
+        ax.set_xticks(range(4)); ax.set_xticklabels(snrs); ax.set_title(MODE_LABEL[m], fontsize=8); ax.set_xlabel("SNR (dB)")
+    axs[0].set_ylabel("End-to-end F1$_{SV}$"); h, l = axs[-1].get_legend_handles_labels()
+    if h: fig.legend(h, l, loc="lower center", ncol=5, fontsize=6.8, bbox_to_anchor=(0.5, -0.12))
+    fig.tight_layout(); _save(fig, d, f"fig05_noise_{kind}")
+
+def fig_shift(d: Path, S: dict):
+    fig, axs = plt.subplots(1, 4, figsize=(7.4, 2.2), sharey=True)
+    for ax, (k, nm) in zip(axs, enumerate(["N", "S", "V", "F"])):
+        for key, (lab, col, mk, ls) in STYLE.items():
+            if key not in S: continue
+            sh = np.array(S[key]["shifts"]) / 360.0 * 1000; se = np.array(S[key]["se"])[:, k]
+            ax.plot(sh, se, color=col, ls=ls, lw=1.3, marker=mk, ms=2.8, label=lab)
+        ax.set_title(f"Class {nm}"); ax.set_xlabel("Input shift (ms)")
+    axs[0].set_ylabel("Sensitivity (annotation-centred, DS2)"); h, l = axs[0].get_legend_handles_labels()
+    if h: fig.legend(h, l, loc="lower center", ncol=5, fontsize=6.8, bbox_to_anchor=(0.5, -0.14))
+    fig.tight_layout(); _save(fig, d, "fig06_shift_sensitivity")
+
+def fig_alignment(d: Path, A: dict):
+    diag = A.get("alignment_info_offset_only", {}); fig, ax = plt.subplots(figsize=(3.6, 2.5)); x = 0
+    ticks, labs = [], []
+    for j, (nm, lab, col) in enumerate([("V_vs_N", "V vs N", C["orange"]), ("S_vs_N", "S vs N", C["blue"])]):
+        for i, db in enumerate(["ds2", "svdb", "incartdb"]):
+            e = (diag.get(db) or {}).get(nm)
+            if not e: continue
+            xp = i + (j - 0.5) * 0.3
+            ax.errorbar(xp, e["auc"], yerr=[[e["auc"] - e["ci95"][0]], [e["ci95"][1] - e["auc"]]] if e.get("ci95") else None, fmt="o" if j == 0 else "s", color=col, capsize=2, ms=4.5, label=lab if i == 0 else None)
+    ax.axhline(0.5, color=INK, lw=0.7); ax.axhline(0.6, color=C["grey"], lw=0.7, ls="--"); ax.set_xticks(range(3)); ax.set_xticklabels([DB_LABEL[k] for k in ["ds2", "svdb", "incartdb"]], rotation=20, ha="right")
+    ax.set_ylabel("AUC of annotation offset alone"); ax.set_ylim(0.3, 1.0); ax.legend(loc="upper right", fontsize=7); ax.text(2.4, 0.605, "pre-registered 0.60", ha="right", va="bottom", fontsize=6.3, color="#555555")
+    fig.tight_layout(); _save(fig, d, "fig07_alignment_information")
+
+def fig_efficiency(d: Path, E: dict):
+    names = [("cnn_out4", "CNN"), ("cnn_out5", "CNN+X"), ("resnet_out4", "ResNet"), ("resnet_out5", "ResNet+X"), ("tiny_out4", "TinyDS"), ("tiny_out5", "TinyDS+X")]
+    fig, axs = plt.subplots(1, 2, figsize=(5.6, 2.3))
+    ys = [E["models"][k]["latency_ms_batch1"] for k, _ in names]; ps = [E["models"][k]["params"] / 1e3 for k, _ in names]
+    axs[0].barh(range(6), ps, color=C["blue"], edgecolor="white"); axs[0].set_yticks(range(6)); axs[0].set_yticklabels([n for _, n in names]); axs[0].invert_yaxis(); axs[0].set_xlabel("Parameters (thousand)")
+    axs[1].barh(range(6), ys, color=C["orange"], edgecolor="white"); axs[1].set_yticks(range(6)); axs[1].set_yticklabels([]); axs[1].invert_yaxis(); axs[1].set_xlabel("Latency, 1 beat (ms, 1 CPU thread)")
+    fig.tight_layout(); _save(fig, d, "fig08_efficiency")
+
+def fig_missed(d: Path, DEC: dict):
+    """Class-dependent QRS-detector failure: missed-beat rate by class and detector (reference beats, CNN-independent) and false detections per 1000 reference beats."""
+    base = DEC.get("cnn:base", {}); dets = MODES[1:]; cols = {0: C["blue"], 1: C["aqua"], 2: C["orange"]}; names = {0: "N", 1: "S", 2: "V"}
+    fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.7), sharey=True)
+    for ax, db in zip(axs, ["ds2", "svdb", "incartdb"]):
+        for k in (0, 1, 2):
+            v = [100 * base.get(db, {}).get(m, {}).get("NSVF"[k], {}).get("missed_rate", np.nan) for m in dets]
+            ax.bar(np.arange(len(dets)) + (k - 1) * 0.27, np.maximum(v, 1e-3), width=0.25, color=cols[k], label=f"class {names[k]}", edgecolor="white", linewidth=0.6)
+        ax.set_yscale("log"); ax.set_ylim(0.05, 100); ax.set_xticks(range(len(dets))); ax.set_xticklabels([MODE_LABEL[m] for m in dets], rotation=40, ha="right"); ax.set_title(DB_LABEL[db])
+    axs[0].set_ylabel("Beats missed by the detector (%)"); axs[0].legend(loc="upper left", fontsize=7, ncol=3, columnspacing=0.8, handlelength=1.2)
+    fig.tight_layout(); _save(fig, d, "fig09_detector_misses_by_class")
+
+def fig_fusion(d: Path, M: dict, P: dict):
+    """Post-hoc: F1_SV with single seen detectors vs fused detections (union / 2-of-3 vote), standard CNN and DAT."""
+    modes = [("xqrs", "XQRS"), ("pantompkins1985", "Pan-Tompkins"), ("hamilton2002", "Hamilton"), ("union3", "Union of 3"), ("vote2of3", "2-of-3 vote")]
+    fig, axs = plt.subplots(1, 3, figsize=(7.4, 2.7))
+    for ax, db in zip(axs, ["ds2", "svdb", "incartdb"]):
+        for k, (key, var, off) in enumerate([("cnn:base", "base", -0.19), ("cnn:JX+T", "JX", 0.19)]):
+            lab, col, mk, ls = STYLE[key]; ys, lo, hi = [], [], []
+            for m, _ in modes:
+                if m in ("union3", "vote2of3"): e = (P.get("fusion", {}).get(var, {}).get(db, {}).get(m)); y = e["f1_sv"] if e else np.nan; ci = e["ci95"] if e else [np.nan, np.nan]
+                else: e = M.get(db, {}).get(key, {}).get(m); y = e["f1_sv_mean"] if e else np.nan; ci = e["f1_sv_ci95"] if e else [np.nan, np.nan]
+                ys.append(y); lo.append(y - ci[0]); hi.append(ci[1] - y)
+            x = np.arange(len(modes)) + off; ax.bar(x, ys, width=0.36, color=col, label=lab, edgecolor="white", linewidth=0.8); ax.errorbar(x, ys, yerr=[lo, hi], fmt="none", ecolor=INK, elinewidth=0.7, capsize=1.5)
+        ax.set_xticks(range(len(modes))); ax.set_xticklabels([n for _, n in modes], rotation=40, ha="right"); ax.set_title(DB_LABEL[db], pad=14); ax.set_ylim(0, 0.6)
+    axs[0].set_ylabel("End-to-end F1$_{SV}$"); h, l = axs[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=2, fontsize=7.5, bbox_to_anchor=(0.5, 1.04))
+    fig.text(0.99, -0.02, "Post-hoc (not pre-registered). Fusion uses only the three seen detectors. Error bars: 95% record-cluster bootstrap interval.", ha="right", fontsize=6.3, color="#555555")
+    fig.tight_layout(); _save(fig, d, "fig10_detector_fusion_posthoc")
+
+def fig_shift_arch(d: Path, P: dict, S: dict):
+    """Post-hoc: input-shift sensitivity of V-beat detection for CNN, ResNet, TinyDS and LightGBM (standard vs DAT)."""
+    fig, axs = plt.subplots(1, 4, figsize=(7.4, 2.3), sharey=True); archs = [("cnn", "CNN"), ("tiny", "TinyDS"), ("resnet", "ResNet"), ("lgbm", "LightGBM")]
+    for ax, (a, nm) in zip(axs, archs):
+        for var, (lab, col, mk, ls) in [("base", STYLE["cnn:base"]), ("JX", STYLE["cnn:JX+T"])]:
+            src = S.get(f"cnn:{var}") if a == "cnn" else P.get("shift", {}).get(f"{a}:{var}")
+            if not src: continue
+            sh = np.array(src["shifts"]) / 360.0 * 1000; se = np.array(src["se"])[:, 2]; ax.plot(sh, se, color=col, ls=ls, marker=mk, ms=3, lw=1.3, label=lab)
+        ax.set_title(nm); ax.set_xlabel("Input shift (ms)")
+    axs[0].set_ylabel("Sensitivity, class V (DS2)"); h, l = axs[0].get_legend_handles_labels()
+    if h: fig.legend(h, l, loc="lower center", ncol=2, fontsize=7, bbox_to_anchor=(0.5, -0.14))
+    fig.tight_layout(); _save(fig, d, "fig11_shift_by_architecture_posthoc")
+
+def make_figures(cfg: dict, fig_dir: Path | None = None):
+    _style(); res = Path(cfg["paths"]["results"]); d = fig_dir or (res.parent / "figures" if cfg["mode"] == "full" else res / "figures")
+    M, ST, N, S, A, E = (_load(res, f) for f in ["metrics.json", "statistics.json", "noise_robustness.json", "shift_curves.json", "audit/audit.json", "efficiency.json"])
+    fig_concept(d); DEC = _load(res, "error_decomposition.json")
+    if DEC: fig_missed(d, DEC)
+    if M: fig_modes(d, M); fig_ablation(d, M)
+    if ST: fig_forest(d, ST)
+    if N:
+        for kind in cfg["robustness"]["noise_types"]: fig_noise(d, N, kind)
+    if S: fig_shift(d, S)
+    if A: fig_alignment(d, A)
+    if E: fig_efficiency(d, E)
+    P = _load(res, "posthoc_results.json")
+    if P and M and P.get("fusion"): fig_fusion(d, M, P)
+    if P and S and P.get("shift"): fig_shift_arch(d, P, S)
+    return d

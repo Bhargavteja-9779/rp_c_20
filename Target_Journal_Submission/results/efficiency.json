@@ -1,0 +1,98 @@
+{
+ "hardware": {
+  "cpu_threads_used": 1,
+  "torch": "2.16.0+cpu"
+ },
+ "models": {
+  "cnn_out4": {
+   "params": 34692,
+   "flops_per_window": 2771456,
+   "size_kb": 146.4404296875,
+   "latency_ms_batch1": 0.12490100016293582,
+   "throughput_beats_per_s_batch1024": 14218.142997423647
+  },
+  "cnn_out5": {
+   "params": 34757,
+   "flops_per_window": 2771584,
+   "size_kb": 146.6904296875,
+   "latency_ms_batch1": 0.13022949860896915,
+   "throughput_beats_per_s_batch1024": 13569.005222026319
+  },
+  "resnet_out4": {
+   "params": 244884,
+   "flops_per_window": 23704064,
+   "size_kb": 993.9287109375,
+   "latency_ms_batch1": 0.625865499387146,
+   "throughput_beats_per_s_batch1024": 2981.493037096649
+  },
+  "resnet_out5": {
+   "params": 244949,
+   "flops_per_window": 23704192,
+   "size_kb": 994.1787109375,
+   "latency_ms_batch1": 0.6743760004610522,
+   "throughput_beats_per_s_batch1024": 3007.43660656941
+  },
+  "tiny_out4": {
+   "params": 4548,
+   "flops_per_window": 149648,
+   "size_kb": 28.130859375,
+   "latency_ms_batch1": 0.21613999888359103,
+   "throughput_beats_per_s_batch1024": 95886.59611562476
+  },
+  "tiny_out5": {
+   "params": 4581,
+   "flops_per_window": 149712,
+   "size_kb": 28.255859375,
+   "latency_ms_batch1": 0.22339999850373715,
+   "throughput_beats_per_s_batch1024": 95931.65469972193
+  },
+  "cnn_DAT_T3": {
+   "flops_per_beat": 8314752,
+   "ratio_flops_vs_base": 3.0001385553297615,
+   "ratio_latency_vs_base_batch1": 3.127985326916891,
+   "extra_params_vs_base": 65
+  },
+  "resnet_DAT_T3": {
+   "flops_per_beat": 71112576,
+   "ratio_flops_vs_base": 3.0000161997537638,
+   "ratio_latency_vs_base_batch1": 3.232528400054364,
+   "extra_params_vs_base": 65
+  },
+  "tiny_DAT_T3": {
+   "flops_per_beat": 449136,
+   "ratio_flops_vs_base": 3.0012830107986743,
+   "ratio_latency_vs_base_batch1": 3.1007680159754636,
+   "extra_params_vs_base": 33
+  },
+  "lgbm": {
+   "throughput_beats_per_s_batch1024": 6771.334033520644,
+   "latency_ms_per_beat_batched": 0.14768138671783504
+  },
+  "logreg": {
+   "throughput_beats_per_s_batch1024": 36799.966879785985,
+   "latency_ms_per_beat_batched": 0.027173937500180045
+  }
+ },
+ "detectors": {
+  "xqrs": {
+   "sec_per_10min": 0.017819952001445927,
+   "realtime_factor": 33670.12436123933
+  },
+  "pantompkins1985": {
+   "sec_per_10min": 0.008527452002454083,
+   "realtime_factor": 70360.99409616475
+  },
+  "hamilton2002": {
+   "sec_per_10min": 0.09194036799817695,
+   "realtime_factor": 6525.969093487826
+  },
+  "elgendi2010": {
+   "sec_per_10min": 0.22089725600017118,
+   "realtime_factor": 2716.1948992228995
+  },
+  "rodrigues2021": {
+   "sec_per_10min": 0.08935038200070267,
+   "realtime_factor": 6715.136371720062
+  }
+ }
+}

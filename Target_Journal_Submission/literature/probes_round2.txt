@@ -1,0 +1,10 @@
+D01|ECG beat classification automatic R-peak detector errors end-to-end evaluation annotated beat positions assumption
+D02|heartbeat classification robustness R-peak localization jitter misalignment augmentation
+D03|ECG arrhythmia classification sampling rate mismatch generalization resampling across databases
+D04|ECG domain generalization augmentation acquisition shift lead filter bandwidth noise stress test
+D05|end-to-end arrhythmia detection pipeline QRS detector classifier error propagation
+D06|MIT-BIH ground truth annotations beat positions unrealistic evaluation deep learning
+D07|ECG beat classification abstention reject option patient shift
+D08|AAMI EC57 evaluation protocol deep learning heartbeat classification compliance
+D09|QRS detection false positives negatives effect on arrhythmia classification accuracy
+D10|jitter-aware training heartbeat classifier detector-in-the-loop

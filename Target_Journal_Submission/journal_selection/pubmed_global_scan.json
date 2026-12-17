@@ -1,0 +1,3584 @@
+{
+ "2837-6056": {
+  "title": "Imaging neuroscience (Cambridge, Mass.)",
+  "n_sampled": 38,
+  "n_dates": 37,
+  "median": 187,
+  "q1": 126.5,
+  "q3": 229.0,
+  "share_le_72": 0.027
+ },
+ "2644-1276": {
+  "title": "IEEE open journal of engineering in medicine and biology",
+  "n_sampled": 47,
+  "n_dates": 47,
+  "median": 152,
+  "q1": 116.0,
+  "q3": 192.0,
+  "share_le_72": 0.085
+ },
+ "2950-0044": {
+  "title": "Journal of mood and anxiety disorders",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 63,
+  "q1": 49.5,
+  "q3": 102.0,
+  "share_le_72": 0.556
+ },
+ "1001-0742": {
+  "title": "Journal of environmental sciences (China)",
+  "n_sampled": 52,
+  "n_dates": 52,
+  "median": 138.0,
+  "q1": 109.25,
+  "q3": 169.0,
+  "share_le_72": 0.096
+ },
+ "1734-1922": {
+  "title": "Archives of medical science : AMS",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 137.5,
+  "q1": 69.25,
+  "q3": 208.0,
+  "share_le_72": 0.4
+ },
+ "0046-8991": {
+  "title": "Indian journal of microbiology",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 215,
+  "q1": 117.5,
+  "q3": 326.0,
+  "share_le_72": 0.0
+ },
+ "0951-5666": {
+  "title": "AI & society",
+  "n_sampled": 10,
+  "n_dates": 8,
+  "median": 192.5,
+  "q1": 120.5,
+  "q3": 208.5,
+  "share_le_72": 0.0
+ },
+ "2590-0536": {
+  "title": "Biosafety and health",
+  "n_sampled": 17,
+  "n_dates": 17,
+  "median": 112,
+  "q1": 101.0,
+  "q3": 173.0,
+  "share_le_72": 0.0
+ },
+ "2405-8440": {
+  "title": "Heliyon",
+  "n_sampled": 471,
+  "n_dates": 437,
+  "median": 162,
+  "q1": 107.5,
+  "q3": 242.5,
+  "share_le_72": 0.126
+ },
+ "2589-5370": {
+  "title": "EClinicalMedicine",
+  "n_sampled": 60,
+  "n_dates": 60,
+  "median": 120.0,
+  "q1": 98.0,
+  "q3": 143.0,
+  "share_le_72": 0.083
+ },
+ "2833-8278": {
+  "title": "Environment & health (Washington, D.C.)",
+  "n_sampled": 28,
+  "n_dates": 28,
+  "median": 77.0,
+  "q1": 65.75,
+  "q3": 100.0,
+  "share_le_72": 0.357
+ },
+ "2229-5089": {
+  "title": "Journal of pathology informatics",
+  "n_sampled": 66,
+  "n_dates": 66,
+  "median": 104.0,
+  "q1": 65.75,
+  "q3": 169.25,
+  "share_le_72": 0.273
+ },
+ "1871-4080": {
+  "title": "Cognitive neurodynamics",
+  "n_sampled": 36,
+  "n_dates": 36,
+  "median": 137.5,
+  "q1": 93.5,
+  "q3": 192.75,
+  "share_le_72": 0.139
+ },
+ "2666-6685": {
+  "title": "International journal of cardiology. Congenital heart disease",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 57.0,
+  "q1": 43.75,
+  "q3": 74.25,
+  "share_le_72": 0.75
+ },
+ "2643-6515": {
+  "title": "Plant phenomics (Washington, D.C.)",
+  "n_sampled": 140,
+  "n_dates": 140,
+  "median": 157.0,
+  "q1": 116.0,
+  "q3": 191.0,
+  "share_le_72": 0.057
+ },
+ "2376-5992": {
+  "title": "PeerJ. Computer science",
+  "n_sampled": 396,
+  "n_dates": 396,
+  "median": 131.0,
+  "q1": 95.25,
+  "q3": 171.5,
+  "share_le_72": 0.093
+ },
+ "2590-1575": {
+  "title": "Food chemistry: X",
+  "n_sampled": 58,
+  "n_dates": 58,
+  "median": 83.0,
+  "q1": 49.75,
+  "q3": 127.25,
+  "share_le_72": 0.431
+ },
+ "2192-8614": {
+  "title": "Nanophotonics (Berlin, Germany)",
+  "n_sampled": 54,
+  "n_dates": 54,
+  "median": 76.0,
+  "q1": 54.75,
+  "q3": 100.75,
+  "share_le_72": 0.481
+ },
+ "2666-3899": {
+  "title": "Patterns (New York, N.Y.)",
+  "n_sampled": 98,
+  "n_dates": 76,
+  "median": 170.0,
+  "q1": 128.25,
+  "q3": 210.0,
+  "share_le_72": 0.013
+ },
+ "2048-7177": {
+  "title": "Food science & nutrition",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 125.5,
+  "q1": 83.5,
+  "q3": 182.25,
+  "share_le_72": 0.0
+ },
+ "2380-6761": {
+  "title": "Bioengineering & translational medicine",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 145.0,
+  "q1": 81.0,
+  "q3": 294.0,
+  "share_le_72": 0.2
+ },
+ "3005-4745": {
+  "title": "Biophotonics discovery",
+  "n_sampled": 12,
+  "n_dates": 10,
+  "median": 103.0,
+  "q1": 92.25,
+  "q3": 122.0,
+  "share_le_72": 0.1
+ },
+ "0971-6203": {
+  "title": "Journal of medical physics",
+  "n_sampled": 23,
+  "n_dates": 23,
+  "median": 94,
+  "q1": 59.0,
+  "q3": 121.0,
+  "share_le_72": 0.391
+ },
+ "2666-2736": {
+  "title": "JTCVS open",
+  "n_sampled": 24,
+  "n_dates": 24,
+  "median": 129.0,
+  "q1": 87.5,
+  "q3": 159.25,
+  "share_le_72": 0.208
+ },
+ "2093-985X": {
+  "title": "Biomedical engineering letters",
+  "n_sampled": 64,
+  "n_dates": 64,
+  "median": 116.5,
+  "q1": 90.25,
+  "q3": 160.75,
+  "share_le_72": 0.125
+ },
+ "2635-0041": {
+  "title": "Bioinformatics advances",
+  "n_sampled": 75,
+  "n_dates": 75,
+  "median": 121,
+  "q1": 87.0,
+  "q3": 171.0,
+  "share_le_72": 0.213
+ },
+ "2771-9316": {
+  "title": "Precision chemistry",
+  "n_sampled": 27,
+  "n_dates": 27,
+  "median": 70,
+  "q1": 57.0,
+  "q3": 90.0,
+  "share_le_72": 0.519
+ },
+ "2053-714X": {
+  "title": "National science review",
+  "n_sampled": 75,
+  "n_dates": 74,
+  "median": 118.0,
+  "q1": 78.75,
+  "q3": 140.25,
+  "share_le_72": 0.203
+ },
+ "2694-250X": {
+  "title": "ACS measurement science au",
+  "n_sampled": 13,
+  "n_dates": 13,
+  "median": 79,
+  "q1": 51.0,
+  "q3": 87.5,
+  "share_le_72": 0.462
+ },
+ "2211-5072": {
+  "title": "Taiwan journal of ophthalmology",
+  "n_sampled": 28,
+  "n_dates": 28,
+  "median": 61.0,
+  "q1": 37.0,
+  "q3": 80.75,
+  "share_le_72": 0.643
+ },
+ "1873-4030": {
+  "title": "Medical engineering & physics",
+  "n_sampled": 36,
+  "n_dates": 36,
+  "median": 236.5,
+  "q1": 162.0,
+  "q3": 307.75,
+  "share_le_72": 0.0
+ },
+ "0860-021X": {
+  "title": "Biology of sport",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 120,
+  "q1": 71.0,
+  "q3": 158.0,
+  "share_le_72": 0.273
+ },
+ "2755-9637": {
+  "title": "European heart journal. Imaging methods and practice",
+  "n_sampled": 32,
+  "n_dates": 32,
+  "median": 84.0,
+  "q1": 45.25,
+  "q3": 145.0,
+  "share_le_72": 0.438
+ },
+ "2666-9145": {
+  "title": "Ophthalmology science",
+  "n_sampled": 136,
+  "n_dates": 136,
+  "median": 157.0,
+  "q1": 114.25,
+  "q3": 192.25,
+  "share_le_72": 0.059
+ },
+ "2231-3796": {
+  "title": "Indian journal of otolaryngology and head and neck surgery : official publication of the Association of Otolaryngologists of India",
+  "n_sampled": 13,
+  "n_dates": 13,
+  "median": 64,
+  "q1": 44.5,
+  "q3": 94.0,
+  "share_le_72": 0.692
+ },
+ "2233-7822": {
+  "title": "Imaging science in dentistry",
+  "n_sampled": 37,
+  "n_dates": 37,
+  "median": 102,
+  "q1": 73.5,
+  "q3": 141.5,
+  "share_le_72": 0.243
+ },
+ "2168-0450": {
+  "title": "Applications in plant sciences",
+  "n_sampled": 17,
+  "n_dates": 17,
+  "median": 144,
+  "q1": 123.0,
+  "q3": 181.5,
+  "share_le_72": 0.059
+ },
+ "2049-0801": {
+  "title": "Annals of medicine and surgery (2012)",
+  "n_sampled": 68,
+  "n_dates": 68,
+  "median": 104.5,
+  "q1": 80.0,
+  "q3": 149.5,
+  "share_le_72": 0.206
+ },
+ "2156-7085": {
+  "title": "Biomedical optics express",
+  "n_sampled": 145,
+  "n_dates": 145,
+  "median": 71,
+  "q1": 54.5,
+  "q3": 98.5,
+  "share_le_72": 0.51
+ },
+ "0976-4879": {
+  "title": "Journal of pharmacy & bioallied sciences",
+  "n_sampled": 73,
+  "n_dates": 73,
+  "median": 17,
+  "q1": 10.5,
+  "q3": 37.5,
+  "share_le_72": 0.918
+ },
+ "2352-8729": {
+  "title": "Alzheimer's & dementia (Amsterdam, Netherlands)",
+  "n_sampled": 16,
+  "n_dates": 16,
+  "median": 108.5,
+  "q1": 90.75,
+  "q3": 153.5,
+  "share_le_72": 0.188
+ },
+ "2691-3704": {
+  "title": "JACS Au",
+  "n_sampled": 49,
+  "n_dates": 49,
+  "median": 62,
+  "q1": 46.0,
+  "q3": 83.0,
+  "share_le_72": 0.653
+ },
+ "0975-7651": {
+  "title": "Indian journal of surgical oncology",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 80.0,
+  "q1": 51.75,
+  "q3": 115.0,
+  "share_le_72": 0.5
+ },
+ "1600-0617": {
+  "title": "European respiratory review : an official journal of the European Respiratory Society",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 118,
+  "q1": 81.0,
+  "q3": 156.0,
+  "share_le_72": 0.091
+ },
+ "2303-9027": {
+  "title": "Endoscopic ultrasound",
+  "n_sampled": 9,
+  "n_dates": 8,
+  "median": 143.5,
+  "q1": 99.0,
+  "q3": 242.75,
+  "share_le_72": 0.0
+ },
+ "2634-3916": {
+  "title": "European heart journal. Digital health",
+  "n_sampled": 123,
+  "n_dates": 122,
+  "median": 118.5,
+  "q1": 91.75,
+  "q3": 146.25,
+  "share_le_72": 0.107
+ },
+ "2691-3593": {
+  "title": "Annals of surgery open : perspectives of surgical history, education, and clinical approaches",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 123.0,
+  "q1": 41.75,
+  "q3": 175.25,
+  "share_le_72": 0.417
+ },
+ "2667-100X": {
+  "title": "Journal of intensive medicine",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 91.5,
+  "q1": 56.25,
+  "q3": 100.25,
+  "share_le_72": 0.4
+ },
+ "1867-2450": {
+  "title": "Biophysical reviews",
+  "n_sampled": 23,
+  "n_dates": 22,
+  "median": 73.0,
+  "q1": 28.0,
+  "q3": 110.75,
+  "share_le_72": 0.5
+ },
+ "1869-3474": {
+  "title": "Nuclear medicine and molecular imaging",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 81,
+  "q1": 66.0,
+  "q3": 131.0,
+  "share_le_72": 0.222
+ },
+ "1477-4054": {
+  "title": "Briefings in bioinformatics",
+  "n_sampled": 307,
+  "n_dates": 301,
+  "median": 120,
+  "q1": 90.5,
+  "q3": 154.0,
+  "share_le_72": 0.113
+ },
+ "2277-9531": {
+  "title": "Journal of education and health promotion",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 79,
+  "q1": 63.5,
+  "q3": 108.5,
+  "share_le_72": 0.333
+ },
+ "2405-6316": {
+  "title": "Physics and imaging in radiation oncology",
+  "n_sampled": 88,
+  "n_dates": 88,
+  "median": 148.0,
+  "q1": 117.75,
+  "q3": 201.5,
+  "share_le_72": 0.011
+ },
+ "1303-6165": {
+  "title": "Turkish journal of medical sciences",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 86.0,
+  "q1": 58.0,
+  "q3": 249.0,
+  "share_le_72": 0.417
+ },
+ "2632-1297": {
+  "title": "Brain communications",
+  "n_sampled": 22,
+  "n_dates": 22,
+  "median": 283.0,
+  "q1": 198.25,
+  "q3": 363.25,
+  "share_le_72": 0.0
+ },
+ "2197-1153": {
+  "title": "Journal of experimental orthopaedics",
+  "n_sampled": 25,
+  "n_dates": 25,
+  "median": 66,
+  "q1": 42.0,
+  "q3": 105.0,
+  "share_le_72": 0.64
+ },
+ "2174-0852": {
+  "title": "International journal of clinical and health psychology : IJCHP",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 66.5,
+  "q1": 43.25,
+  "q3": 125.25,
+  "share_le_72": 0.625
+ },
+ "1879-2782": {
+  "title": "Neural networks : the official journal of the International Neural Network Society",
+  "n_sampled": 97,
+  "n_dates": 97,
+  "median": 217,
+  "q1": 165.5,
+  "q3": 290.5,
+  "share_le_72": 0.01
+ },
+ "2662-1738": {
+  "title": "aBIOTECH",
+  "n_sampled": 15,
+  "n_dates": 15,
+  "median": 93,
+  "q1": 83.0,
+  "q3": 143.0,
+  "share_le_72": 0.067
+ },
+ "2667-0267": {
+  "title": "JID innovations : skin science from molecules to population health",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 161.5,
+  "q1": 109.25,
+  "q3": 232.5,
+  "share_le_72": 0.0
+ },
+ "2452-1094": {
+  "title": "Advances in radiation oncology",
+  "n_sampled": 19,
+  "n_dates": 19,
+  "median": 257,
+  "q1": 159.0,
+  "q3": 297.0,
+  "share_le_72": 0.0
+ },
+ "2667-1743": {
+  "title": "Biological psychiatry global open science",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 123.0,
+  "q1": 79.0,
+  "q3": 213.75,
+  "share_le_72": 0.083
+ },
+ "2213-4220": {
+  "title": "Integrative medicine research",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 27,
+  "q1": 21.0,
+  "q3": 55.0,
+  "share_le_72": 1.0
+ },
+ "2589-0042": {
+  "title": "iScience",
+  "n_sampled": 380,
+  "n_dates": 333,
+  "median": 166,
+  "q1": 126.0,
+  "q3": 209.0,
+  "share_le_72": 0.042
+ },
+ "2475-0379": {
+  "title": "Research and practice in thrombosis and haemostasis",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 113.0,
+  "q1": 77.0,
+  "q3": 145.75,
+  "share_le_72": 0.1
+ },
+ "1878-5077": {
+  "title": "The EPMA journal",
+  "n_sampled": 15,
+  "n_dates": 15,
+  "median": 53,
+  "q1": 38.0,
+  "q3": 72.0,
+  "share_le_72": 0.8
+ },
+ "2228-7477": {
+  "title": "Journal of medical signals and sensors",
+  "n_sampled": 13,
+  "n_dates": 13,
+  "median": 154,
+  "q1": 103.5,
+  "q3": 223.0,
+  "share_le_72": 0.154
+ },
+ "2352-3409": {
+  "title": "Data in brief",
+  "n_sampled": 363,
+  "n_dates": 363,
+  "median": 77,
+  "q1": 52.0,
+  "q3": 114.0,
+  "share_le_72": 0.452
+ },
+ "2055-2076": {
+  "title": "Digital health",
+  "n_sampled": 41,
+  "n_dates": 40,
+  "median": 133.5,
+  "q1": 92.0,
+  "q3": 174.0,
+  "share_le_72": 0.125
+ },
+ "2249-4863": {
+  "title": "Journal of family medicine and primary care",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 69.0,
+  "q1": 45.0,
+  "q3": 119.5,
+  "share_le_72": 0.583
+ },
+ "2666-5484": {
+  "title": "North American Spine Society journal",
+  "n_sampled": 18,
+  "n_dates": 18,
+  "median": 56.0,
+  "q1": 45.75,
+  "q3": 80.5,
+  "share_le_72": 0.667
+ },
+ "2001-0370": {
+  "title": "Computational and structural biotechnology journal",
+  "n_sampled": 171,
+  "n_dates": 170,
+  "median": 86.0,
+  "q1": 65.0,
+  "q3": 109.0,
+  "share_le_72": 0.324
+ },
+ "2329-4302": {
+  "title": "Journal of medical imaging (Bellingham, Wash.)",
+  "n_sampled": 37,
+  "n_dates": 37,
+  "median": 186,
+  "q1": 141.0,
+  "q3": 220.5,
+  "share_le_72": 0.0
+ },
+ "2168-8184": {
+  "title": "Cureus",
+  "n_sampled": 892,
+  "n_dates": 104,
+  "median": 41.5,
+  "q1": 27.25,
+  "q3": 70.0,
+  "share_le_72": 0.76
+ },
+ "1989-5488": {
+  "title": "Journal of clinical and experimental dentistry",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 50.5,
+  "q1": 29.5,
+  "q3": 105.0,
+  "share_le_72": 0.7
+ },
+ "2041-6520": {
+  "title": "Chemical science",
+  "n_sampled": 41,
+  "n_dates": 41,
+  "median": 74,
+  "q1": 54.0,
+  "q3": 124.5,
+  "share_le_72": 0.439
+ },
+ "2162-0989": {
+  "title": "Asia-Pacific journal of ophthalmology (Philadelphia, Pa.)",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 59,
+  "q1": 50.0,
+  "q3": 98.0,
+  "share_le_72": 0.778
+ },
+ "1999-4923": {
+  "title": "Pharmaceutics",
+  "n_sampled": 20,
+  "n_dates": 20,
+  "median": 41.5,
+  "q1": 29.5,
+  "q3": 56.25,
+  "share_le_72": 0.9
+ },
+ "2076-393X": {
+  "title": "Vaccines",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 30,
+  "q1": 25.0,
+  "q3": 38.0,
+  "share_le_72": 1.0
+ },
+ "2072-666X": {
+  "title": "Micromachines",
+  "n_sampled": 60,
+  "n_dates": 60,
+  "median": 28.5,
+  "q1": 25.25,
+  "q3": 38.75,
+  "share_le_72": 1.0
+ },
+ "2076-2607": {
+  "title": "Microorganisms",
+  "n_sampled": 25,
+  "n_dates": 25,
+  "median": 32,
+  "q1": 23.0,
+  "q3": 47.5,
+  "share_le_72": 0.96
+ },
+ "2075-1729": {
+  "title": "Life (Basel, Switzerland)",
+  "n_sampled": 40,
+  "n_dates": 40,
+  "median": 41.0,
+  "q1": 30.25,
+  "q3": 52.75,
+  "share_le_72": 0.925
+ },
+ "1099-4300": {
+  "title": "Entropy (Basel, Switzerland)",
+  "n_sampled": 111,
+  "n_dates": 111,
+  "median": 44,
+  "q1": 35.0,
+  "q3": 60.0,
+  "share_le_72": 0.838
+ },
+ "2075-4426": {
+  "title": "Journal of personalized medicine",
+  "n_sampled": 30,
+  "n_dates": 30,
+  "median": 43.0,
+  "q1": 32.75,
+  "q3": 50.75,
+  "share_le_72": 0.9
+ },
+ "2227-9059": {
+  "title": "Biomedicines",
+  "n_sampled": 78,
+  "n_dates": 78,
+  "median": 38.0,
+  "q1": 28.0,
+  "q3": 52.5,
+  "share_le_72": 0.923
+ },
+ "2306-5354": {
+  "title": "Bioengineering (Basel, Switzerland)",
+  "n_sampled": 232,
+  "n_dates": 232,
+  "median": 37.0,
+  "q1": 29.0,
+  "q3": 47.0,
+  "share_le_72": 0.948
+ },
+ "2076-3425": {
+  "title": "Brain sciences",
+  "n_sampled": 62,
+  "n_dates": 62,
+  "median": 32.0,
+  "q1": 25.0,
+  "q3": 41.25,
+  "share_le_72": 0.968
+ },
+ "2218-273X": {
+  "title": "Biomolecules",
+  "n_sampled": 27,
+  "n_dates": 27,
+  "median": 38,
+  "q1": 31.0,
+  "q3": 58.0,
+  "share_le_72": 0.815
+ },
+ "2305-6304": {
+  "title": "Toxics",
+  "n_sampled": 30,
+  "n_dates": 30,
+  "median": 36.5,
+  "q1": 28.5,
+  "q3": 48.75,
+  "share_le_72": 0.967
+ },
+ "2218-1989": {
+  "title": "Metabolites",
+  "n_sampled": 19,
+  "n_dates": 19,
+  "median": 37,
+  "q1": 32.0,
+  "q3": 48.0,
+  "share_le_72": 0.895
+ },
+ "2308-3425": {
+  "title": "Journal of cardiovascular development and disease",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 46,
+  "q1": 39.0,
+  "q3": 81.5,
+  "share_le_72": 0.667
+ },
+ "2313-433X": {
+  "title": "Journal of imaging",
+  "n_sampled": 109,
+  "n_dates": 109,
+  "median": 41,
+  "q1": 31.5,
+  "q3": 56.0,
+  "share_le_72": 0.908
+ },
+ "2079-6374": {
+  "title": "Biosensors",
+  "n_sampled": 43,
+  "n_dates": 43,
+  "median": 41,
+  "q1": 32.0,
+  "q3": 52.0,
+  "share_le_72": 0.907
+ },
+ "2079-7737": {
+  "title": "Biology",
+  "n_sampled": 44,
+  "n_dates": 44,
+  "median": 39.0,
+  "q1": 29.25,
+  "q3": 54.0,
+  "share_le_72": 0.955
+ },
+ "2313-7673": {
+  "title": "Biomimetics (Basel, Switzerland)",
+  "n_sampled": 37,
+  "n_dates": 37,
+  "median": 43,
+  "q1": 32.5,
+  "q3": 49.5,
+  "share_le_72": 0.838
+ },
+ "1541-0420": {
+  "title": "Biometrics",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 341,
+  "q1": 263.0,
+  "q3": 468.0,
+  "share_le_72": 0.0
+ },
+ "2752-6542": {
+  "title": "PNAS nexus",
+  "n_sampled": 20,
+  "n_dates": 20,
+  "median": 129.0,
+  "q1": 102.25,
+  "q3": 174.5,
+  "share_le_72": 0.05
+ },
+ "2589-9147": {
+  "title": "Water research X",
+  "n_sampled": 9,
+  "n_dates": 8,
+  "median": 86.5,
+  "q1": 52.0,
+  "q3": 114.0,
+  "share_le_72": 0.375
+ },
+ "2215-0161": {
+  "title": "MethodsX",
+  "n_sampled": 131,
+  "n_dates": 131,
+  "median": 72,
+  "q1": 42.0,
+  "q3": 108.0,
+  "share_le_72": 0.504
+ },
+ "2667-2766": {
+  "title": "Exploratory research in clinical and social pharmacy",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 78.0,
+  "q1": 45.75,
+  "q3": 175.25,
+  "share_le_72": 0.5
+ },
+ "2162-2531": {
+  "title": "Molecular therapy. Nucleic acids",
+  "n_sampled": 24,
+  "n_dates": 19,
+  "median": 144,
+  "q1": 92.0,
+  "q3": 187.0,
+  "share_le_72": 0.105
+ },
+ "2666-6677": {
+  "title": "American journal of preventive cardiology",
+  "n_sampled": 15,
+  "n_dates": 15,
+  "median": 59,
+  "q1": 39.0,
+  "q3": 103.0,
+  "share_le_72": 0.667
+ },
+ "2976-9337": {
+  "title": "Radiology advances",
+  "n_sampled": 38,
+  "n_dates": 34,
+  "median": 123.5,
+  "q1": 85.0,
+  "q3": 159.5,
+  "share_le_72": 0.176
+ },
+ "2352-0477": {
+  "title": "European journal of radiology open",
+  "n_sampled": 23,
+  "n_dates": 23,
+  "median": 79,
+  "q1": 47.0,
+  "q3": 94.0,
+  "share_le_72": 0.478
+ },
+ "2589-5141": {
+  "title": "Journal of hand surgery global online",
+  "n_sampled": 10,
+  "n_dates": 8,
+  "median": 25.5,
+  "q1": 8.0,
+  "q3": 38.25,
+  "share_le_72": 1.0
+ },
+ "2405-6308": {
+  "title": "Clinical and translational radiation oncology",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 75.0,
+  "q1": 28.5,
+  "q3": 135.0,
+  "share_le_72": 0.5
+ },
+ "2666-4984": {
+  "title": "Environmental science and ecotechnology",
+  "n_sampled": 16,
+  "n_dates": 16,
+  "median": 189.5,
+  "q1": 162.25,
+  "q3": 222.0,
+  "share_le_72": 0.062
+ },
+ "2470-0053": {
+  "title": "Physical review. E",
+  "n_sampled": 133,
+  "n_dates": 132,
+  "median": 159.5,
+  "q1": 114.0,
+  "q3": 229.0,
+  "share_le_72": 0.076
+ },
+ "2093-3681": {
+  "title": "Healthcare informatics research",
+  "n_sampled": 30,
+  "n_dates": 30,
+  "median": 155.0,
+  "q1": 86.0,
+  "q3": 255.0,
+  "share_le_72": 0.167
+ },
+ "2632-2498": {
+  "title": "Neuro-oncology advances",
+  "n_sampled": 36,
+  "n_dates": 22,
+  "median": 162.5,
+  "q1": 103.75,
+  "q3": 188.75,
+  "share_le_72": 0.136
+ },
+ "2667-3258": {
+  "title": "Fundamental research",
+  "n_sampled": 31,
+  "n_dates": 31,
+  "median": 178,
+  "q1": 143.0,
+  "q3": 250.0,
+  "share_le_72": 0.065
+ },
+ "2168-2372": {
+  "title": "IEEE journal of translational engineering in health and medicine",
+  "n_sampled": 23,
+  "n_dates": 23,
+  "median": 159,
+  "q1": 139.0,
+  "q3": 232.0,
+  "share_le_72": 0.043
+ },
+ "1873-7072": {
+  "title": "Food chemistry",
+  "n_sampled": 40,
+  "n_dates": 40,
+  "median": 111.5,
+  "q1": 84.25,
+  "q3": 148.0,
+  "share_le_72": 0.1
+ },
+ "1878-0539": {
+  "title": "Journal of plastic, reconstructive & aesthetic surgery : JPRAS",
+  "n_sampled": 17,
+  "n_dates": 17,
+  "median": 96,
+  "q1": 52.0,
+  "q3": 150.5,
+  "share_le_72": 0.294
+ },
+ "2296-858X": {
+  "title": "Frontiers in medicine",
+  "n_sampled": 423,
+  "n_dates": 423,
+  "median": 75,
+  "q1": 50.0,
+  "q3": 108.0,
+  "share_le_72": 0.482
+ },
+ "1873-7145": {
+  "title": "Food research international (Ottawa, Ont.)",
+  "n_sampled": 148,
+  "n_dates": 148,
+  "median": 97.5,
+  "q1": 68.0,
+  "q3": 126.5,
+  "share_le_72": 0.297
+ },
+ "2219-6803": {
+  "title": "Translational cancer research",
+  "n_sampled": 123,
+  "n_dates": 123,
+  "median": 96,
+  "q1": 78.0,
+  "q3": 128.0,
+  "share_le_72": 0.211
+ },
+ "2575-9108": {
+  "title": "ACS pharmacology & translational science",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 69.0,
+  "q1": 52.75,
+  "q3": 99.25,
+  "share_le_72": 0.5
+ },
+ "2072-1439": {
+  "title": "Journal of thoracic disease",
+  "n_sampled": 123,
+  "n_dates": 123,
+  "median": 85,
+  "q1": 63.0,
+  "q3": 121.0,
+  "share_le_72": 0.341
+ },
+ "2223-4292": {
+  "title": "Quantitative imaging in medicine and surgery",
+  "n_sampled": 209,
+  "n_dates": 209,
+  "median": 154,
+  "q1": 115.0,
+  "q3": 199.0,
+  "share_le_72": 0.01
+ },
+ "1873-4324": {
+  "title": "Analytica chimica acta",
+  "n_sampled": 66,
+  "n_dates": 66,
+  "median": 86.5,
+  "q1": 55.0,
+  "q3": 128.25,
+  "share_le_72": 0.379
+ },
+ "0273-1223": {
+  "title": "Water science and technology : a journal of the International Association on Water Pollution Research",
+  "n_sampled": 18,
+  "n_dates": 18,
+  "median": 120.0,
+  "q1": 101.0,
+  "q3": 162.0,
+  "share_le_72": 0.056
+ },
+ "1932-7447": {
+  "title": "The journal of physical chemistry. C, Nanomaterials and interfaces",
+  "n_sampled": 9,
+  "n_dates": 8,
+  "median": 98.5,
+  "q1": 76.0,
+  "q3": 107.0,
+  "share_le_72": 0.25
+ },
+ "1948-5875": {
+  "title": "ACS medicinal chemistry letters",
+  "n_sampled": 19,
+  "n_dates": 19,
+  "median": 75,
+  "q1": 48.0,
+  "q3": 105.0,
+  "share_le_72": 0.474
+ },
+ "2229-3485": {
+  "title": "Perspectives in clinical research",
+  "n_sampled": 13,
+  "n_dates": 13,
+  "median": 59,
+  "q1": 15.5,
+  "q3": 117.0,
+  "share_le_72": 0.615
+ },
+ "2212-4268": {
+  "title": "Journal of oral biology and craniofacial research",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 133.5,
+  "q1": 103.25,
+  "q3": 221.25,
+  "share_le_72": 0.1
+ },
+ "2153-8174": {
+  "title": "Reviews in cardiovascular medicine",
+  "n_sampled": 35,
+  "n_dates": 35,
+  "median": 74,
+  "q1": 55.0,
+  "q3": 101.0,
+  "share_le_72": 0.457
+ },
+ "2772-963X": {
+  "title": "JACC. Advances",
+  "n_sampled": 37,
+  "n_dates": 35,
+  "median": 125,
+  "q1": 104.0,
+  "q3": 165.0,
+  "share_le_72": 0.086
+ },
+ "2296-875X": {
+  "title": "Frontiers in surgery",
+  "n_sampled": 40,
+  "n_dates": 40,
+  "median": 78.0,
+  "q1": 47.5,
+  "q3": 125.75,
+  "share_le_72": 0.45
+ },
+ "2234-943X": {
+  "title": "Frontiers in oncology",
+  "n_sampled": 333,
+  "n_dates": 333,
+  "median": 85,
+  "q1": 61.0,
+  "q3": 126.5,
+  "share_le_72": 0.36
+ },
+ "2434-0790": {
+  "title": "Circulation reports",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 8.5,
+  "q1": 1.0,
+  "q3": 57.25,
+  "share_le_72": 0.875
+ },
+ "1837-9664": {
+  "title": "Journal of Cancer",
+  "n_sampled": 18,
+  "n_dates": 18,
+  "median": 92.5,
+  "q1": 68.75,
+  "q3": 134.0,
+  "share_le_72": 0.278
+ },
+ "2297-055X": {
+  "title": "Frontiers in cardiovascular medicine",
+  "n_sampled": 98,
+  "n_dates": 98,
+  "median": 101.0,
+  "q1": 68.75,
+  "q3": 158.75,
+  "share_le_72": 0.296
+ },
+ "2296-2565": {
+  "title": "Frontiers in public health",
+  "n_sampled": 232,
+  "n_dates": 232,
+  "median": 71.0,
+  "q1": 47.0,
+  "q3": 113.75,
+  "share_le_72": 0.513
+ },
+ "2673-253X": {
+  "title": "Frontiers in digital health",
+  "n_sampled": 181,
+  "n_dates": 181,
+  "median": 82,
+  "q1": 53.0,
+  "q3": 118.0,
+  "share_le_72": 0.398
+ },
+ "1664-2295": {
+  "title": "Frontiers in neurology",
+  "n_sampled": 157,
+  "n_dates": 157,
+  "median": 88,
+  "q1": 60.0,
+  "q3": 128.0,
+  "share_le_72": 0.376
+ },
+ "2951-0805": {
+  "title": "Journal of the Korean Society of Radiology",
+  "n_sampled": 28,
+  "n_dates": 28,
+  "median": 94.5,
+  "q1": 57.5,
+  "q3": 143.75,
+  "share_le_72": 0.286
+ },
+ "1664-8021": {
+  "title": "Frontiers in genetics",
+  "n_sampled": 68,
+  "n_dates": 68,
+  "median": 77.0,
+  "q1": 39.0,
+  "q3": 105.5,
+  "share_le_72": 0.485
+ },
+ "2470-1343": {
+  "title": "ACS omega",
+  "n_sampled": 175,
+  "n_dates": 174,
+  "median": 82.5,
+  "q1": 64.0,
+  "q3": 115.25,
+  "share_le_72": 0.339
+ },
+ "1664-462X": {
+  "title": "Frontiers in plant science",
+  "n_sampled": 262,
+  "n_dates": 262,
+  "median": 69.5,
+  "q1": 48.0,
+  "q3": 99.0,
+  "share_le_72": 0.523
+ },
+ "1422-0067": {
+  "title": "International journal of molecular sciences",
+  "n_sampled": 192,
+  "n_dates": 192,
+  "median": 36.0,
+  "q1": 27.0,
+  "q3": 49.0,
+  "share_le_72": 0.943
+ },
+ "2075-4418": {
+  "title": "Diagnostics (Basel, Switzerland)",
+  "n_sampled": 365,
+  "n_dates": 365,
+  "median": 40,
+  "q1": 30.0,
+  "q3": 50.0,
+  "share_le_72": 0.942
+ },
+ "1420-3049": {
+  "title": "Molecules (Basel, Switzerland)",
+  "n_sampled": 47,
+  "n_dates": 47,
+  "median": 31,
+  "q1": 25.0,
+  "q3": 49.0,
+  "share_le_72": 0.979
+ },
+ "2077-0383": {
+  "title": "Journal of clinical medicine",
+  "n_sampled": 196,
+  "n_dates": 196,
+  "median": 34.5,
+  "q1": 26.0,
+  "q3": 48.5,
+  "share_le_72": 0.929
+ },
+ "1996-1944": {
+  "title": "Materials (Basel, Switzerland)",
+  "n_sampled": 120,
+  "n_dates": 120,
+  "median": 35.0,
+  "q1": 27.25,
+  "q3": 44.75,
+  "share_le_72": 0.983
+ },
+ "2223-7747": {
+  "title": "Plants (Basel, Switzerland)",
+  "n_sampled": 60,
+  "n_dates": 60,
+  "median": 35.0,
+  "q1": 26.5,
+  "q3": 47.75,
+  "share_le_72": 0.933
+ },
+ "1424-8220": {
+  "title": "Sensors (Basel, Switzerland)",
+  "n_sampled": 1195,
+  "n_dates": 1195,
+  "median": 40,
+  "q1": 31.0,
+  "q3": 52.0,
+  "share_le_72": 0.941
+ },
+ "2076-2615": {
+  "title": "Animals : an open access journal from MDPI",
+  "n_sampled": 57,
+  "n_dates": 57,
+  "median": 37,
+  "q1": 28.0,
+  "q3": 50.5,
+  "share_le_72": 0.947
+ },
+ "2304-8158": {
+  "title": "Foods (Basel, Switzerland)",
+  "n_sampled": 99,
+  "n_dates": 99,
+  "median": 33,
+  "q1": 26.0,
+  "q3": 42.0,
+  "share_le_72": 1.0
+ },
+ "2072-6694": {
+  "title": "Cancers",
+  "n_sampled": 139,
+  "n_dates": 139,
+  "median": 35,
+  "q1": 28.0,
+  "q3": 43.0,
+  "share_le_72": 0.971
+ },
+ "2674-0702": {
+  "title": "Frontiers in systems biology",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 68.0,
+  "q1": 51.25,
+  "q3": 94.5,
+  "share_le_72": 0.5
+ },
+ "1365-2834": {
+  "title": "Journal of nursing management",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 233.5,
+  "q1": 177.5,
+  "q3": 280.0,
+  "share_le_72": 0.0
+ },
+ "2730-5848": {
+  "title": "Phenomics (Cham, Switzerland)",
+  "n_sampled": 22,
+  "n_dates": 22,
+  "median": 253.0,
+  "q1": 179.0,
+  "q3": 329.0,
+  "share_le_72": 0.0
+ },
+ "1879-1247": {
+  "title": "Journal of safety research",
+  "n_sampled": 27,
+  "n_dates": 26,
+  "median": 239.0,
+  "q1": 182.0,
+  "q3": 276.0,
+  "share_le_72": 0.0
+ },
+ "2213-5979": {
+  "title": "Photoacoustics",
+  "n_sampled": 15,
+  "n_dates": 15,
+  "median": 72,
+  "q1": 58.0,
+  "q3": 80.0,
+  "share_le_72": 0.533
+ },
+ "2296-9381": {
+  "title": "Kidney diseases (Basel, Switzerland)",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 94.5,
+  "q1": 52.0,
+  "q3": 179.75,
+  "share_le_72": 0.375
+ },
+ "2589-790X": {
+  "title": "CJC open",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 85.5,
+  "q1": 53.0,
+  "q3": 122.75,
+  "share_le_72": 0.4
+ },
+ "2415-1289": {
+  "title": "Translational gastroenterology and hepatology",
+  "n_sampled": 13,
+  "n_dates": 13,
+  "median": 111,
+  "q1": 79.5,
+  "q3": 161.5,
+  "share_le_72": 0.154
+ },
+ "2832-3637": {
+  "title": "Chemical & biomedical imaging",
+  "n_sampled": 22,
+  "n_dates": 22,
+  "median": 70.5,
+  "q1": 57.75,
+  "q3": 92.25,
+  "share_le_72": 0.545
+ },
+ "2504-110X": {
+  "title": "Digital biomarkers",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 95.0,
+  "q1": 71.75,
+  "q3": 150.25,
+  "share_le_72": 0.2
+ },
+ "1472-6491": {
+  "title": "Reproductive biomedicine online",
+  "n_sampled": 20,
+  "n_dates": 20,
+  "median": 129.5,
+  "q1": 96.5,
+  "q3": 158.5,
+  "share_le_72": 0.1
+ },
+ "2770-596X": {
+  "title": "iMeta",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 50,
+  "q1": 18.0,
+  "q3": 94.0,
+  "share_le_72": 0.556
+ },
+ "2414-469X": {
+  "title": "Journal of spine surgery (Hong Kong)",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 111.5,
+  "q1": 42.5,
+  "q3": 121.0,
+  "share_le_72": 0.25
+ },
+ "0021-8898": {
+  "title": "Journal of applied crystallography",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 109.0,
+  "q1": 57.0,
+  "q3": 213.5,
+  "share_le_72": 0.5
+ },
+ "2212-4411": {
+  "title": "Oral surgery, oral medicine, oral pathology and oral radiology",
+  "n_sampled": 25,
+  "n_dates": 25,
+  "median": 113,
+  "q1": 64.0,
+  "q3": 189.5,
+  "share_le_72": 0.28
+ },
+ "2211-9132": {
+  "title": "Kidney research and clinical practice",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 95.5,
+  "q1": 80.75,
+  "q3": 125.25,
+  "share_le_72": 0.125
+ },
+ "1365-229X": {
+  "title": "Clinical radiology",
+  "n_sampled": 49,
+  "n_dates": 49,
+  "median": 151,
+  "q1": 105.0,
+  "q3": 200.5,
+  "share_le_72": 0.143
+ },
+ "2396-8923": {
+  "title": "Biology methods & protocols",
+  "n_sampled": 37,
+  "n_dates": 37,
+  "median": 86,
+  "q1": 56.0,
+  "q3": 118.5,
+  "share_le_72": 0.405
+ },
+ "2374-7943": {
+  "title": "ACS central science",
+  "n_sampled": 20,
+  "n_dates": 18,
+  "median": 83.5,
+  "q1": 62.5,
+  "q3": 108.25,
+  "share_le_72": 0.444
+ },
+ "1999-4915": {
+  "title": "Viruses",
+  "n_sampled": 18,
+  "n_dates": 18,
+  "median": 34.0,
+  "q1": 28.0,
+  "q3": 41.25,
+  "share_le_72": 1.0
+ },
+ "1424-8247": {
+  "title": "Pharmaceuticals (Basel, Switzerland)",
+  "n_sampled": 36,
+  "n_dates": 36,
+  "median": 28.5,
+  "q1": 24.0,
+  "q3": 43.0,
+  "share_le_72": 0.972
+ },
+ "1660-4601": {
+  "title": "International journal of environmental research and public health",
+  "n_sampled": 16,
+  "n_dates": 16,
+  "median": 53.0,
+  "q1": 37.25,
+  "q3": 87.25,
+  "share_le_72": 0.688
+ },
+ "1648-9144": {
+  "title": "Medicina (Kaunas, Lithuania)",
+  "n_sampled": 54,
+  "n_dates": 54,
+  "median": 36.5,
+  "q1": 26.75,
+  "q3": 42.25,
+  "share_le_72": 0.963
+ },
+ "2076-328X": {
+  "title": "Behavioral sciences (Basel, Switzerland)",
+  "n_sampled": 41,
+  "n_dates": 41,
+  "median": 52,
+  "q1": 39.0,
+  "q3": 68.5,
+  "share_le_72": 0.805
+ },
+ "1718-7729": {
+  "title": "Current oncology (Toronto, Ont.)",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 44.5,
+  "q1": 28.75,
+  "q3": 77.75,
+  "share_le_72": 0.75
+ },
+ "0972-8988": {
+  "title": "Veterinary world",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 91,
+  "q1": 70.0,
+  "q3": 126.0,
+  "share_le_72": 0.273
+ },
+ "2976-5390": {
+  "title": "Health affairs scholar",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 44,
+  "q1": 22.5,
+  "q3": 81.5,
+  "share_le_72": 0.556
+ },
+ "0019-5413": {
+  "title": "Indian journal of orthopaedics",
+  "n_sampled": 24,
+  "n_dates": 24,
+  "median": 84.5,
+  "q1": 33.5,
+  "q3": 104.75,
+  "share_le_72": 0.417
+ },
+ "1662-5218": {
+  "title": "Frontiers in neurorobotics",
+  "n_sampled": 25,
+  "n_dates": 25,
+  "median": 63,
+  "q1": 38.0,
+  "q3": 94.5,
+  "share_le_72": 0.6
+ },
+ "1449-1907": {
+  "title": "International journal of medical sciences",
+  "n_sampled": 24,
+  "n_dates": 24,
+  "median": 91.5,
+  "q1": 69.0,
+  "q3": 132.5,
+  "share_le_72": 0.292
+ },
+ "2160-8407": {
+  "title": "American journal of nuclear medicine and molecular imaging",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 79,
+  "q1": 65.5,
+  "q3": 134.0,
+  "share_le_72": 0.222
+ },
+ "2212-1366": {
+  "title": "Journal of bone oncology",
+  "n_sampled": 14,
+  "n_dates": 14,
+  "median": 93.0,
+  "q1": 88.75,
+  "q3": 213.75,
+  "share_le_72": 0.071
+ },
+ "0973-6883": {
+  "title": "Journal of clinical and experimental hepatology",
+  "n_sampled": 16,
+  "n_dates": 16,
+  "median": 117.5,
+  "q1": 68.75,
+  "q3": 156.5,
+  "share_le_72": 0.25
+ },
+ "2666-6758": {
+  "title": "Innovation (Cambridge (Mass.))",
+  "n_sampled": 23,
+  "n_dates": 23,
+  "median": 136,
+  "q1": 89.0,
+  "q3": 200.0,
+  "share_le_72": 0.043
+ },
+ "1525-3171": {
+  "title": "Poultry science",
+  "n_sampled": 23,
+  "n_dates": 23,
+  "median": 104,
+  "q1": 66.0,
+  "q3": 127.0,
+  "share_le_72": 0.261
+ },
+ "2227-684X": {
+  "title": "Gland surgery",
+  "n_sampled": 40,
+  "n_dates": 40,
+  "median": 95.0,
+  "q1": 77.0,
+  "q3": 137.75,
+  "share_le_72": 0.225
+ },
+ "2772-5294": {
+  "title": "Brain & spine",
+  "n_sampled": 13,
+  "n_dates": 13,
+  "median": 80,
+  "q1": 63.0,
+  "q3": 175.5,
+  "share_le_72": 0.308
+ },
+ "2514-6645": {
+  "title": "Future healthcare journal",
+  "n_sampled": 10,
+  "n_dates": 9,
+  "median": 79,
+  "q1": 15.0,
+  "q3": 144.0,
+  "share_le_72": 0.333
+ },
+ "2513-9878": {
+  "title": "BJR open",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 211,
+  "q1": 151.0,
+  "q3": 260.0,
+  "share_le_72": 0.0
+ },
+ "2223-4691": {
+  "title": "Translational andrology and urology",
+  "n_sampled": 53,
+  "n_dates": 53,
+  "median": 82,
+  "q1": 61.0,
+  "q3": 99.5,
+  "share_le_72": 0.377
+ },
+ "2807-2618": {
+  "title": "Narra J",
+  "n_sampled": 14,
+  "n_dates": 14,
+  "median": 104.0,
+  "q1": 64.75,
+  "q3": 140.0,
+  "share_le_72": 0.286
+ },
+ "2078-6891": {
+  "title": "Journal of gastrointestinal oncology",
+  "n_sampled": 23,
+  "n_dates": 23,
+  "median": 76,
+  "q1": 54.0,
+  "q3": 106.0,
+  "share_le_72": 0.435
+ },
+ "1876-4452": {
+  "title": "Science & justice : journal of the Forensic Science Society",
+  "n_sampled": 13,
+  "n_dates": 13,
+  "median": 161,
+  "q1": 98.5,
+  "q3": 200.5,
+  "share_le_72": 0.0
+ },
+ "1872-7565": {
+  "title": "Computer methods and programs in biomedicine",
+  "n_sampled": 56,
+  "n_dates": 56,
+  "median": 173.5,
+  "q1": 116.75,
+  "q3": 258.25,
+  "share_le_72": 0.018
+ },
+ "2073-4360": {
+  "title": "Polymers",
+  "n_sampled": 48,
+  "n_dates": 48,
+  "median": 31.0,
+  "q1": 23.0,
+  "q3": 42.5,
+  "share_le_72": 1.0
+ },
+ "2227-9032": {
+  "title": "Healthcare (Basel, Switzerland)",
+  "n_sampled": 74,
+  "n_dates": 74,
+  "median": 39.5,
+  "q1": 30.0,
+  "q3": 54.25,
+  "share_le_72": 0.946
+ },
+ "1361-8423": {
+  "title": "Medical image analysis",
+  "n_sampled": 40,
+  "n_dates": 39,
+  "median": 319,
+  "q1": 216.0,
+  "q3": 421.0,
+  "share_le_72": 0.0
+ },
+ "2156-6976": {
+  "title": "American journal of cancer research",
+  "n_sampled": 42,
+  "n_dates": 42,
+  "median": 98.5,
+  "q1": 68.0,
+  "q3": 128.0,
+  "share_le_72": 0.286
+ },
+ "2586-6060": {
+  "title": "Acute and critical care",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 112.0,
+  "q1": 63.25,
+  "q3": 123.0,
+  "share_le_72": 0.375
+ },
+ "1663-9812": {
+  "title": "Frontiers in pharmacology",
+  "n_sampled": 156,
+  "n_dates": 156,
+  "median": 71.0,
+  "q1": 48.25,
+  "q3": 112.5,
+  "share_le_72": 0.519
+ },
+ "2624-8212": {
+  "title": "Frontiers in artificial intelligence",
+  "n_sampled": 338,
+  "n_dates": 338,
+  "median": 88.5,
+  "q1": 64.75,
+  "q3": 119.0,
+  "share_le_72": 0.343
+ },
+ "2223-3652": {
+  "title": "Cardiovascular diagnosis and therapy",
+  "n_sampled": 22,
+  "n_dates": 22,
+  "median": 127.0,
+  "q1": 89.0,
+  "q3": 132.75,
+  "share_le_72": 0.091
+ },
+ "2666-3546": {
+  "title": "Brain, behavior, & immunity - health",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 113,
+  "q1": 87.5,
+  "q3": 191.5,
+  "share_le_72": 0.222
+ },
+ "2224-4344": {
+  "title": "Translational pediatrics",
+  "n_sampled": 47,
+  "n_dates": 47,
+  "median": 66,
+  "q1": 51.0,
+  "q3": 103.0,
+  "share_le_72": 0.553
+ },
+ "2665-9271": {
+  "title": "Current research in food science",
+  "n_sampled": 23,
+  "n_dates": 23,
+  "median": 87,
+  "q1": 64.0,
+  "q3": 125.0,
+  "share_le_72": 0.261
+ },
+ "2218-6751": {
+  "title": "Translational lung cancer research",
+  "n_sampled": 56,
+  "n_dates": 56,
+  "median": 95.0,
+  "q1": 62.25,
+  "q3": 119.5,
+  "share_le_72": 0.375
+ },
+ "2296-4185": {
+  "title": "Frontiers in bioengineering and biotechnology",
+  "n_sampled": 67,
+  "n_dates": 67,
+  "median": 66,
+  "q1": 47.0,
+  "q3": 104.0,
+  "share_le_72": 0.567
+ },
+ "2296-634X": {
+  "title": "Frontiers in cell and developmental biology",
+  "n_sampled": 70,
+  "n_dates": 70,
+  "median": 53.0,
+  "q1": 40.5,
+  "q3": 80.25,
+  "share_le_72": 0.686
+ },
+ "1663-4365": {
+  "title": "Frontiers in aging neuroscience",
+  "n_sampled": 62,
+  "n_dates": 62,
+  "median": 98.0,
+  "q1": 65.0,
+  "q3": 135.25,
+  "share_le_72": 0.306
+ },
+ "1733-134X": {
+  "title": "Polish journal of radiology",
+  "n_sampled": 27,
+  "n_dates": 27,
+  "median": 58,
+  "q1": 16.0,
+  "q3": 82.0,
+  "share_le_72": 0.63
+ },
+ "1664-3224": {
+  "title": "Frontiers in immunology",
+  "n_sampled": 337,
+  "n_dates": 337,
+  "median": 82,
+  "q1": 52.0,
+  "q3": 126.5,
+  "share_le_72": 0.448
+ },
+ "1662-5161": {
+  "title": "Frontiers in human neuroscience",
+  "n_sampled": 39,
+  "n_dates": 39,
+  "median": 65,
+  "q1": 53.0,
+  "q3": 89.0,
+  "share_le_72": 0.615
+ },
+ "1664-302X": {
+  "title": "Frontiers in microbiology",
+  "n_sampled": 103,
+  "n_dates": 103,
+  "median": 68,
+  "q1": 48.0,
+  "q3": 90.0,
+  "share_le_72": 0.583
+ },
+ "1664-0640": {
+  "title": "Frontiers in psychiatry",
+  "n_sampled": 95,
+  "n_dates": 95,
+  "median": 79,
+  "q1": 57.0,
+  "q3": 137.0,
+  "share_le_72": 0.442
+ },
+ "1662-5188": {
+  "title": "Frontiers in computational neuroscience",
+  "n_sampled": 38,
+  "n_dates": 38,
+  "median": 77.0,
+  "q1": 52.75,
+  "q3": 132.5,
+  "share_le_72": 0.474
+ },
+ "1662-5196": {
+  "title": "Frontiers in neuroinformatics",
+  "n_sampled": 24,
+  "n_dates": 24,
+  "median": 95.5,
+  "q1": 77.75,
+  "q3": 115.25,
+  "share_le_72": 0.208
+ },
+ "2542-4823": {
+  "title": "Journal of Alzheimer's disease reports",
+  "n_sampled": 12,
+  "n_dates": 11,
+  "median": 92,
+  "q1": 36.0,
+  "q3": 153.0,
+  "share_le_72": 0.455
+ },
+ "2352-7714": {
+  "title": "One health (Amsterdam, Netherlands)",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 134.5,
+  "q1": 105.25,
+  "q3": 165.5,
+  "share_le_72": 0.125
+ },
+ "2624-9367": {
+  "title": "Frontiers in sports and active living",
+  "n_sampled": 23,
+  "n_dates": 23,
+  "median": 85,
+  "q1": 45.0,
+  "q3": 165.0,
+  "share_le_72": 0.435
+ },
+ "1664-042X": {
+  "title": "Frontiers in physiology",
+  "n_sampled": 88,
+  "n_dates": 88,
+  "median": 76.0,
+  "q1": 50.75,
+  "q3": 117.0,
+  "share_le_72": 0.443
+ },
+ "1662-4548": {
+  "title": "Frontiers in neuroscience",
+  "n_sampled": 100,
+  "n_dates": 100,
+  "median": 75.0,
+  "q1": 57.25,
+  "q3": 111.75,
+  "share_le_72": 0.47
+ },
+ "2452-199X": {
+  "title": "Bioactive materials",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 80,
+  "q1": 57.5,
+  "q3": 111.5,
+  "share_le_72": 0.444
+ },
+ "1095-9998": {
+  "title": "Food microbiology",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 71.0,
+  "q1": 59.75,
+  "q3": 128.25,
+  "share_le_72": 0.5
+ },
+ "1879-2022": {
+  "title": "ISA transactions",
+  "n_sampled": 17,
+  "n_dates": 17,
+  "median": 227,
+  "q1": 137.0,
+  "q3": 335.0,
+  "share_le_72": 0.0
+ },
+ "1873-2860": {
+  "title": "Artificial intelligence in medicine",
+  "n_sampled": 15,
+  "n_dates": 15,
+  "median": 269,
+  "q1": 182.0,
+  "q3": 397.0,
+  "share_le_72": 0.0
+ },
+ "1872-7727": {
+  "title": "European journal of radiology",
+  "n_sampled": 27,
+  "n_dates": 27,
+  "median": 105,
+  "q1": 80.0,
+  "q3": 152.0,
+  "share_le_72": 0.185
+ },
+ "1838-7640": {
+  "title": "Theranostics",
+  "n_sampled": 15,
+  "n_dates": 15,
+  "median": 83,
+  "q1": 65.0,
+  "q3": 121.0,
+  "share_le_72": 0.4
+ },
+ "2297-1769": {
+  "title": "Frontiers in veterinary science",
+  "n_sampled": 39,
+  "n_dates": 39,
+  "median": 70,
+  "q1": 50.0,
+  "q3": 108.0,
+  "share_le_72": 0.538
+ },
+ "2665-9131": {
+  "title": "Osteoarthritis and cartilage open",
+  "n_sampled": 13,
+  "n_dates": 13,
+  "median": 220,
+  "q1": 40.5,
+  "q3": 285.5,
+  "share_le_72": 0.308
+ },
+ "1476-928X": {
+  "title": "Computational biology and chemistry",
+  "n_sampled": 21,
+  "n_dates": 21,
+  "median": 107,
+  "q1": 70.0,
+  "q3": 142.5,
+  "share_le_72": 0.286
+ },
+ "2211-3835": {
+  "title": "Acta pharmaceutica Sinica. B",
+  "n_sampled": 54,
+  "n_dates": 54,
+  "median": 113.5,
+  "q1": 89.75,
+  "q3": 142.5,
+  "share_le_72": 0.111
+ },
+ "2296-889X": {
+  "title": "Frontiers in molecular biosciences",
+  "n_sampled": 47,
+  "n_dates": 47,
+  "median": 54,
+  "q1": 43.0,
+  "q3": 82.0,
+  "share_le_72": 0.702
+ },
+ "2296-861X": {
+  "title": "Frontiers in nutrition",
+  "n_sampled": 79,
+  "n_dates": 79,
+  "median": 74,
+  "q1": 48.0,
+  "q3": 102.0,
+  "share_le_72": 0.481
+ },
+ "1872-8243": {
+  "title": "International journal of medical informatics",
+  "n_sampled": 19,
+  "n_dates": 19,
+  "median": 108,
+  "q1": 72.0,
+  "q3": 180.0,
+  "share_le_72": 0.263
+ },
+ "1664-2392": {
+  "title": "Frontiers in endocrinology",
+  "n_sampled": 131,
+  "n_dates": 131,
+  "median": 75,
+  "q1": 49.0,
+  "q3": 117.0,
+  "share_le_72": 0.481
+ },
+ "1873-3336": {
+  "title": "Journal of hazardous materials",
+  "n_sampled": 23,
+  "n_dates": 23,
+  "median": 86,
+  "q1": 72.0,
+  "q3": 100.0,
+  "share_le_72": 0.261
+ },
+ "2468-0427": {
+  "title": "Infectious Disease Modelling",
+  "n_sampled": 16,
+  "n_dates": 16,
+  "median": 122.0,
+  "q1": 101.25,
+  "q3": 241.0,
+  "share_le_72": 0.062
+ },
+ "2167-8359": {
+  "title": "PeerJ",
+  "n_sampled": 22,
+  "n_dates": 22,
+  "median": 164.5,
+  "q1": 104.0,
+  "q3": 232.75,
+  "share_le_72": 0.0
+ },
+ "2590-0064": {
+  "title": "Materials today. Bio",
+  "n_sampled": 20,
+  "n_dates": 20,
+  "median": 62.0,
+  "q1": 53.5,
+  "q3": 90.5,
+  "share_le_72": 0.55
+ },
+ "2235-2988": {
+  "title": "Frontiers in cellular and infection microbiology",
+  "n_sampled": 76,
+  "n_dates": 76,
+  "median": 84.5,
+  "q1": 55.25,
+  "q3": 120.25,
+  "share_le_72": 0.368
+ },
+ "1948-9366": {
+  "title": "World journal of gastrointestinal surgery",
+  "n_sampled": 19,
+  "n_dates": 19,
+  "median": 70,
+  "q1": 45.0,
+  "q3": 110.0,
+  "share_le_72": 0.526
+ },
+ "1178-7031": {
+  "title": "Journal of inflammation research",
+  "n_sampled": 21,
+  "n_dates": 21,
+  "median": 102,
+  "q1": 67.0,
+  "q3": 142.5,
+  "share_le_72": 0.286
+ },
+ "1178-7074": {
+  "title": "International journal of general medicine",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 114.0,
+  "q1": 88.25,
+  "q3": 132.25,
+  "share_le_72": 0.0
+ },
+ "1873-3557": {
+  "title": "Spectrochimica acta. Part A, Molecular and biomolecular spectroscopy",
+  "n_sampled": 29,
+  "n_dates": 29,
+  "median": 128,
+  "q1": 85.0,
+  "q3": 169.0,
+  "share_le_72": 0.172
+ },
+ "1879-2448": {
+  "title": "Water research",
+  "n_sampled": 27,
+  "n_dates": 27,
+  "median": 99,
+  "q1": 81.0,
+  "q3": 140.0,
+  "share_le_72": 0.185
+ },
+ "1879-0771": {
+  "title": "Computerized medical imaging and graphics : the official journal of the Computerized Medical Imaging Society",
+  "n_sampled": 22,
+  "n_dates": 22,
+  "median": 194.5,
+  "q1": 118.75,
+  "q3": 228.5,
+  "share_le_72": 0.0
+ },
+ "1873-3573": {
+  "title": "Talanta",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 89.0,
+  "q1": 55.75,
+  "q3": 122.5,
+  "share_le_72": 0.375
+ },
+ "1079-7114": {
+  "title": "Physical review letters",
+  "n_sampled": 33,
+  "n_dates": 33,
+  "median": 194,
+  "q1": 149.0,
+  "q3": 269.0,
+  "share_le_72": 0.0
+ },
+ "2516-0230": {
+  "title": "Nanoscale advances",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 154.0,
+  "q1": 76.5,
+  "q3": 203.5,
+  "share_le_72": 0.25
+ },
+ "1873-4235": {
+  "title": "Biosensors & bioelectronics",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 129.5,
+  "q1": 93.0,
+  "q3": 194.5,
+  "share_le_72": 0.0
+ },
+ "1879-0534": {
+  "title": "Computers in biology and medicine",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 139.0,
+  "q1": 99.0,
+  "q3": 275.0,
+  "share_le_72": 0.083
+ },
+ "2045-7758": {
+  "title": "Ecology and evolution",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 127,
+  "q1": 91.5,
+  "q3": 189.0,
+  "share_le_72": 0.111
+ },
+ "2296-9144": {
+  "title": "Frontiers in robotics and AI",
+  "n_sampled": 46,
+  "n_dates": 46,
+  "median": 80.5,
+  "q1": 56.75,
+  "q3": 115.5,
+  "share_le_72": 0.435
+ },
+ "2666-9560": {
+  "title": "Neuroimage. Reports",
+  "n_sampled": 15,
+  "n_dates": 12,
+  "median": 96.0,
+  "q1": 87.0,
+  "q3": 152.5,
+  "share_le_72": 0.167
+ },
+ "2589-1081": {
+  "title": "World journal of otorhinolaryngology - head and neck surgery",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 162.5,
+  "q1": 88.25,
+  "q3": 203.0,
+  "share_le_72": 0.167
+ },
+ "2398-7324": {
+  "title": "Precision radiation oncology",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 121.0,
+  "q1": 87.75,
+  "q3": 169.0,
+  "share_le_72": 0.1
+ },
+ "2228-5652": {
+  "title": "BioImpacts : BI",
+  "n_sampled": 13,
+  "n_dates": 13,
+  "median": 88,
+  "q1": 61.0,
+  "q3": 262.5,
+  "share_le_72": 0.308
+ },
+ "2156-8650": {
+  "title": "Medical science educator",
+  "n_sampled": 84,
+  "n_dates": 34,
+  "median": 104.0,
+  "q1": 96.0,
+  "q3": 120.5,
+  "share_le_72": 0.059
+ },
+ "2048-8505": {
+  "title": "Clinical kidney journal",
+  "n_sampled": 23,
+  "n_dates": 17,
+  "median": 83,
+  "q1": 41.5,
+  "q3": 161.5,
+  "share_le_72": 0.294
+ },
+ "2214-0883": {
+  "title": "Journal of pharmaceutical analysis",
+  "n_sampled": 95,
+  "n_dates": 95,
+  "median": 158,
+  "q1": 129.0,
+  "q3": 203.0,
+  "share_le_72": 0.011
+ },
+ "2834-4383": {
+  "title": "Neurosurgery practice",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 97.0,
+  "q1": 30.0,
+  "q3": 120.0,
+  "share_le_72": 0.375
+ },
+ "2433-3298": {
+  "title": "JMA journal",
+  "n_sampled": 35,
+  "n_dates": 35,
+  "median": 58,
+  "q1": 31.0,
+  "q3": 82.0,
+  "share_le_72": 0.657
+ },
+ "2450-6303": {
+  "title": "Acta of bioengineering and biomechanics",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 61.5,
+  "q1": 32.5,
+  "q3": 67.0,
+  "share_le_72": 0.875
+ },
+ "2772-5723": {
+  "title": "Gastro hep advances",
+  "n_sampled": 14,
+  "n_dates": 14,
+  "median": 111.0,
+  "q1": 57.5,
+  "q3": 291.5,
+  "share_le_72": 0.286
+ },
+ "1751-732X": {
+  "title": "Animal : an international journal of animal bioscience",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 192.5,
+  "q1": 117.75,
+  "q3": 249.5,
+  "share_le_72": 0.0
+ },
+ "2053-3713": {
+  "title": "Healthcare technology letters",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 18.5,
+  "q1": 6.0,
+  "q3": 484.75,
+  "share_le_72": 0.625
+ },
+ "2589-5559": {
+  "title": "JHEP reports : innovation in hepatology",
+  "n_sampled": 27,
+  "n_dates": 27,
+  "median": 120,
+  "q1": 84.0,
+  "q3": 186.0,
+  "share_le_72": 0.222
+ },
+ "1013-9052": {
+  "title": "The Saudi dental journal",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 82.0,
+  "q1": 58.25,
+  "q3": 99.0,
+  "share_le_72": 0.25
+ },
+ "2589-3610": {
+  "title": "Chinese herbal medicines",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 114.5,
+  "q1": 59.0,
+  "q3": 190.0,
+  "share_le_72": 0.4
+ },
+ "1878-1470": {
+  "title": "Harmful algae",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 105.5,
+  "q1": 96.5,
+  "q3": 145.5,
+  "share_le_72": 0.0
+ },
+ "1879-1344": {
+  "title": "Carbohydrate polymers",
+  "n_sampled": 14,
+  "n_dates": 14,
+  "median": 82.5,
+  "q1": 72.0,
+  "q3": 124.25,
+  "share_le_72": 0.214
+ },
+ "2322-2379": {
+  "title": "Galen medical journal",
+  "n_sampled": 15,
+  "n_dates": 15,
+  "median": 78,
+  "q1": 70.0,
+  "q3": 109.0,
+  "share_le_72": 0.333
+ },
+ "2509-4971": {
+  "title": "Journal of healthcare informatics research",
+  "n_sampled": 22,
+  "n_dates": 21,
+  "median": 225,
+  "q1": 141.5,
+  "q3": 343.5,
+  "share_le_72": 0.048
+ },
+ "2227-9067": {
+  "title": "Children (Basel, Switzerland)",
+  "n_sampled": 22,
+  "n_dates": 22,
+  "median": 32.5,
+  "q1": 21.5,
+  "q3": 43.25,
+  "share_le_72": 0.955
+ },
+ "2155-5435": {
+  "title": "ACS catalysis",
+  "n_sampled": 10,
+  "n_dates": 9,
+  "median": 88,
+  "q1": 61.0,
+  "q3": 91.0,
+  "share_le_72": 0.333
+ },
+ "2352-5878": {
+  "title": "JPRAS open",
+  "n_sampled": 13,
+  "n_dates": 13,
+  "median": 46,
+  "q1": 1.0,
+  "q3": 90.0,
+  "share_le_72": 0.692
+ },
+ "2173-5107": {
+  "title": "Radiologia",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 62.5,
+  "q1": 38.5,
+  "q3": 82.0,
+  "share_le_72": 0.625
+ },
+ "1678-4170": {
+  "title": "Arquivos brasileiros de cardiologia",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 146,
+  "q1": 108.0,
+  "q3": 174.0,
+  "share_le_72": 0.111
+ },
+ "1477-2574": {
+  "title": "HPB : the official journal of the International Hepato Pancreato Biliary Association",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 102,
+  "q1": 38.5,
+  "q3": 162.0,
+  "share_le_72": 0.444
+ },
+ "2073-4409": {
+  "title": "Cells",
+  "n_sampled": 16,
+  "n_dates": 16,
+  "median": 41.5,
+  "q1": 30.0,
+  "q3": 50.75,
+  "share_le_72": 0.812
+ },
+ "2079-4991": {
+  "title": "Nanomaterials (Basel, Switzerland)",
+  "n_sampled": 24,
+  "n_dates": 24,
+  "median": 28.0,
+  "q1": 23.5,
+  "q3": 41.5,
+  "share_le_72": 0.958
+ },
+ "1943-8141": {
+  "title": "American journal of translational research",
+  "n_sampled": 30,
+  "n_dates": 30,
+  "median": 81.5,
+  "q1": 69.25,
+  "q3": 120.5,
+  "share_le_72": 0.267
+ },
+ "2296-2360": {
+  "title": "Frontiers in pediatrics",
+  "n_sampled": 46,
+  "n_dates": 46,
+  "median": 95.5,
+  "q1": 69.25,
+  "q3": 125.5,
+  "share_le_72": 0.283
+ },
+ "0897-4756": {
+  "title": "Chemistry of materials : a publication of the American Chemical Society",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 117.0,
+  "q1": 98.25,
+  "q3": 133.0,
+  "share_le_72": 0.1
+ },
+ "2673-7647": {
+  "title": "Frontiers in bioinformatics",
+  "n_sampled": 50,
+  "n_dates": 50,
+  "median": 70.0,
+  "q1": 57.0,
+  "q3": 110.25,
+  "share_le_72": 0.52
+ },
+ "1664-1078": {
+  "title": "Frontiers in psychology",
+  "n_sampled": 219,
+  "n_dates": 219,
+  "median": 80,
+  "q1": 53.0,
+  "q3": 120.0,
+  "share_le_72": 0.438
+ },
+ "2504-0537": {
+  "title": "Frontiers in research metrics and analytics",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 49,
+  "q1": 45.5,
+  "q3": 93.5,
+  "share_le_72": 0.667
+ },
+ "2624-909X": {
+  "title": "Frontiers in big data",
+  "n_sampled": 43,
+  "n_dates": 43,
+  "median": 94,
+  "q1": 55.0,
+  "q3": 109.0,
+  "share_le_72": 0.395
+ },
+ "2312-0541": {
+  "title": "ERJ open research",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 78,
+  "q1": 71.0,
+  "q3": 91.0,
+  "share_le_72": 0.273
+ },
+ "2635-098X": {
+  "title": "Digital discovery",
+  "n_sampled": 15,
+  "n_dates": 15,
+  "median": 127,
+  "q1": 68.0,
+  "q3": 187.0,
+  "share_le_72": 0.267
+ },
+ "1536-3732": {
+  "title": "The Journal of craniofacial surgery",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 15.5,
+  "q1": 2.5,
+  "q3": 40.0,
+  "share_le_72": 1.0
+ },
+ "1662-5153": {
+  "title": "Frontiers in behavioral neuroscience",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 74,
+  "q1": 40.0,
+  "q3": 91.0,
+  "share_le_72": 0.364
+ },
+ "2219-2840": {
+  "title": "World journal of gastroenterology",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 89.5,
+  "q1": 72.25,
+  "q3": 107.0,
+  "share_le_72": 0.25
+ },
+ "1948-5204": {
+  "title": "World journal of gastrointestinal oncology",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 86,
+  "q1": 61.0,
+  "q3": 131.0,
+  "share_le_72": 0.364
+ },
+ "2673-4842": {
+  "title": "Frontiers in oral health",
+  "n_sampled": 22,
+  "n_dates": 22,
+  "median": 60.5,
+  "q1": 38.75,
+  "q3": 119.0,
+  "share_le_72": 0.545
+ },
+ "2234-2591": {
+  "title": "Ewha medical journal",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 29,
+  "q1": 15.0,
+  "q3": 35.5,
+  "share_le_72": 1.0
+ },
+ "2379-6146": {
+  "title": "Learning health systems",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 176.0,
+  "q1": 101.0,
+  "q3": 226.5,
+  "share_le_72": 0.2
+ },
+ "2666-061X": {
+  "title": "Arthroscopy, sports medicine, and rehabilitation",
+  "n_sampled": 14,
+  "n_dates": 14,
+  "median": 119.0,
+  "q1": 94.0,
+  "q3": 165.75,
+  "share_le_72": 0.0
+ },
+ "2667-0054": {
+  "title": "Journal of the National Cancer Center",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 187.0,
+  "q1": 103.5,
+  "q3": 270.5,
+  "share_le_72": 0.0
+ },
+ "2694-2461": {
+  "title": "ACS materials Au",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 72.5,
+  "q1": 57.75,
+  "q3": 112.25,
+  "share_le_72": 0.5
+ },
+ "2352-0132": {
+  "title": "International journal of nursing sciences",
+  "n_sampled": 19,
+  "n_dates": 19,
+  "median": 105,
+  "q1": 70.0,
+  "q3": 185.0,
+  "share_le_72": 0.316
+ },
+ "1810-6838": {
+  "title": "Breathe (Sheffield, England)",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 108.0,
+  "q1": 42.0,
+  "q3": 132.0,
+  "share_le_72": 0.375
+ },
+ "0019-5049": {
+  "title": "Indian journal of anaesthesia",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 87.0,
+  "q1": 74.5,
+  "q3": 163.5,
+  "share_le_72": 0.2
+ },
+ "2059-8661": {
+  "title": "Journal of clinical and translational science",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 245,
+  "q1": 98.0,
+  "q3": 296.0,
+  "share_le_72": 0.111
+ },
+ "2076-0817": {
+  "title": "Pathogens (Basel, Switzerland)",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 32,
+  "q1": 29.0,
+  "q3": 58.0,
+  "share_le_72": 1.0
+ },
+ "1532-9283": {
+  "title": "Journal of bodywork and movement therapies",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 119,
+  "q1": 86.5,
+  "q3": 240.5,
+  "share_le_72": 0.111
+ },
+ "2075-4450": {
+  "title": "Insects",
+  "n_sampled": 13,
+  "n_dates": 13,
+  "median": 39,
+  "q1": 31.0,
+  "q3": 50.5,
+  "share_le_72": 0.846
+ },
+ "2304-6767": {
+  "title": "Dentistry journal",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 62.0,
+  "q1": 44.75,
+  "q3": 72.0,
+  "share_le_72": 0.833
+ },
+ "1873-1244": {
+  "title": "Nutrition (Burbank, Los Angeles County, Calif.)",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 107.0,
+  "q1": 76.25,
+  "q3": 150.0,
+  "share_le_72": 0.2
+ },
+ "2296-2646": {
+  "title": "Frontiers in chemistry",
+  "n_sampled": 18,
+  "n_dates": 18,
+  "median": 63.5,
+  "q1": 40.75,
+  "q3": 97.25,
+  "share_le_72": 0.611
+ },
+ "1532-2157": {
+  "title": "European journal of surgical oncology : the journal of the European Society of Surgical Oncology and the British Association of Surgical Oncology",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 105,
+  "q1": 88.0,
+  "q3": 120.0,
+  "share_le_72": 0.182
+ },
+ "2328-8957": {
+  "title": "Open forum infectious diseases",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 121.5,
+  "q1": 82.0,
+  "q3": 152.25,
+  "share_le_72": 0.2
+ },
+ "2072-6643": {
+  "title": "Nutrients",
+  "n_sampled": 34,
+  "n_dates": 34,
+  "median": 28.0,
+  "q1": 22.75,
+  "q3": 41.0,
+  "share_le_72": 0.971
+ },
+ "2305-5839": {
+  "title": "Annals of translational medicine",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 90.0,
+  "q1": 69.75,
+  "q3": 125.0,
+  "share_le_72": 0.25
+ },
+ "1535-3699": {
+  "title": "Experimental biology and medicine (Maywood, N.J.)",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 111,
+  "q1": 75.0,
+  "q3": 185.0,
+  "share_le_72": 0.182
+ },
+ "0976-5662": {
+  "title": "Journal of clinical orthopaedics and trauma",
+  "n_sampled": 17,
+  "n_dates": 17,
+  "median": 78,
+  "q1": 36.5,
+  "q3": 104.5,
+  "share_le_72": 0.471
+ },
+ "2405-5808": {
+  "title": "Biochemistry and biophysics reports",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 77,
+  "q1": 61.0,
+  "q3": 121.0,
+  "share_le_72": 0.333
+ },
+ "2673-3129": {
+  "title": "Frontiers in medical technology",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 77.5,
+  "q1": 59.0,
+  "q3": 106.5,
+  "share_le_72": 0.333
+ },
+ "2673-6217": {
+  "title": "Frontiers in aging",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 95.5,
+  "q1": 59.25,
+  "q3": 115.75,
+  "share_le_72": 0.375
+ },
+ "2771-1757": {
+  "title": "Health care science",
+  "n_sampled": 11,
+  "n_dates": 10,
+  "median": 158.0,
+  "q1": 83.75,
+  "q3": 185.25,
+  "share_le_72": 0.2
+ },
+ "2772-9478": {
+  "title": "iLIVER",
+  "n_sampled": 14,
+  "n_dates": 14,
+  "median": 60.5,
+  "q1": 47.5,
+  "q3": 86.5,
+  "share_le_72": 0.643
+ },
+ "2976-8705": {
+  "title": "BJR artificial intelligence",
+  "n_sampled": 32,
+  "n_dates": 32,
+  "median": 292.0,
+  "q1": 221.0,
+  "q3": 347.75,
+  "share_le_72": 0.0
+ },
+ "2662-6810": {
+  "title": "Horticulture research",
+  "n_sampled": 15,
+  "n_dates": 15,
+  "median": 140,
+  "q1": 130.0,
+  "q3": 154.0,
+  "share_le_72": 0.0
+ },
+ "2836-967X": {
+  "title": "Chem & bio engineering",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 87.5,
+  "q1": 66.75,
+  "q3": 110.0,
+  "share_le_72": 0.4
+ },
+ "2468-0249": {
+  "title": "Kidney international reports",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 136.0,
+  "q1": 62.75,
+  "q3": 173.0,
+  "share_le_72": 0.25
+ },
+ "2673-4915": {
+  "title": "Frontiers in dental medicine",
+  "n_sampled": 17,
+  "n_dates": 17,
+  "median": 61,
+  "q1": 38.0,
+  "q3": 103.5,
+  "share_le_72": 0.588
+ },
+ "2045-2322": {
+  "title": "Scientific reports",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 199.0,
+  "q1": 108.25,
+  "q3": 228.5,
+  "share_le_72": 0.0
+ },
+ "2073-4425": {
+  "title": "Genes",
+  "n_sampled": 43,
+  "n_dates": 43,
+  "median": 22,
+  "q1": 19.0,
+  "q3": 30.0,
+  "share_le_72": 1.0
+ },
+ "2379-139X": {
+  "title": "Tomography (Ann Arbor, Mich.)",
+  "n_sampled": 23,
+  "n_dates": 23,
+  "median": 54,
+  "q1": 46.0,
+  "q3": 70.0,
+  "share_le_72": 0.87
+ },
+ "2039-4403": {
+  "title": "Nursing reports (Pavia, Italy)",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 40.5,
+  "q1": 34.0,
+  "q3": 47.0,
+  "share_le_72": 1.0
+ },
+ "1532-1916": {
+  "title": "Best practice & research. Clinical gastroenterology",
+  "n_sampled": 25,
+  "n_dates": 25,
+  "median": 63,
+  "q1": 31.5,
+  "q3": 74.0,
+  "share_le_72": 0.68
+ },
+ "1938-0666": {
+  "title": "Clinical breast cancer",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 117.0,
+  "q1": 91.75,
+  "q3": 197.0,
+  "share_le_72": 0.083
+ },
+ "1367-4811": {
+  "title": "Bioinformatics (Oxford, England)",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 161,
+  "q1": 109.0,
+  "q3": 203.0,
+  "share_le_72": 0.091
+ },
+ "2673-8740": {
+  "title": "Frontiers in radiology",
+  "n_sampled": 26,
+  "n_dates": 26,
+  "median": 69.0,
+  "q1": 50.0,
+  "q3": 102.25,
+  "share_le_72": 0.615
+ },
+ "2772-9303": {
+  "title": "Journal of the Society for Cardiovascular Angiography & Interventions",
+  "n_sampled": 20,
+  "n_dates": 20,
+  "median": 81.5,
+  "q1": 62.25,
+  "q3": 95.5,
+  "share_le_72": 0.4
+ },
+ "2666-5204": {
+  "title": "Resuscitation plus",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 67,
+  "q1": 50.5,
+  "q3": 132.0,
+  "share_le_72": 0.556
+ },
+ "2093-4777": {
+  "title": "International neurourology journal",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 50,
+  "q1": 45.0,
+  "q3": 69.0,
+  "share_le_72": 0.889
+ },
+ "2253-5969": {
+  "title": "Journal of hepatocellular carcinoma",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 134,
+  "q1": 92.5,
+  "q3": 144.5,
+  "share_le_72": 0.111
+ },
+ "1532-8201": {
+  "title": "Applied nursing research : ANR",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 88,
+  "q1": 78.5,
+  "q3": 257.5,
+  "share_le_72": 0.111
+ },
+ "2768-2765": {
+  "title": "Journal of the Pediatric Orthopaedic Society of North America",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 77.5,
+  "q1": 45.75,
+  "q3": 114.5,
+  "share_le_72": 0.5
+ },
+ "2352-3042": {
+  "title": "Genes & diseases",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 173.5,
+  "q1": 103.25,
+  "q3": 287.0,
+  "share_le_72": 0.0
+ },
+ "2693-1257": {
+  "title": "Biodesign research",
+  "n_sampled": 15,
+  "n_dates": 15,
+  "median": 76,
+  "q1": 66.0,
+  "q3": 87.0,
+  "share_le_72": 0.333
+ },
+ "2500-0462": {
+  "title": "Vavilovskii zhurnal genetiki i selektsii",
+  "n_sampled": 14,
+  "n_dates": 13,
+  "median": 50,
+  "q1": 32.5,
+  "q3": 58.0,
+  "share_le_72": 0.846
+ },
+ "1525-1438": {
+  "title": "International journal of gynecological cancer : official journal of the International Gynecological Cancer Society",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 109,
+  "q1": 75.0,
+  "q3": 122.5,
+  "share_le_72": 0.222
+ },
+ "2076-3921": {
+  "title": "Antioxidants (Basel, Switzerland)",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 35.0,
+  "q1": 29.0,
+  "q3": 43.0,
+  "share_le_72": 1.0
+ },
+ "1467-3045": {
+  "title": "Current issues in molecular biology",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 30.5,
+  "q1": 24.25,
+  "q3": 39.5,
+  "share_le_72": 1.0
+ },
+ "2730-6151": {
+  "title": "ISME communications",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 188.5,
+  "q1": 145.0,
+  "q3": 228.75,
+  "share_le_72": 0.0
+ },
+ "1743-9159": {
+  "title": "International journal of surgery (London, England)",
+  "n_sampled": 35,
+  "n_dates": 35,
+  "median": 119,
+  "q1": 92.0,
+  "q3": 168.0,
+  "share_le_72": 0.057
+ },
+ "1532-8422": {
+  "title": "Journal of cardiothoracic and vascular anesthesia",
+  "n_sampled": 16,
+  "n_dates": 16,
+  "median": 53.5,
+  "q1": 13.5,
+  "q3": 92.75,
+  "share_le_72": 0.562
+ },
+ "3049-575X": {
+  "title": "BMJ digital health & AI",
+  "n_sampled": 45,
+  "n_dates": 45,
+  "median": 172,
+  "q1": 143.5,
+  "q3": 202.5,
+  "share_le_72": 0.022
+ },
+ "1678-4561": {
+  "title": "Ciencia & saude coletiva",
+  "n_sampled": 16,
+  "n_dates": 16,
+  "median": 153.0,
+  "q1": 130.5,
+  "q3": 167.25,
+  "share_le_72": 0.125
+ },
+ "0973-2063": {
+  "title": "Bioinformation",
+  "n_sampled": 34,
+  "n_dates": 34,
+  "median": 27.0,
+  "q1": 0.0,
+  "q3": 30.0,
+  "share_le_72": 1.0
+ },
+ "2813-0146": {
+  "title": "Frontiers in health services",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 65.5,
+  "q1": 46.0,
+  "q3": 96.5,
+  "share_le_72": 0.625
+ },
+ "2837-8156": {
+  "title": "PLOS mental health",
+  "n_sampled": 12,
+  "n_dates": 11,
+  "median": 145,
+  "q1": 139.0,
+  "q3": 247.0,
+  "share_le_72": 0.0
+ },
+ "2949-7086": {
+  "title": "iGIE : innovation, investigation and insights",
+  "n_sampled": 15,
+  "n_dates": 15,
+  "median": 166,
+  "q1": 113.0,
+  "q3": 211.0,
+  "share_le_72": 0.0
+ },
+ "2573-8240": {
+  "title": "Blockchain in healthcare today",
+  "n_sampled": 18,
+  "n_dates": 13,
+  "median": 86,
+  "q1": 41.0,
+  "q3": 128.0,
+  "share_le_72": 0.462
+ },
+ "2364-3722": {
+  "title": "Endoscopy international open",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 183,
+  "q1": 148.0,
+  "q3": 223.5,
+  "share_le_72": 0.0
+ },
+ "2327-8994": {
+  "title": "AIMS public health",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 100,
+  "q1": 53.5,
+  "q3": 104.5,
+  "share_le_72": 0.333
+ },
+ "1555-3906": {
+  "title": "Oncology research",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 98.5,
+  "q1": 81.5,
+  "q3": 138.75,
+  "share_le_72": 0.1
+ },
+ "1178-7015": {
+  "title": "Clinical, cosmetic and investigational dermatology",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 79.5,
+  "q1": 66.0,
+  "q3": 109.25,
+  "share_le_72": 0.5
+ },
+ "1932-6203": {
+  "title": "PloS one",
+  "n_sampled": 97,
+  "n_dates": 97,
+  "median": 171,
+  "q1": 126.5,
+  "q3": 264.5,
+  "share_le_72": 0.041
+ },
+ "1178-2390": {
+  "title": "Journal of multidisciplinary healthcare",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 98.5,
+  "q1": 74.25,
+  "q3": 154.0,
+  "share_le_72": 0.25
+ },
+ "2095-4697": {
+  "title": "Quantitative biology (Beijing, China)",
+  "n_sampled": 20,
+  "n_dates": 20,
+  "median": 107.0,
+  "q1": 84.0,
+  "q3": 171.0,
+  "share_le_72": 0.2
+ },
+ "2773-2169": {
+  "title": "Pharmaceutical science advances",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 80.0,
+  "q1": 56.25,
+  "q3": 124.0,
+  "share_le_72": 0.5
+ },
+ "2667-3703": {
+  "title": "Engineering microbiology",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 134,
+  "q1": 33.5,
+  "q3": 171.0,
+  "share_le_72": 0.444
+ },
+ "1532-8481": {
+  "title": "Journal of professional nursing : official journal of the American Association of Colleges of Nursing",
+  "n_sampled": 14,
+  "n_dates": 14,
+  "median": 215.0,
+  "q1": 203.25,
+  "q3": 229.75,
+  "share_le_72": 0.0
+ },
+ "2574-2272": {
+  "title": "Pediatric investigation",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 171.0,
+  "q1": 131.25,
+  "q3": 216.0,
+  "share_le_72": 0.0
+ },
+ "1008-1275": {
+  "title": "Chinese journal of traumatology = Zhonghua chuang shang za zhi",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 109.0,
+  "q1": 39.5,
+  "q3": 175.75,
+  "share_le_72": 0.375
+ },
+ "1618-095X": {
+  "title": "Phytomedicine : international journal of phytotherapy and phytopharmacology",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 176,
+  "q1": 90.0,
+  "q3": 214.0,
+  "share_le_72": 0.182
+ },
+ "2996-9514": {
+  "title": "iMetaOmics",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 69,
+  "q1": 47.0,
+  "q3": 81.0,
+  "share_le_72": 0.545
+ },
+ "0929-6441": {
+  "title": "Journal of medical ultrasound",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 79.5,
+  "q1": 15.0,
+  "q3": 109.0,
+  "share_le_72": 0.5
+ },
+ "2666-3341": {
+  "title": "F&S reports",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 101.0,
+  "q1": 77.25,
+  "q3": 138.25,
+  "share_le_72": 0.0
+ },
+ "2817-1705": {
+  "title": "JMIR AI",
+  "n_sampled": 17,
+  "n_dates": 17,
+  "median": 190,
+  "q1": 124.0,
+  "q3": 231.5,
+  "share_le_72": 0.059
+ },
+ "2306-7381": {
+  "title": "Veterinary sciences",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 44.5,
+  "q1": 25.75,
+  "q3": 58.25,
+  "share_le_72": 1.0
+ },
+ "2694-5746": {
+  "title": "Stroke (Hoboken, N.J.)",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 122.0,
+  "q1": 82.0,
+  "q3": 158.75,
+  "share_le_72": 0.167
+ },
+ "0972-5229": {
+  "title": "Indian journal of critical care medicine : peer-reviewed, official publication of Indian Society of Critical Care Medicine",
+  "n_sampled": 10,
+  "n_dates": 8,
+  "median": 51.0,
+  "q1": 33.5,
+  "q3": 105.5,
+  "share_le_72": 0.75
+ },
+ "0736-4679": {
+  "title": "The Journal of emergency medicine",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 121,
+  "q1": 86.5,
+  "q3": 151.0,
+  "share_le_72": 0.111
+ },
+ "1844-3117": {
+  "title": "Journal of medicine and life",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 14,
+  "q1": 3.0,
+  "q3": 78.0,
+  "share_le_72": 0.636
+ },
+ "1614-7499": {
+  "title": "Environmental science and pollution research international",
+  "n_sampled": 25,
+  "n_dates": 25,
+  "median": 146,
+  "q1": 113.0,
+  "q3": 169.0,
+  "share_le_72": 0.04
+ },
+ "2475-0328": {
+  "title": "Annals of gastroenterological surgery",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 94,
+  "q1": 79.0,
+  "q3": 109.0,
+  "share_le_72": 0.111
+ },
+ "2752-4191": {
+  "title": "European heart journal open",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 117.5,
+  "q1": 82.75,
+  "q3": 224.0,
+  "share_le_72": 0.125
+ },
+ "1936-9018": {
+  "title": "The western journal of emergency medicine",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 154.5,
+  "q1": 131.75,
+  "q3": 177.75,
+  "share_le_72": 0.0
+ },
+ "1948-5182": {
+  "title": "World journal of hepatology",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 84,
+  "q1": 70.5,
+  "q3": 134.5,
+  "share_le_72": 0.222
+ },
+ "0972-978X": {
+  "title": "Journal of orthopaedics",
+  "n_sampled": 14,
+  "n_dates": 14,
+  "median": 31.0,
+  "q1": 12.25,
+  "q3": 73.75,
+  "share_le_72": 0.786
+ },
+ "1988-8856": {
+  "title": "Revista espanola de cirugia ortopedica y traumatologia",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 152,
+  "q1": 54.0,
+  "q3": 157.0,
+  "share_le_72": 0.333
+ },
+ "0019-5707": {
+  "title": "The Indian journal of tuberculosis",
+  "n_sampled": 16,
+  "n_dates": 16,
+  "median": 68.0,
+  "q1": 51.5,
+  "q3": 91.0,
+  "share_le_72": 0.5
+ },
+ "2228-5881": {
+  "title": "Advanced pharmaceutical bulletin",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 173.0,
+  "q1": 119.0,
+  "q3": 227.0,
+  "share_le_72": 0.0
+ },
+ "2090-5920": {
+  "title": "Journal, genetic engineering & biotechnology",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 135,
+  "q1": 101.0,
+  "q3": 208.0,
+  "share_le_72": 0.091
+ },
+ "2214-031X": {
+  "title": "Journal of orthopaedic translation",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 138.5,
+  "q1": 107.5,
+  "q3": 169.75,
+  "share_le_72": 0.1
+ },
+ "2472-1751": {
+  "title": "Network neuroscience (Cambridge, Mass.)",
+  "n_sampled": 8,
+  "n_dates": 8,
+  "median": 191.5,
+  "q1": 160.75,
+  "q3": 240.0,
+  "share_le_72": 0.0
+ },
+ "3005-1959": {
+  "title": "npj health systems",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 122,
+  "q1": 86.5,
+  "q3": 148.5,
+  "share_le_72": 0.222
+ },
+ "2757-8038": {
+  "title": "Alpha psychiatry",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 136.5,
+  "q1": 97.0,
+  "q3": 184.25,
+  "share_le_72": 0.1
+ },
+ "2076-3271": {
+  "title": "Medical sciences (Basel, Switzerland)",
+  "n_sampled": 12,
+  "n_dates": 12,
+  "median": 40.0,
+  "q1": 25.5,
+  "q3": 66.25,
+  "share_le_72": 0.917
+ },
+ "2297-7775": {
+  "title": "Frontiers in sociology",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 89,
+  "q1": 64.0,
+  "q3": 152.5,
+  "share_le_72": 0.222
+ },
+ "2398-8835": {
+  "title": "Health science reports",
+  "n_sampled": 11,
+  "n_dates": 11,
+  "median": 240,
+  "q1": 115.0,
+  "q3": 571.0,
+  "share_le_72": 0.0
+ },
+ "2589-7500": {
+  "title": "The Lancet. Digital health",
+  "n_sampled": 10,
+  "n_dates": 10,
+  "median": 253.0,
+  "q1": 55.0,
+  "q3": 373.75,
+  "share_le_72": 0.3
+ },
+ "1178-2013": {
+  "title": "International journal of nanomedicine",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 80,
+  "q1": 64.5,
+  "q3": 98.0,
+  "share_le_72": 0.444
+ },
+ "1432-2218": {
+  "title": "Surgical endoscopy",
+  "n_sampled": 9,
+  "n_dates": 9,
+  "median": 83,
+  "q1": 31.5,
+  "q3": 111.0,
+  "share_le_72": 0.333
+ }
+}

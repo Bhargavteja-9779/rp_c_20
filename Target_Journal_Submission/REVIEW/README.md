@@ -1,0 +1,8 @@
+# How these reviews were produced (read this first)
+
+The ten rounds in this folder were performed by **the same AI research agent that wrote the paper**, in separate passes with different reviewer briefs (general, novelty, statistics, ML/code-vs-paper, data, computation, writing, competing researcher, associate editor, final adversarial). They are **not** independent human or external reviews and must not be presented as such.
+
+* Each file lists findings that were actually raised, the action actually taken (with pointers to files/sections) and what remains open. A finding that could not be fixed by new evidence is marked **open / disclosed**; nothing is closed merely by rewording unless the file says the fix was wording only.
+* Several findings were first noticed while drafting or while running analyses and are credited to the round whose brief they belong to; the final pass over the finished manuscript (including the rendered PDF) added the items marked "final pass".
+* Fixes that changed the research (not only the text): the DS1-only baseline-strength study and the v2 re-run (round 1), the leave-one-record-out jackknife and the record-202 sensitivity result (round 3), the BBB composition analysis (round 5), the idle-machine efficiency re-measurement (round 6), the F1_V / F1_S decomposition and the LightGBM control experiment (round 8; deviations 11–13). All post-hoc analyses are labelled as such in the manuscript and logged in `supplementary/deviations.md`.
+* All numbers quoted in these files come from the machine-written result files (`results/`, `results/v2/`, `results/lgbm_controls/`); where a number is quoted here it can be found there.

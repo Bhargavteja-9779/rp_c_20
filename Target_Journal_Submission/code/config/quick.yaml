@@ -1,0 +1,7 @@
+# Quick mode: pipeline verification only (NOT scientific results)
+data: {external_max_sec: 150, max_train_records: 8, max_test_records: 4}
+train: {epochs: 2, workers: 2}
+seeds: {main: [11], ablation: [11]}
+bootstrap: {B: 100}
+robustness: {noise_types: [ma], snr_db: [12]}
+shift_curve: {max_shift: 12, step: 6}

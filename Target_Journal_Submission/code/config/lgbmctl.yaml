@@ -1,0 +1,2 @@
+# post-hoc controls for the classical model (LightGBM): uniform jitter, canonical alignment, direct detector-output learning (see results/deviations.md item 13)
+seeds: {main: [11, 22, 33, 44, 55], ablation: [11, 22, 33]}

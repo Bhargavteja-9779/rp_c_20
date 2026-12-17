@@ -1,0 +1,434 @@
+{
+ "CAAI Trans. Intelligence Technology": {
+  "publisher": "Wiley/IET",
+  "issn": [
+   "2468-2322"
+  ],
+  "method": "crossref",
+  "n_total": 198,
+  "n_with_dates": 183,
+  "median_days": 222,
+  "q1": 147.0,
+  "q3": 352.0,
+  "mean": 260.0,
+  "share_le_72d": 0.066,
+  "share_le_60d": 0.055
+ },
+ "Advanced Intelligent Systems": {
+  "publisher": "Wiley",
+  "issn": [
+   "2640-4567"
+  ],
+  "method": "crossref",
+  "n_total": 408,
+  "n_with_dates": 69,
+  "median_days": 164,
+  "q1": 101.5,
+  "q3": 285.5,
+  "mean": 207.2,
+  "share_le_72d": 0.101,
+  "share_le_60d": 0.087
+ },
+ "Human-centric Computing and Information Sciences": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "2192-1962"
+  ],
+  "method": "crossref",
+  "n_with_dates": 0,
+  "n_total": 0
+ },
+ "Journal of Cloud Computing": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "2192-113X"
+  ],
+  "method": "crossref",
+  "n_total": 238,
+  "n_with_dates": 234,
+  "median_days": 138.5,
+  "q1": 81.8,
+  "q3": 238.0,
+  "mean": 173.7,
+  "share_le_72d": 0.222,
+  "share_le_60d": 0.175
+ },
+ "Cybersecurity": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "2523-3246"
+  ],
+  "method": "crossref",
+  "n_total": 296,
+  "n_with_dates": 295,
+  "median_days": 120,
+  "q1": 87.0,
+  "q3": 171.0,
+  "mean": 138.4,
+  "share_le_72d": 0.159,
+  "share_le_60d": 0.085
+ },
+ "Journal of Supercomputing": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "0920-8542"
+  ],
+  "method": "crossref",
+  "n_with_dates": 0,
+  "n_total": 334
+ },
+ "Soft Computing": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "1432-7643"
+  ],
+  "method": "crossref",
+  "n_total": 436,
+  "n_with_dates": 61,
+  "median_days": 337,
+  "q1": 174.5,
+  "q3": 479.0,
+  "mean": 351.0,
+  "share_le_72d": 0.016,
+  "share_le_60d": 0.0
+ },
+ "Cluster Computing": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "1386-7857"
+  ],
+  "method": "crossref",
+  "n_total": 453,
+  "n_with_dates": 451,
+  "median_days": 182,
+  "q1": 127.0,
+  "q3": 226.0,
+  "mean": 186.6,
+  "share_le_72d": 0.033,
+  "share_le_60d": 0.018
+ },
+ "Int. J. Computational Intelligence Systems": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "1875-6883"
+  ],
+  "method": "crossref",
+  "n_total": 385,
+  "n_with_dates": 380,
+  "median_days": 126.5,
+  "q1": 86.0,
+  "q3": 178.8,
+  "mean": 144,
+  "share_le_72d": 0.158,
+  "share_le_60d": 0.082
+ },
+ "Int. J. Digital Earth": {
+  "publisher": "Taylor & Francis",
+  "issn": [
+   "1753-8947"
+  ],
+  "method": "crossref",
+  "n_total": 375,
+  "n_with_dates": 331,
+  "median_days": 174,
+  "q1": 120.0,
+  "q3": 255.0,
+  "mean": 201.8,
+  "share_le_72d": 0.091,
+  "share_le_60d": 0.06
+ },
+ "Geocarto International": {
+  "publisher": "Taylor & Francis",
+  "issn": [
+   "1010-6049"
+  ],
+  "method": "crossref",
+  "n_total": 256,
+  "n_with_dates": 207,
+  "median_days": 142,
+  "q1": 93.0,
+  "q3": 234.0,
+  "mean": 175.1,
+  "share_le_72d": 0.135,
+  "share_le_60d": 0.092
+ },
+ "Big Earth Data": {
+  "publisher": "Taylor & Francis",
+  "issn": [
+   "2096-4471"
+  ],
+  "method": "crossref",
+  "n_total": 134,
+  "n_with_dates": 115,
+  "median_days": 142,
+  "q1": 97.0,
+  "q3": 227.0,
+  "mean": 171.1,
+  "share_le_72d": 0.157,
+  "share_le_60d": 0.104
+ },
+ "Journal of Medical Internet Research": {
+  "publisher": "JMIR",
+  "issn": [
+   "1438-8871"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "4061",
+  "n_total": 400,
+  "n_with_dates": 397,
+  "median_days": 148,
+  "q1": 94.5,
+  "q3": 207.0,
+  "mean": 152.8,
+  "share_le_72d": 0.169,
+  "share_le_60d": 0.144
+ },
+ "JMIR Medical Informatics": {
+  "publisher": "JMIR",
+  "issn": [
+   "2291-9694"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "966",
+  "n_total": 400,
+  "n_with_dates": 399,
+  "median_days": 189,
+  "q1": 135.0,
+  "q3": 242.0,
+  "mean": 189.1,
+  "share_le_72d": 0.1,
+  "share_le_60d": 0.085
+ },
+ "JACS Au": {
+  "publisher": "ACS",
+  "issn": [
+   "2691-3704"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "1535",
+  "n_total": 400,
+  "n_with_dates": 399,
+  "median_days": 60,
+  "q1": 45.0,
+  "q3": 78.0,
+  "mean": 64.4,
+  "share_le_72d": 0.697,
+  "share_le_60d": 0.516
+ },
+ "J. Chem. Inf. Model.": {
+  "publisher": "ACS",
+  "issn": [
+   "1549-9596",
+   "1549-960X"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "3052",
+  "n_total": 400,
+  "n_with_dates": 397,
+  "median_days": 85,
+  "q1": 62.0,
+  "q3": 113.0,
+  "mean": 89.3,
+  "share_le_72d": 0.353,
+  "share_le_60d": 0.239
+ },
+ "Chemical Science": {
+  "publisher": "RSC",
+  "issn": [
+   "2041-6520",
+   "2041-6539"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "5916",
+  "n_total": 400,
+  "n_with_dates": 394,
+  "median_days": 72.0,
+  "q1": 51.0,
+  "q3": 100.0,
+  "mean": 80.3,
+  "share_le_72d": 0.503,
+  "share_le_60d": 0.365
+ },
+ "Materials Today Bio": {
+  "publisher": "Elsevier",
+  "issn": [
+   "2590-0064"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "2877",
+  "n_total": 400,
+  "n_with_dates": 400,
+  "median_days": 103.0,
+  "q1": 75.2,
+  "q3": 146.0,
+  "mean": 116.2,
+  "share_le_72d": 0.23,
+  "share_le_60d": 0.113
+ },
+ "Comput. Struct. Biotechnol. J.": {
+  "publisher": "Elsevier",
+  "issn": [
+   "2001-0370"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "1380",
+  "n_total": 400,
+  "n_with_dates": 400,
+  "median_days": 90.0,
+  "q1": 64.0,
+  "q3": 119.0,
+  "mean": 95.2,
+  "share_le_72d": 0.35,
+  "share_le_60d": 0.217
+ },
+ "Frontiers in Plant Science": {
+  "publisher": "Frontiers",
+  "issn": [
+   "1664-462X"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "9516",
+  "n_total": 400,
+  "n_with_dates": 400,
+  "median_days": 58.0,
+  "q1": 41.0,
+  "q3": 79.0,
+  "mean": 64.8,
+  "share_le_72d": 0.698,
+  "share_le_60d": 0.54
+ },
+ "Frontiers in Bioeng. & Biotechnol.": {
+  "publisher": "Frontiers",
+  "issn": [
+   "2296-4185"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "3662",
+  "n_total": 400,
+  "n_with_dates": 400,
+  "median_days": 63.0,
+  "q1": 43.0,
+  "q3": 90.0,
+  "mean": 69.7,
+  "share_le_72d": 0.603,
+  "share_le_60d": 0.458
+ },
+ "Frontiers in Artificial Intelligence": {
+  "publisher": "Frontiers",
+  "issn": [
+   "2624-8212"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "2010",
+  "n_total": 400,
+  "n_with_dates": 400,
+  "median_days": 77.0,
+  "q1": 57.0,
+  "q3": 106.0,
+  "mean": 87.5,
+  "share_le_72d": 0.458,
+  "share_le_60d": 0.282
+ },
+ "Frontiers in Pharmacology": {
+  "publisher": "Frontiers",
+  "issn": [
+   "1663-9812"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "11164",
+  "n_total": 400,
+  "n_with_dates": 400,
+  "median_days": 63.0,
+  "q1": 46.0,
+  "q3": 93.0,
+  "mean": 72.8,
+  "share_le_72d": 0.588,
+  "share_le_60d": 0.485
+ },
+ "Frontiers in Public Health": {
+  "publisher": "Frontiers",
+  "issn": [
+   "2296-2565"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "16552",
+  "n_total": 400,
+  "n_with_dates": 400,
+  "median_days": 70.5,
+  "q1": 49.0,
+  "q3": 99.8,
+  "mean": 78.4,
+  "share_le_72d": 0.525,
+  "share_le_60d": 0.398
+ },
+ "Photoacoustics": {
+  "publisher": "Elsevier",
+  "issn": [
+   "2213-5979"
+  ],
+  "method": "pubmed",
+  "pubmed_total": "311",
+  "n_total": 311,
+  "n_with_dates": 305,
+  "median_days": 79,
+  "q1": 52.0,
+  "q3": 119.5,
+  "mean": 94.0,
+  "share_le_72d": 0.443,
+  "share_le_60d": 0.328
+ },
+ "Scientific Data": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "2052-4463"
+  ],
+  "method": "crossref",
+  "n_total": 484,
+  "n_with_dates": 476,
+  "median_days": 170.0,
+  "q1": 125.0,
+  "q3": 224.0,
+  "mean": 183.3,
+  "share_le_72d": 0.063,
+  "share_le_60d": 0.04
+ },
+ "Communications Medicine": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "2730-664X"
+  ],
+  "method": "crossref",
+  "n_total": 420,
+  "n_with_dates": 409,
+  "median_days": 292,
+  "q1": 215.0,
+  "q3": 399.0,
+  "mean": 315.4,
+  "share_le_72d": 0.005,
+  "share_le_60d": 0.005
+ },
+ "Journal of Healthcare Informatics Research": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "2509-4971"
+  ],
+  "method": "crossref",
+  "n_total": 71,
+  "n_with_dates": 70,
+  "median_days": 180.5,
+  "q1": 127.8,
+  "q3": 256.0,
+  "mean": 196.2,
+  "share_le_72d": 0.086,
+  "share_le_60d": 0.071
+ },
+ "Environ. Sci. Pollut. Res.": {
+  "publisher": "Springer Nature",
+  "issn": [
+   "0944-1344"
+  ],
+  "method": "crossref",
+  "n_with_dates": 0,
+  "n_total": 0
+ }
+}

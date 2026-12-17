@@ -1,0 +1,14 @@
+20:24:48 mode=lgbmctl stages=['train', 'analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+20:24:50 train/eval: 9 tasks, 4 workers
+20:27:11 [1/9] lgbm_CA_s11: done (139s; elapsed 2.3 min)
+20:28:56 [2/9] lgbm_U_s11: done (244s; elapsed 4.1 min)
+20:29:00 [3/9] lgbm_U_s33: done (248s; elapsed 4.2 min)
+20:29:52 [4/9] lgbm_CA_s22: done (161s; elapsed 5.0 min)
+20:30:00 [5/9] lgbm_U_s22: done (308s; elapsed 5.2 min)
+20:31:27 [6/9] lgbm_CA_s33: done (151s; elapsed 6.6 min)
+20:34:30 [7/9] lgbm_DIL_s11: done (330s; elapsed 9.7 min)
+20:34:37 [8/9] lgbm_DIL_s22: done (286s; elapsed 9.8 min)
+20:34:58 [9/9] lgbm_DIL_s33: done (298s; elapsed 10.1 min)
+20:35:00 finished in 10.2 min
+20:38:22 mode=lgbmctl stages=['analysis'] hardware={"platform": "Linux-6.18.44-fc-v2771-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+20:38:23 finished in 0.0 min

@@ -1,0 +1,520 @@
+{
+ "interpatient_dl": {
+  "count": "20",
+  "papers": [
+   {
+    "pmid": "30235153",
+    "title": "Towards End-to-End ECG Classification With Raw Signal Extraction and Deep Neural Networks.",
+    "year": "2019",
+    "journal": "IEEE journal of biomedical and health informatics",
+    "doi": "10.1109/JBHI.2018.2871510",
+    "authors": [
+     "Xu SS",
+     "Mak MW",
+     "Cheung CC"
+    ],
+    "abstract": "This paper proposes deep learning methods with signal alignment that facilitate the end-to-end classification of raw electrocardiogram (ECG) signals into heartbeat types, i.e., normal beat or different types of arrhythmias. Time-domain sample points are extracted from raw ECG signals, and consecutive vectors are extracted from a sliding time-window covering these sample points. Each of these vectors comprises the consecutive sample points of a complete heartbeat cycle, which includes not only the QRS complex but also the P and T waves. Unlike existing heartbeat classification methods in which medical doctors extract handcrafted features from raw ECG signals, the proposed end-to-end method leverages a deep neural network for both feature extraction and classification based on aligned heartbeats. This strategy not only obviates the need to handcraft the features but also produces optimized ECG representation for heartbeat classification. Evaluations on the MIT-BIH arrhythmia database show that at the same specificity, the proposed patient-independent classifier can detect supraventricular- and ventricular-ectopic beats at a sensitivity that is at least 10% higher than current state-of-the-art methods. More importantly, there is a wide range of operating points in which both the sensitivity and specificity of the proposed classifier are higher than those achieved by state-of-the-art classifiers. The proposed classifier can also perform comparable to patient-specific classifiers, but at the same time enjoys the advantage of patient independence."
+   },
+   {
+    "pmid": "33082716",
+    "title": "Inter- and intra-patient ECG heartbeat classification for arrhythmia detection: A sequence to sequence deep learning approach.",
+    "year": "2019",
+    "journal": "Proceedings of the ... IEEE International Conference on Acoustics, Speech, and Signal Processing. ICASSP (Conference)",
+    "doi": "10.1109/icassp.2019.8683140",
+    "authors": [
+     "Mousavi S",
+     "Afghah F"
+    ],
+    "abstract": "Electrocardiogram (ECG) signal is a common and powerful tool to study heart function and diagnose several abnormal arrhythmias. While there have been remarkable improvements in cardiac arrhythmia classification methods, they still cannot offer acceptable performance in detecting different heart conditions, especially when dealing with imbalanced datasets. In this paper, we propose a solution to address this limitation of current classification approaches by developing an automatic heartbeat classification method using deep convolutional neural networks and sequence to sequence models. We evaluated the proposed method on the MIT-BIH arrhythmia database, considering the intra-patient and inter-patient paradigms, and the AAMI EC57 standard. The evaluation results for both paradigms show that our method achieves the best performance in the literature (a positive predictive value of 96.46% and sensitivity of 100% for the category S, and a positive predictive value of 98.68% and sensitivity of 97.40% for the category F for the intra-patient scheme; a positive predictive value of 92.57% and sensitivity of 88.94% for the category S, and a positive predictive value of 99.50% and sensitivity of 99.94% for the category V for the inter-patient scheme.)."
+   },
+   {
+    "pmid": "35213844",
+    "title": "Inter-patient arrhythmia identification method with RR-intervals and convolutional neural networks.",
+    "year": "2022",
+    "journal": "Physiological measurement",
+    "doi": "10.1088/1361-6579/ac58de",
+    "authors": [
+     "Zhu W",
+     "Ma G",
+     "Zheng L"
+    ],
+    "abstract": "Objective. The arrhythmia identification method based on the U-net has the potential for fast application. The RR-intervals have been proven to improve the performance of single-heartbeat identification methods. However, because both the heartbeats number and location in the input of the U-net are unfixed, the approach based on the U-net cannot use RR-intervals directly. To solve this problem, we proposed a novel method. The proposed method also can identify heartbeats of four classes, including non-ectopic (N), supraventricular ectopic beat (SVEB), ventricular ectopic beat (VEB), and fusion beat (F).Approach. Our method consists of the pre-processing and the two-stage identification framework. In the pre-processing part, we filtered input signals with a band-pass filter and created the auxiliary waveforms by RR-intervals. In the first stage of the framework, we designed a network to handle input signals and auxiliary waveforms. We proposed a masking operation to separate the input signal into two signals according to the result of the network. The first signal contains heartbeats of SVEB and VEB. The second signal includes heartbeats of N and F. The second stage consists of two networks and can further identify the heartbeats of SVEB, VEB, N, and F from these two signals.Main result. We validated our method on the MIT-BIH arrhythmia database with the inter-patient model. For classes N, SVEB, VEB, and F, our approach achieved F1 scores of 98.26, 68.61, 95.99, and 47.75, respectively.Significance. Our method not only can effectively utilize RR intervals but also can identify multiple arrhythmias."
+   },
+   {
+    "pmid": "33816974",
+    "title": "A hybrid method for heartbeat classification via convolutional neural networks, multilayer perceptrons and focal loss.",
+    "year": "2020",
+    "journal": "PeerJ. Computer science",
+    "doi": "10.7717/peerj-cs.324",
+    "authors": [
+     "Wang T",
+     "Lu C",
+     "Yang M"
+    ],
+    "abstract": "Heart arrhythmia, as one of the most important cardiovascular diseases (CVDs), has gained wide attention in the past two decades. The article proposes a hybrid method for heartbeat classification via convolutional neural networks, multilayer perceptrons and focal loss. In the method, a convolution neural network is used to extract the morphological features. The reason behind this is that the morphological characteristics of patients have inter-patient variations, which makes it difficult to accurately describe using traditional hand-craft ways. Then the extracted morphological features are combined with the RR intervals features and input into the multilayer perceptron for heartbeat classification. The RR intervals features contain the dynamic information of the heartbeat. Furthermore, considering that the heartbeat classes are imbalanced and would lead to the poor performance of minority classes, a focal loss is introduced to resolve the problem in the article. Tested using the MIT-BIH arrhythmia database, our method achieves an overall positive predictive value of 64.68%, sensitivity of 68.55%, f1-score of 66.09%, and accuracy of 96.27%. Compared with existing works, our method significantly improves the performance of heartbeat classification. Our method is simple yet effective, which is potentially used for personal automatic heartbeat classification in remote medical monitoring. The source code is provided on https://github.com/JackAndCole/Deep-Neural-Network-For-Heartbeat-Classification."
+   },
+   {
+    "pmid": "34194685",
+    "title": "Interpatient ECG Heartbeat Classification with an Adversarial Convolutional Neural Network.",
+    "year": "2021",
+    "journal": "Journal of healthcare engineering",
+    "doi": "10.1155/2021/9946596",
+    "authors": [
+     "Zhang J",
+     "Liu A",
+     "Liang D"
+    ],
+    "abstract": "Discovering shared, invariant feature representations across subjects in electrocardiogram (ECG) classification tasks is crucial for improving the generalization of models to unknown patients. Although deep neural networks have recently been emerging in extracting generalizable ECG features, they usually rely on labeled samples from a large number of subjects to guarantee generalization. Extracting invariant representations to intersubject variabilities from a small number of subjects is still a challenge today due to individual physical differences. To address this problem, we propose an adversarial deep neural network framework for interpatient heartbeat classification by integrating adversarial learning into a convolutional neural network to learn subject-invariant, class-discriminative features. The proposed method was evaluated on the MIT-BIH arrhythmia database which is a publicly available ECG dataset collected from 47 patients. Compared with the state-of-the-art methods, the proposed method achieves the highest performance for detecting supraventricular ectopic beats (SVEBs), which are very challenging to identify, and also gains comparable performance on the detection of ventricular ectopic beats (VEBs). The sensitivities of SVEBs and VEBs are 78.8% and 92.5%, respectively. The precisions of SVEBs and VEBs are 90.8% and 94.3%, respectively. With high performance in the detection of pathological classes (i.e., SVEBs and VEBs), this work provides a promising method for ECG classification tasks when the number of patients is limited."
+   },
+   {
+    "pmid": "33017989",
+    "title": "Unsupervised Domain Adaptation for ECG Arrhythmia Classification.",
+    "year": "2020",
+    "journal": "Annual International Conference of the IEEE Engineering in Medicine and Biology Society. IEEE Engineering in Medicine and Biology Society. Annual International Conference",
+    "doi": "10.1109/EMBC44109.2020.9175928",
+    "authors": [
+     "Chen M",
+     "Wang G",
+     "Ding Z"
+    ],
+    "abstract": "Electrocardiograph (ECG) is one of the most critical physiological signals for arrhythmia diagnosis in clinical practice. In recent years, various algorithms based on deep learning have been proposed to solve the heartbeat classification problem and achieved saturated accuracy in intrapatient paradigm, but encountered performance degradation in inter-patient paradigm due to the drastic variation of ECG signals among different individuals. In this paper, we propose a novel unsupervised domain adaptation scheme to address this problem. Specifically, we first propose a robust baseline model called Multi-path Atrous Convolutional Network (MACN) to tackle ECG heartbeat classification. Further, we introduce Cluster-aligning loss and Cluster-separating loss to align the distributions of training and test data and increase the discriminability, respectively. The proposed method requires no expert annotations but a short period of unlabelled data in new records. Experimental results on the MIT-BIH database demonstrate that our scheme effectively intensifies the baseline model and achieves competitive performance with other state-of-the-arts."
+   },
+   {
+    "pmid": "39160018",
+    "title": "A novel diagnosis method combined dual-channel SE-ResNet with expert features for inter-patient heartbeat classification.",
+    "year": "2024",
+    "journal": "Medical engineering & physics",
+    "doi": "10.1016/j.medengphy.2024.104209",
+    "authors": [
+     "Liu J",
+     "Liu Y",
+     "Jin Y"
+    ],
+    "abstract": "As the number of patients with cardiovascular diseases (CVDs) increases annually, a reliable and automated system for detecting electrocardiogram (ECG) abnormalities is becoming increasingly essential. Scholars have developed numerous methods of arrhythmia classification using machine learning or deep learning. However, the issue of low classification rates of individual classes in inter-patient heartbeat classification remains a challenge. This study proposes a method for inter-patient heartbeat classification by fusing dual-channel squeeze-and-excitation residual neural networks (SE-ResNet) and expert features. In the preprocessing stage, ECG heartbeats extracted from both leads of ECG signals are filtered and normalized. Additionally, nine features representing waveform morphology and heartbeat contextual information are selected to be fused with the deep neural networks. Using different filter and kernel sizes for each block, the SE-residual block-based model can effectively learn long-term features between heartbeats. The divided ECG heartbeats and extracted features are then input to the improved SE-ResNet for training and testing according to the inter-patient scheme. The focal loss is utilized to handle the heartbeat of the imbalance category. The proposed arrhythmia classification method is evaluated on three open-source databases, and it achieved an overall F1-score of 83.39 % in the MIT-BIH database. This system can be applied in the scenario of daily monitoring of ECG and plays a significant role in diagnosing arrhythmias."
+   },
+   {
+    "pmid": "32388066",
+    "title": "Multi-information fusion neural networks for arrhythmia automatic detection.",
+    "year": "2020",
+    "journal": "Computer methods and programs in biomedicine",
+    "doi": "10.1016/j.cmpb.2020.105479",
+    "authors": [
+     "Chen A",
+     "Wang F",
+     "Liu W"
+    ],
+    "abstract": ". The electrocardiograms (ECGs) are widely used to diagnose a variety of arrhythmias. Generally, the abnormalities of ECG signals mainly consist of ill-shaped ECG beat morphologies and irregular intervals. The ill-shaped ECG beat morphologies represent morphological information, while the irregular intervals denote the temporal information of ECG signals. But it is difficult to utilize morphological information and temporal information simultaneously when dealing with single ECG heartbeats, because RR interval is not contained in a single short heartbeat. Therefore, to handle this problems, a novel Multi-information Fusion Convolutional Bidirectional Recurrent Neural Network (MF-CBRNN) is proposed for arrhythmia automatic detection. . The MF-CBRNN is designed with two parallel hybrid branches that can simultaneously focus on the beat-based information in the ECG beats and the segment-based information in the adjacent segments of the beats. A single ECG beat provides the morphological information. At the same time, the adjacent segment of the ECG beat enriches the temporal information, so the two branches are designed to exploit the multiple information contained in ECGs. Furthermore, a combination of convolutional neural networks (CNNs) and a bidirectional long short memory (BLSTM) in each branch is utilized to capture the information from the two inputs. And all the features extracted from the two branches are fused for information aggregation. . To evaluate the performance of the proposed model, the ECG signals from MIT-BIH databases are used for intra-patient and inter-patient paradigms. The proposed model yields an accuracy of 99.56% and an F1-score of 96.40% under the intra-patient paradigm. And it obtains an overall accuracy of 96.77% and F1-score of 77.83% under the inter-patient paradigm. . Compared with other studies on arrhythmia detection, our method achieves a state-of-the-art performance. It indicates that the proposed model is a promising arrhythmia detection algorithm for computer-aided diagnostic systems."
+   }
+  ]
+ },
+ "cross_db": {
+  "count": "17",
+  "papers": [
+   {
+    "pmid": "35448245",
+    "title": "Robust PVC Identification by Fusing Expert System and Deep Learning.",
+    "year": "2022",
+    "journal": "Biosensors",
+    "doi": "10.3390/bios12040185",
+    "authors": [
+     "Cai Z",
+     "Wang T",
+     "Shen Y"
+    ],
+    "abstract": "Premature ventricular contraction (PVC) is one of the common ventricular arrhythmias, which may cause stroke or sudden cardiac death. Automatic long-term electrocardiogram (ECG) analysis algorithms could provide diagnosis suggestion and even early warning for physicians. However, they are mutually exclusive in terms of robustness, generalization and low complexity. In this study, a novel PVC recognition algorithm that combines deep learning-based heartbeat template clusterer and expert system-based heartbeat classifier is proposed. A long short-term memory-based auto-encoder (LSTM-AE) network was used to extract features from ECG heartbeats for K-means clustering. Thus, the templates were constructed and determined based on clustering results. Finally, the PVC heartbeats were recognized based on a combination of multiple rules, including template matching and rhythm characteristics. Three quantitative parameters, sensitivity (Se), positive predictive value (P+) and accuracy (ACC), were used to evaluate the performances of the proposed method on the MIT-BIH Arrhythmia database and the St. Petersburg Institute of Cardiological Technics database. Se on the two test databases was 87.51% and 87.92%, respectively; P+ was 92.47% and 93.18%, respectively; and ACC was 98.63% and 97.89%, respectively. The PVC scores on the third China Physiological Signal Challenge 2020 training set and hidden test set were 36,256 and 46,706, respectively, which could rank first in the open-source codes. The results showed that the combination strategy of expert system and deep learning can provide new insights for robust and generalized PVC identification from long-term single-lead ECG recordings."
+   },
+   {
+    "pmid": "31416542",
+    "title": "A cascaded classifier for multi-lead ECG based on feature fusion.",
+    "year": "2019",
+    "journal": "Computer methods and programs in biomedicine",
+    "doi": "10.1016/j.cmpb.2019.06.021",
+    "authors": [
+     "Chen G",
+     "Hong Z",
+     "Guo Y"
+    ],
+    "abstract": "Electrocardiogram (ECG) is an important diagnostic tool for the diagnosis of heart disorders. Useful features and well-designed classification method are crucial for automatic diagnosis. However, most of the contributions were in single lead or two-lead ECG signal and only features from single lead were used to classify the ECG beats. In this paper, a cascaded classification system is proposed to extract features and classify heartbeats in order to improve the performance of ECG beat classification via multi-lead ECG. In contrast with most of the literatures, ten signal features were chosen and run on each of the 12 leads separately. Based on these features, we developed a novel feature fusion method combining information from all available leads, and then implemented a cascaded classifier utilizing random forest (RF) and multilayer perceptron (MLP). Besides, in order to reduce the feature space dimension, principal component analysis (PCA) was applied in the method. Four open source databases including MIT-BIH Arrythmia Database, QT Database, MIT-BIH Supraventricular Arrhythmia Database and St. Petersburg Institute of Cardiological Technics 12-lead Arrhythmia Database (INCART Database) were used in this work. These four databases are different in classes of beats, volume of dataset, number of individual volunteers. Except INCART database, in which the recording format is 12-lead, the other three databases consist of 2-lead recordings. Above all, they all have annotations for every single beat including the type of each beat. Extensive experimental results shown that the average accuracy achieved 99.3%, 99.8%, 97.6% and 99.6% on four databases respectively. Compared with most state-of-the-art methods, our work has better performance and strong generalization capability."
+   },
+   {
+    "pmid": "30427899",
+    "title": "A pyramid-like model for heartbeat classification from ECG recordings.",
+    "year": "2018",
+    "journal": "PloS one",
+    "doi": "10.1371/journal.pone.0206593",
+    "authors": [
+     "He J",
+     "Sun L",
+     "Rong J"
+    ],
+    "abstract": "Heartbeat classification is an important step in the early-stage detection of cardiac arrhythmia, which has been identified as a type of cardiovascular diseases (CVDs) affecting millions of people around the world. The current progress on heartbeat classification from ECG recordings is facing a challenge to achieve high classification sensitivity on disease heartbeats with a satisfied overall accuracy. Most of the work take individual heartbeats as independent data samples in processing. Furthermore, the use of a static feature set for classification of all types of heartbeats often causes distractions when identifying supraventricular (S) ectopic beats. In this work, a pyramid-like model is proposed to improve the performance of heartbeat classification. The model distinguishes the classification of normal and S beats and takes advantage of the neighbor-related information to assist identification of S bests. The proposed model was evaluated on the benchmark MIT-BIH-AR database and the St. Petersburg Institute of Cardiological Technics(INCART) database for generalization performance measurement. The results reported prove that the proposed pyramid-like model exhibits higher performance than the state-of-the-art rivals in the identification of disease heartbeats as well as maintains a reasonable overall classification accuracy."
+   },
+   {
+    "pmid": "22531814",
+    "title": "Cross-database evaluation of a multilead heartbeat classifier.",
+    "year": "2012",
+    "journal": "IEEE transactions on information technology in biomedicine : a publication of the IEEE Engineering in Medicine and Biology Society",
+    "doi": "10.1109/TITB.2012.2193408",
+    "authors": [
+     "Llamedo M",
+     "Khawaja A",
+     "Mart\u00ednez JP"
+    ],
+    "abstract": "In this paper, we studied the improvement in heartbeat classification achieved by including information from multilead ECG recordings in a previously developed and validated classification model. This model includes features from the RR interval series and morphology descriptors for each lead calculated from the wavelet transform. The experiments were carried out in the INCART database, available in Physionet, and the generalization was corroborated in private and public databases. In all databases, the AAMI recommendations for class labeling and results presentation were followed. Different strategies to integrate the additional information available in the 12-leads were studied. The best performing strategy consisted in performing principal component analysis to the wavelet transform of the available ECG leads. The performance indices obtained for normal beats were sensitivity (S) 98%, positive predictive value (P(+)) 93%; for supraventricular beats, (S) 86%, (P(+)) 91%; and for ventricular beats (S) 90%, (P(+)) 90%. The generalization capability of the chosen strategy was confirmed by applying the classifier to other databases with different number of leads with comparable results. In conclusion, the performance of the reference two-lead classifier was improved by taking into account additional information from the 12-leads."
+   },
+   {
+    "pmid": "39999066",
+    "title": "Trustworthy diagnosis of Electrocardiography signals based on out-of-distribution detection.",
+    "year": "2025",
+    "journal": "PloS one",
+    "doi": "10.1371/journal.pone.0317900",
+    "authors": [
+     "Yu B",
+     "Liu Y",
+     "Wu X"
+    ],
+    "abstract": "Cardiovascular disease is one of the most dangerous conditions, posing a significant threat to daily health. Electrocardiography (ECG) is crucial for heart health monitoring. It plays a pivotal role in early heart disease detection, heart function assessment, and guiding treatments. Thus, refining ECG diagnostic methods is vital for timely and accurate heart disease diagnosis. Recently, deep learning has significantly advanced in ECG signal classification and recognition. However, these methods struggle with new or Out-of-Distribution (OOD) heart diseases. The deep learning model performs well on existing heart diseases but falters on unknown types, which leads to less reliable diagnoses. To address this challenge, we propose a novel trustworthy diagnosis method for ECG signals based on OOD detection. The proposed model integrates Convolutional Neural Networks (CNN) and Attention mechanisms to enhance feature extraction. Meanwhile, Energy and ReAct techniques are used to recognize OOD heart diseases and its generalization capacity for trustworthy diagnosis. Empirical validation using both the MIT-BIH Arrhythmia Database and the INCART 12-lead Arrhythmia Database demonstrated our method's high sensitivity and specificity in diagnosing both known and out-of-distribution (OOD) heart diseases, thus verifying the model's diagnostic trustworthiness. The results not only validate the effectiveness of our approach but also highlight its potential application value in cardiac health diagnostics."
+   },
+   {
+    "pmid": "41423667",
+    "title": "Research on cross-dataset cardiac signal domain generalization and feature interpretability.",
+    "year": "2025",
+    "journal": "Scientific reports",
+    "doi": "10.1038/s41598-025-33057-9",
+    "authors": [
+     "Li R",
+     "Aierken Y",
+     "Xu Y"
+    ],
+    "abstract": "Cross-dataset modeling of electrocardiogram signals faces the dual challenges of domain shift and insufficient interpretability in clinical applications. To address these issues, this study proposes a Transformer-based cross-domain ECG modeling framework that incorporates a Domain-invariant Feature Enhancement Module and an Interpretability-driven Attention Constraint Mechanism, aiming to simultaneously improve cross-domain generalization and clinical interpretability. Experiments on four authoritative arrhythmia databases (MIT-BIH Supraventricular, MIT-BIH Arrhythmia, INCART, and SCD-Holter) demonstrate that the proposed method achieves the best performance across all target domains, with accuracy on the MIT-BIH Arrhythmia dataset reaching 0.768 (an improvement of 8.4% over the baseline Transformer) and F1-score on the INCART dataset attaining 0.898 (a gain of 4.7% compared with the second-best method). In addition, ablation studies verify the complementary contributions of DFEM and IACM, while feature importance analysis and t-SNE visualization further confirm that the model consistently attends to clinically relevant features. These results indicate that the proposed framework can effectively mitigate domain shift without relying on target-domain samples, while enhancing interpretability alongside discriminative performance."
+   },
+   {
+    "pmid": "36611379",
+    "title": "An Automatic Premature Ventricular Contraction Recognition System Based on Imbalanced Dataset and Pre-Trained Residual Network Using Transfer Learning on ECG Signal.",
+    "year": "2022",
+    "journal": "Diagnostics (Basel, Switzerland)",
+    "doi": "10.3390/diagnostics13010087",
+    "authors": [
+     "Ullah H",
+     "Heyat MBB",
+     "Akhtar F"
+    ],
+    "abstract": "The development of automatic monitoring and diagnosis systems for cardiac patients over the internet has been facilitated by recent advancements in wearable sensor devices from electrocardiographs (ECGs), which need the use of patient-specific approaches. Premature ventricular contraction (PVC) is a common chronic cardiovascular disease that can cause conditions that are potentially fatal. Therefore, for the diagnosis of likely heart failure, precise PVC detection from ECGs is crucial. In the clinical settings, cardiologists typically employ long-term ECGs as a tool to identify PVCs, where a cardiologist must put in a lot of time and effort to appropriately assess the long-term ECGs which is time consuming and cumbersome. By addressing these issues, we have investigated a deep learning method with a pre-trained deep residual network, ResNet-18, to identify PVCs automatically using transfer learning mechanism. Herein, features are extracted by the inner layers of the network automatically compared to hand-crafted feature extraction methods. Transfer learning mechanism handles the difficulties of required large volume of training data for a deep model. The pre-trained model is evaluated on the Massachusetts Institute of Technology-Beth Israel Hospital (MIT-BIH) Arrhythmia and Institute of Cardiological Technics (INCART) datasets. First, we used the Pan-Tompkins algorithm to segment 44,103 normal and 6423 PVC beats, as well as 106,239 normal and 9987 PVC beats from the MIT-BIH Arrhythmia and IN-CART datasets, respectively. The pre-trained model employed the segmented beats as input after being converted into 2D (two-dimensional) images. The method is optimized with the using of weighted random samples, on-the-fly augmentation, Adam optimizer, and call back feature. The results from the proposed method demonstrate the satisfactory findings without the using of any complex pre-processing and feature extraction technique as well as design complexity of model. Using LOSOCV (leave one subject out cross-validation), the received accuracies on MIT-BIH and INCART are 99.93% and 99.77%, respectively, suppressing the state-of-the-art methods for PVC recognition on unseen data. This demonstrates the efficacy and generalizability of the proposed method on the imbalanced datasets. Due to the absence of device-specific (patient-specific) information at the evaluating stage on the target datasets in this study, the method might be used as a general approach to handle the situations in which ECG signals are obtained from different patients utilizing a variety of smart sensor devices."
+   },
+   {
+    "pmid": "20729162",
+    "title": "Heartbeat classification using feature selection driven by database generalization criteria.",
+    "year": "2011",
+    "journal": "IEEE transactions on bio-medical engineering",
+    "doi": "10.1109/TBME.2010.2068048",
+    "authors": [
+     "Llamedo M",
+     "Martinez JP"
+    ],
+    "abstract": "In this paper, we studied and validated a simple heartbeat classifier based on ECG feature models selected with the focus on an improved generalization capability. We considered features from the RR series, as well as features computed from the ECG samples and different scales of the wavelet transform, at both available leads. The classification performance and generalization were studied using publicly available databases: the MIT-BIH Arrhythmia, the MIT-BIH Supraventricular Arrhythmia, and the St. Petersburg Institute of Cardiological Technics (INCART) databases. The Association for the Advancement of Medical Instrumentation recommendations for class labeling and results presentation were followed. A floating feature selection algorithm was used to obtain the best performing and generalizing models in the training and validation sets for different search configurations. The best model found comprehends eight features, was trained in a partition of the MIT-BIH Arrhythmia, and was evaluated in a completely disjoint partition of the same database. The results obtained were: global accuracy of 93%; for normal beats, sensitivity (S) 95%, positive predictive value (P(+)) 98%; for supraventricular beats, S 77%, P(+) 39%; and for ventricular beats S 81%, P(+) 87%. In order to test the generalization capability, performance was also evaluated in the INCART, with results comparable to those obtained in the test set. This classifier model has fewer features and performs better than other state-of-the-art methods with results suggesting better generalization capability."
+   }
+  ]
+ },
+ "qrs_det_bench": {
+  "count": "26",
+  "papers": [
+   {
+    "pmid": "29061181",
+    "title": "Paroxysmal atrial fibrillation recognition based on multi-scale wavelet \u03b1-entropy.",
+    "year": "2017",
+    "journal": "Biomedical engineering online",
+    "doi": "10.1186/s12938-017-0406-z",
+    "authors": [
+     "Xin Y",
+     "Zhao Y"
+    ],
+    "abstract": "This study proposed an effective method based on the wavelet multi-scale \u03b1-entropy features of heart rate variability (HRV) for the recognition of paroxysmal atrial fibrillation (PAF). This new algorithm combines wavelet decomposition and non-linear analysis methods. The PAF signal, the signal distant from PAF, and the normal sinus signals can be identified and distinguished by extracting the characteristic parameters from HRV signals and analyzing their quantification indexes. The original ECG signals for QRS detection and HRV signal extraction are first processed. The features from the HRV signals are extracted as feature vectors using the wavelet multi-scale entropy. A support vector machine-based classifier is used for PAF prediction. The performance of the proposed method in predicting PAF episodes is evaluated with 100 signals from the MIT-BIT PAF prediction database. With regard to the dynamics and uncertainty of PAF signals, our proposed method obtains the values of 92.18, 94.88, and 89.48% for the evaluation criteria of correct rate, sensitivity, and specificity, respectively. Our proposed method presents better results than the existing studies based on time domain, frequency domain, and non-linear methods. Thus, our method shows considerable potential for clinical monitoring and treatment."
+   },
+   {
+    "pmid": "31661497",
+    "title": "Robust, real-time generic detector based on a multi-feature probabilistic method.",
+    "year": "2019",
+    "journal": "PloS one",
+    "doi": "10.1371/journal.pone.0223785",
+    "authors": [
+     "Doyen M",
+     "Ge D",
+     "Beuch\u00e9e A"
+    ],
+    "abstract": "Robust, real-time event detection from physiological signals acquired during long-term ambulatory monitoring still represents a major challenge for highly-artifacted signals. In this paper, we propose an original and generic multi-feature probabilistic detector (MFPD) and apply it to real-time QRS complex detection under noisy conditions. The MFPD method calculates a binary Bayesian probability for each derived feature and makes a centralized fusion, using the Kullback-Leibler divergence. The method is evaluated on two ECG databases: 1) the MIT-BIH arrhythmia database from Physionet containing clean ECG signals, 2) a benchmark noisy database created by adding noise recordings of the MIT-BIH noise stress test database, also from Physionet, to the MIT-BIH arrhythmia database. Results are compared with a well-known wavelet-based detector, and two recently published detectors: one based on spatiotemporal characteristic of the QRS complex and the second, as the MFDP, based on feature calculations from the University of New South Wales detector (UNSW). For both benchmark Physionet databases, the proposed MFPD method achieves the lowest standard deviation in sensitivity and positive predictivity (+P) despite its online algorithm architecture. While the statistics are comparable for low-to mildly artifactual ECG signals, the MFPD outperforms reference methods for artifacted ECG with low SNR levels reaching 87.48 \u00b1 14.21% in sensitivity and 89.39 \u00b1 14.67% in +P as compared to 88.30 \u00b1 17.66% and 86.06 \u00b1 19.67% respectively from UNSW, the best performing reference method. With demonstrations on the extensively studied QRS detection problem, we consider that the proposed generic structure of the multi-feature probabilistic detector should offer promising perspectives for long-term monitoring applications for highly-artifacted signals."
+   },
+   {
+    "pmid": "25685438",
+    "title": "QRS detection using K-Nearest Neighbor algorithm (KNN) and evaluation on standard ECG databases.",
+    "year": "2013",
+    "journal": "Journal of advanced research",
+    "doi": "10.1016/j.jare.2012.05.007",
+    "authors": [
+     "Saini I",
+     "Singh D",
+     "Khosla A"
+    ],
+    "abstract": "The performance of computer aided ECG analysis depends on the precise and accurate delineation of QRS-complexes. This paper presents an application of K-Nearest Neighbor (KNN) algorithm as a classifier for detection of QRS-complex in ECG. The proposed algorithm is evaluated on two manually annotated standard databases such as CSE and MIT-BIH Arrhythmia database. In this work, a digital band-pass filter is used to reduce false detection caused by interference present in ECG signal and further gradient of the signal is used as a feature for QRS-detection. In addition the accuracy of KNN based classifier is largely dependent on the value of K and type of distance metric. The value of K\u00a0=\u00a03 and Euclidean distance metric has been proposed for the KNN classifier, using fivefold cross-validation. The detection rates of 99.89% and 99.81% are achieved for CSE and MIT-BIH databases respectively. The QRS detector obtained a sensitivity Se\u00a0=\u00a099.86% and specificity Sp\u00a0=\u00a099.86% for CSE database, and Se\u00a0=\u00a099.81% and Sp\u00a0=\u00a099.86% for MIT-BIH Arrhythmia database. A comparison is also made between proposed algorithm and other published work using CSE and MIT-BIH Arrhythmia databases. These results clearly establishes KNN algorithm for reliable and accurate QRS-detection."
+   },
+   {
+    "pmid": "38239883",
+    "title": "Representative QRS loop of the VCG record evaluation.",
+    "year": "2023",
+    "journal": "Frontiers in physiology",
+    "doi": "10.3389/fphys.2023.1260074",
+    "authors": [
+     "Kijonka J",
+     "Vavra P",
+     "Penhaker M"
+    ],
+    "abstract": "Introduction: This study proposes an algorithm for preprocessing VCG records to obtain a representative QRS loop. Methods: The proposed algorithm uses the following methods: Digital filtering to remove noise from the signal, wavelet-based detection of ECG fiducial points and isoelectric PQ intervals, spatial alignment of QRS loops, QRS time synchronization using root mean square error minimization and ectopic QRS elimination. The representative QRS loop is calculated as the average of all QRS loops in the VCG record. The algorithm is evaluated on 161 VCG records from a database of 58 healthy control subjects, 69 patients with myocardial infarction, and 34 patients with bundle branch block. The morphologic intra-individual beat-to-beat variability rate is calculated for each VCG record. Results and Discussion: The maximum relative deviation is 12.2% for healthy control subjects, 19.3% for patients with myocardial infarction, and 17.2% for patients with bundle branch block. The performance of the algorithm is assessed by measuring the morphologic variability before and after QRS time synchronization and ectopic QRS elimination. The variability is reduced by a factor of 0.36 for healthy control subjects, 0.38 for patients with myocardial infarction, and 0.41 for patients with bundle branch block. The proposed algorithm can be used to generate a representative QRS loop for each VCG record. This representative QRS loop can be used to visualize, compare, and further process VCG records for automatic VCG record classification."
+   },
+   {
+    "pmid": "29854370",
+    "title": "Performance Analysis of Ten Common QRS Detectors on Different ECG Application Cases.",
+    "year": "2018",
+    "journal": "Journal of healthcare engineering",
+    "doi": "10.1155/2018/9050812",
+    "authors": [
+     "Liu F",
+     "Liu C",
+     "Jiang X"
+    ],
+    "abstract": "A systematical evaluation work was performed on ten widely used and high-efficient QRS detection algorithms in this study, aiming at verifying their performances and usefulness in different application situations. Four experiments were carried on six internationally recognized databases. Firstly, in the test of high-quality ECG database versus low-quality ECG database, for high signal quality database, all ten QRS detection algorithms had very high detection accuracy (F1 >99%), whereas the F1 results decrease significantly for the poor signal-quality ECG signals (all <80%). Secondly, in the test of normal ECG database versus arrhythmic ECG database, all ten QRS detection algorithms had good F1 results for these two databases (all >95% except RS slope algorithm with 94.24% on normal ECG database and 94.44% on arrhythmia database). Thirdly, for the paced rhythm ECG database, all ten algorithms were immune to the paced beats (>94%) except the RS slope method, which only output a low F1 result of 78.99%. At last, the detection accuracies had obvious decreases when dealing with the dynamic telehealth ECG signals (all <80%) except OKB algorithm with 80.43%. Furthermore, the time costs from analyzing a 10\u2009s ECG segment were given as the quantitative index of the computational complexity. All ten algorithms had high numerical efficiency (all <4\u2009ms) except RS slope (94.07\u2009ms) and sixth power algorithms (8.25\u2009ms). And OKB algorithm had the highest numerical efficiency (1.54\u2009ms)."
+   },
+   {
+    "pmid": "36049389",
+    "title": "QRS complex detection using stationary wavelet transform and adaptive thresholding.",
+    "year": "2022",
+    "journal": "Biomedical physics & engineering express",
+    "doi": "10.1088/2057-1976/ac8e70",
+    "authors": [
+     "Sharma N",
+     "Sunkaria RK",
+     "Sharma LD"
+    ],
+    "abstract": "Purpose. Electrocardiogram (ECG) signal is a record of the electrical activity of the heart and contains important clinical data about cardiovascular-related misfunctioning. The goal of the present work is to develop an improved QRS detection algorithm for the detection of heart abnormalities.Methods. In this present work stationary wavelet transforms (SWT) based method has been proposed for precise detection of QRS complex with 'sym2' mother wavelet. The stationary wavelet transform is a systematic mathematical tool to decompose the signal without downsampling using scale analysis and provides high detection of QRS complex and accurate localization of signal components. In the proposed method four level of decomposition is applied and the initial thresholding value is computed by the maximum amplitude of scale one at level four in SWT coefficients without the zero-crossing amplitude detection method. The multi-layered dynamic thresholding method has been applied to detect the true R-peak values and locate the QRS complex in the ECG signal.Results. For evaluation of results, the presented methodology is assessed on MIT-BIH, QTDB, and Noise stress test databases. In MIT-BIH, the sensitivity\u00a0=\u00a099.88%, positive predictivity\u00a0=\u00a099.93%, accuracy\u00a0=\u00a099.80% and detection error rate\u00a0=\u00a00.18% is achieved. In NSTD database, sensitivity\u00a0=\u00a097.46%, positive predictivity\u00a0=\u00a094.20%, accuracy\u00a0=\u00a091.95% and detection error rate\u00a0=\u00a08.47% and in QTDB, sensitivity\u00a0=\u00a099.95%, positive predictivity\u00a0=\u00a099.90%, accuracy\u00a0=\u00a099.71% and detection error rate\u00a0=\u00a00.16% is executed.Conclusion. In the presented proposed methodology, the computation complexity is low and exhibits a simple technique rather than an empirical approach. The proposed technique corroborates the performance for the detection of QRS complex with improved accuracy."
+   },
+   {
+    "pmid": "29736232",
+    "title": "QRS Detection Based on Improved Adaptive Threshold.",
+    "year": "2018",
+    "journal": "Journal of healthcare engineering",
+    "doi": "10.1155/2018/5694595",
+    "authors": [
+     "Lu X",
+     "Pan M",
+     "Yu Y"
+    ],
+    "abstract": "Cardiovascular disease is the first cause of death around the world. In accomplishing quick and accurate diagnosis, automatic electrocardiogram (ECG) analysis algorithm plays an important role, whose first step is QRS detection. The threshold algorithm of QRS complex detection is known for its high-speed computation and minimized memory storage. In this mobile era, threshold algorithm can be easily transported into portable, wearable, and wireless ECG systems. However, the detection rate of the threshold algorithm still calls for improvement. An improved adaptive threshold algorithm for QRS detection is reported in this paper. The main steps of this algorithm are preprocessing, peak finding, and adaptive threshold QRS detecting. The detection rate is 99.41%, the sensitivity (Se) is 99.72%, and the specificity (Sp) is 99.69% on the MIT-BIH Arrhythmia database. A comparison is also made with two other algorithms, to prove our superiority. The suspicious abnormal area is shown at the end of the algorithm and RR-Lorenz plot drawn for doctors and cardiologists to use as aid for diagnosis."
+   },
+   {
+    "pmid": "33309076",
+    "title": "A robust ECG denoising technique using variable frequency complex demodulation.",
+    "year": "2021",
+    "journal": "Computer methods and programs in biomedicine",
+    "doi": "10.1016/j.cmpb.2020.105856",
+    "authors": [
+     "Hossain MB",
+     "Bashar SK",
+     "Lazaro J"
+    ],
+    "abstract": "Electrocardiogram (ECG) is widely used for the detection and diagnosis of cardiac arrhythmias such as atrial fibrillation. Most of the computer-based automatic cardiac abnormality detection algorithms require accurate identification of ECG components such as QRS complexes in order to provide a reliable result. However, ECGs are often contaminated by noise and artifacts, especially if they are obtained using wearable sensors, therefore, identification of accurate QRS complexes often becomes challenging. Most of the existing denoising methods were validated using simulated noise added to a clean ECG signal and they did not consider authentically noisy ECG signals. Moreover, many of them are model-dependent and sampling-frequency dependent and require a large amount of computational time. This paper presents a novel ECG denoising technique using the variable frequency complex demodulation (VFCDM) algorithm, which considers noises from a variety of sources. We used the sub-band decomposition of the noise-contaminated ECG signals using VFCDM to remove the noise components so that better-quality ECGs could be reconstructed. An adaptive automated masking is proposed in order to preserve the QRS complexes while removing the unnecessary noise components. Finally, the ECG was reconstructed using a dynamic reconstruction rule based on automatic identification of the severity of the noise contamination. The ECG signal quality was further improved by removing baseline drift and smoothing via adaptive mean filtering. Evaluation results on the standard MIT-BIH Arrhythmia database suggest that the proposed denoising technique provides superior denoising performance compared to studies in the literature. Moreover, the proposed method was validated using real-life noise sources collected from the noise stress test database (NSTDB) and data from an armband ECG device which contains significant muscle artifacts. Results from both the wearable armband ECG data and NSTDB data suggest that the proposed denoising method provides significantly better performance in terms of accurate QRS complex detection and signal to noise ratio (SNR) improvement when compared to some of the recent existing denoising algorithms. The detailed qualitative and quantitative analysis demonstrated that the proposed denoising method has been robust in filtering varieties of noises present in the ECG. The QRS detection performance of the denoised armband ECG signals indicates that the proposed denoising method has the potential to increase the amount of usable armband ECG data, thus, the armband device with the proposed denoising method could be used for long term monitoring of atrial fibrillation."
+   }
+  ]
+ },
+ "ecg_tta": {
+  "count": "0",
+  "papers": []
+ },
+ "ecg_shift_aug": {
+  "count": "38",
+  "papers": [
+   {
+    "pmid": "41113504",
+    "title": "ECG-FM: an open electrocardiogram foundation model.",
+    "year": "2025",
+    "journal": "JAMIA open",
+    "doi": "10.1093/jamiaopen/ooaf122",
+    "authors": [
+     "McKeen K",
+     "Masood S",
+     "Toma A"
+    ],
+    "abstract": "To develop ECG-FM, an open-weight foundation model for electrocardiogram (ECG) analysis, rigorously evaluate its performance on clinically salient tasks, and openly release it alongside a public benchmark. In a study using 1.5 million 12-lead ECGs, we present ECG-FM, a transformer-based foundation model pretrained with hybrid self-supervision that combines masked reconstruction and contrastive learning with ECG-specific augmentation. Downstream, we evaluate multi-label ECG interpretation and prediction of reduced left ventricular ejection fraction (LVEF), introducing an openly available benchmark on the MIMIC-IV-ECG dataset. We assess ECG-FM's capabilities through data scaling experiments, latent-space structure analysis, and attention-based saliency. Finetuned ECG-FM models outperform task-specific baselines in the small-to-medium-scale data regime, exhibit strong label efficiency and cross-dataset generalizability, and achieve high AUROC on salient labels, including atrial fibrillation (0.996) and LVEF \u2264 40 %  (0.929). The pretrained encoder showcases competitive linear probing performance, with functionally discriminative embeddings. Findings indicate that ECG-FM is generalizable, label-efficient, and discriminative for screening, risk stratification, and monitoring. Its representations capture low-level morphology and high-order cardiac semantics, and the pretrained encoder serves as a robust feature-set generator. This work mitigates reliance on large labeled datasets, reduces compute and data requirements, and lowers barriers to reproducibility and cross-study comparison. ECG-FM is an open, rigorously validated ECG foundation model intended to accelerate transparent, comparable research in the ECG analysis subfield. It is designed for rapid integration and evaluation, especially for delivering practical gains in low-label settings. We release our code, model weights, tutorials, and benchmark at https://github.com/bowang-lab/ECG-FM/."
+   },
+   {
+    "pmid": "36638544",
+    "title": "Improving generalization performance of electrocardiogram classification models.",
+    "year": "2023",
+    "journal": "Physiological measurement",
+    "doi": "10.1088/1361-6579/acb30f",
+    "authors": [
+     "Han H",
+     "Park S",
+     "Min S"
+    ],
+    "abstract": "Objective.Recently, many electrocardiogram (ECG) classification algorithms using deep learning have been proposed. Because the ECG characteristics vary across datasets owing to variations in factors such as recorded hospitals and the race of participants, the model needs to have a consistently high generalization performance across datasets. In this study, as part of the PhysioNet/Computing in Cardiology Challenge (PhysioNet Challenge) 2021, we present a model to classify cardiac abnormalities from the 12- and the reduced-lead ECGs.Approach.To improve the generalization performance of our earlier proposed model, we adopted a practical suite of techniques, i.e. constant-weighted cross-entropy loss, additional features, mixup augmentation, squeeze/excitation block, and OneCycle learning rate scheduler. We evaluated its generalization performance using the leave-one-dataset-out cross-validation setting. Furthermore, we demonstrate that the knowledge distillation from the 12-lead and large-teacher models improved the performance of the reduced-lead and small-student models.Main results.With the proposed model, our DSAIL SNU team has received Challenge scores of 0.55, 0.58, 0.58, 0.57, and 0.57 (ranked 2nd, 1st, 1st, 2nd, and 2nd of 39 teams) for the 12-, 6-, 4-, 3-, and 2-lead versions of the hidden test set, respectively.Significance.The proposed model achieved a higher generalization performance over six different hidden test datasets than the one we submitted to the PhysioNet Challenge 2020."
+   },
+   {
+    "pmid": "38498752",
+    "title": "ECGAN-Assisted ResT-Net Based on Fuzziness for OSA Detection.",
+    "year": "2024",
+    "journal": "IEEE transactions on bio-medical engineering",
+    "doi": "10.1109/TBME.2024.3378508",
+    "authors": [
+     "Wang Z",
+     "Pan X",
+     "Mei Z"
+    ],
+    "abstract": "Growing attention has been paid recently to electrocardiogram (ECG) based obstructive sleep apnea (OSA) detection, with some progresses been made on this topic. However, the lack of data, low data quality, and incomplete data labeling hinder the application of deep learning to OSA detection, which in turn affects the overall generalization capacity of the network. To address these issues, we propose the ResT-ECGAN framework. It uses a one-dimensional generative adversarial network (ECGAN) for sample generation, and integrates it into ResT-Net for OSA detection. ECGAN filters the generated ECG signals by incorporating the concept of fuzziness, effectively increasing the amount of high-quality data. ResT-Net not only alleviates the problems caused by deepening the network but also utilizes multi-head attention mechanisms to parallelize sequence processing and extract more valuable OSA detection features by leveraging contextual information. Through extensive experiments, we verify that ECGAN can effectively improve the OSA detection performance of ResT-Net. Using only ResT-Net for detection, the accuracy on the Apnea-ECG and private databases is 0.885 and 0.837, respectively. By adding ECGAN-generated data augmentation, the accuracy is increased to 0.893 and 0.848, respectively. Comparing with the state-of-the-art deep learning methods, our method outperforms them in terms of accuracy. This study provides a new approach and solution to improve OSA detection in situations with limited labeled samples."
+   },
+   {
+    "pmid": "38096090",
+    "title": "Semi-Supervised Learning for Multi-Label Cardiovascular Diseases Prediction: A Multi-Dataset Study.",
+    "year": "2024",
+    "journal": "IEEE transactions on pattern analysis and machine intelligence",
+    "doi": "10.1109/TPAMI.2023.3342828",
+    "authors": [
+     "Zhou R",
+     "Lu L",
+     "Liu Z"
+    ],
+    "abstract": "Electrocardiography (ECG) is a non-invasive tool for predicting cardiovascular diseases (CVDs). Current ECG-based diagnosis systems show promising performance owing to the rapid development of deep learning techniques. However, the label scarcity problem, the co-occurrence of multiple CVDs and the poor performance on unseen datasets greatly hinder the widespread application of deep learning-based models. Addressing them in a unified framework remains a significant challenge. To this end, we propose a multi-label semi-supervised model (ECGMatch) to recognize multiple CVDs simultaneously with limited supervision. In the ECGMatch, an ECGAugment module is developed for weak and strong ECG data augmentation, which generates diverse samples for model training. Subsequently, a hyperparameter-efficient framework with neighbor agreement modeling and knowledge distillation is designed for pseudo-label generation and refinement, which mitigates the label scarcity problem. Finally, a label correlation alignment module is proposed to capture the co-occurrence information of different CVDs within labeled samples and propagate this information to unlabeled samples. Extensive experiments on four datasets and three protocols demonstrate the effectiveness and stability of the proposed model, especially on unseen datasets. As such, this model can pave the way for diagnostic systems that achieve robust performance on multi-label CVDs prediction with limited supervision."
+   },
+   {
+    "pmid": "37827168",
+    "title": "SEResUTer: a deep learning approach for accurate ECG signal delineation and atrial fibrillation detection.",
+    "year": "2023",
+    "journal": "Physiological measurement",
+    "doi": "10.1088/1361-6579/ad02da",
+    "authors": [
+     "Li X",
+     "Cai W",
+     "Xu B"
+    ],
+    "abstract": "Objective.Accurate detection of electrocardiogram (ECG) waveforms is crucial for computer-aided diagnosis of cardiac abnormalities. This study introduces SEResUTer, an enhanced deep learning model designed for ECG delineation and atrial fibrillation (AF) detection.Approach. Built upon a U-Net architecture, SEResUTer incorporates ResNet modules and Transformer encoders to replace convolution blocks, resulting in improved optimization and encoding capabilities. A novel masking strategy is proposed to handle incomplete expert annotations. The model is trained on the QT database (QTDB) and evaluated on the Lobachevsky University Electrocardiography Database (LUDB) to assess its generalization performance. Additionally, the model's scope is extended to AF detection using the the China Physiological Signal Challenge 2021 (CPSC2021) and the China Physiological Signal Challenge 2018 (CPSC2018) datasets.Main results.The proposed model surpasses existing traditional and deep learning approaches in ECG waveform delineation on the QTDB. It achieves remarkable average F1 scores of 99.14%, 98.48%, and 98.46% for P wave, QRS wave, and T wave delineation, respectively. Moreover, the model demonstrates exceptional generalization ability on the LUDB, achieving average SE, positive prediction rate, and F1 scores of 99.05%, 94.59%, and 94.62%, respectively. By analyzing RR interval differences and the existence of P waves, our method achieves AF identification with 99.20% accuracy on the CPSC2021 test set and demonstrates strong generalization on CPSC2018 dataset.Significance.The proposed approach enables highly accurate ECG waveform delineation and AF detection, facilitating automated analysis of large-scale ECG recordings and improving the diagnosis of cardiac abnormalities."
+   },
+   {
+    "pmid": "36385144",
+    "title": "Robust R-peak detection in an electrocardiogram with stationary wavelet transformation and separable convolution.",
+    "year": "2022",
+    "journal": "Scientific reports",
+    "doi": "10.1038/s41598-022-19495-9",
+    "authors": [
+     "Yun D",
+     "Lee HC",
+     "Jung CW"
+    ],
+    "abstract": "R-peak detection is an essential step in analyzing electrocardiograms (ECGs). Previous deep learning models reported their performance primarily in a single database, and some models did not perform at the highest levels when applied to a database different from the testing database. To achieve high performances in cross-database validations, we developed a novel deep learning model for R-peak detection using stationary wavelet transform (SWT) and separable convolution. Three databases (i.e., the MIT-BIH Arrhythmia [MIT-BIH], the Institute of Cardiological Technics [INCART], and the QT) were used in both the training and testing models, and the MIT-BIH ST Change (MIT-BIH-ST), European ST-T, TELE and MIT-BIH Noise Stress Test (MIT-BIH-NST) databases were further used for testing. The detail coefficient of level 4 decomposition by SWT and the first derivative from filtered ECGs were used for model inputs, and the interval of 150\u00a0ms centered at marked peaks was used for labels. Separable convolution with atrous spatial pyramidal pooling was selected as the model's architecture, and noise-augmented waveforms of 5.69\u00a0s duration (2048 size in 360\u00a0Hz) were used in training. The model performance was evaluated using cross-database validation. The F1 scores of the peak detection model were 0.9994, 0.9985, and 0.9999 in the MIT-BIH, INCART, and QT databases, respectively. When the above three databases were pooled, the F1 scores were 0.9993 for fivefold cross-validation and 0.9991 for cross-database validation. The model performance remained high for MIT-BIH-ST, European ST-T, and TELE, with F1 scores of 0.9995, 0.9988, and 0.9790, respectively. The model performance when trained by severe noise augmentation increased for the MIT-BIH-NST database (F1 scores from 0.9504 to 0.9759) and decreased for the MIT-BIH database (F1 scores from 0.9994 to 0.9991). The present SWT and separable convolution-based model for R-peak detection yields a high performance even for cross-database validations."
+   },
+   {
+    "pmid": "41682592",
+    "title": "ACL-ECG: Anatomy-Aware Contrastive Learning for Multi-Lead Electrocardiograms.",
+    "year": "2026",
+    "journal": "Sensors (Basel, Switzerland)",
+    "doi": "10.3390/s26031080",
+    "authors": [
+     "Liu W",
+     "Wu Z",
+     "Yuan Z"
+    ],
+    "abstract": "Deep learning has achieved impressive progress in automated electrocardiogram (ECG) analysis, yet its performance still relies heavily on large-scale labeled datasets. As ECG annotation requires cardiologists, this process is costly and time-consuming, limiting its scalability in clinical practice. Contrastive learning offers a promising alternative by enabling the extraction of generalizable representations from unlabeled ECG data. In this study, we propose Anatomy-Aware Contrastive Learning for ECG (ACL-ECG), a self-supervised method that incorporates cardiac anatomical relationships into contrastive learning. ACL-ECG employs a physiology-aware augmentation strategy to generate rhythm-preserving augmented views, including random scale cropping, cardiac-cycle masking, and temporal shifting. Furthermore, ECG leads are grouped into four anatomically meaningful regions-anterior, inferior, septal, and lateral-and region-level contrastive objectives are introduced to promote intra-region consistency while enhancing inter-region discriminability. Extensive evaluations of downstream tasks demonstrate that ACL-ECG consistently outperforms state-of-the-art contrastive baselines under linear probing, achieving improvements of up to 1.29% in the area under the receiver operating characteristic curve (AUROC) and 3.57% in the area under the precision-recall curve (AUPRC). Moreover, when fine-tuned using only 10% of labeled data, ACL-ECG attains a performance comparable to fully supervised training, effectively reducing annotation requirements by approximately 5\u223c8\u00d7. Ablation studies further confirm the contributions of both the physiology-aware augmentation strategy and the anatomy-aware contrastive objective. Overall, ACL-ECG enhances representation quality without increasing annotation burden, and provides a promising and anatomy-informed foundation for self-supervised ECG analysis in label-scarce settings."
+   },
+   {
+    "pmid": "36552906",
+    "title": "A Robust Framework for Data Generative and Heart Disease Prediction Based on Efficient Deep Learning Models.",
+    "year": "2022",
+    "journal": "Diagnostics (Basel, Switzerland)",
+    "doi": "10.3390/diagnostics12122899",
+    "authors": [
+     "Sarra RR",
+     "Dinar AM",
+     "Mohammed MA"
+    ],
+    "abstract": "Biomarkers including fasting blood sugar, heart rate, electrocardiogram (ECG), blood pressure, etc. are essential in the heart disease (HD) diagnosing. Using wearable sensors, these measures are collected and applied as inputs to a deep learning (DL) model for HD diagnosis. However, it is observed that model accuracy weakens when the data gathered are scarce or imbalanced. Therefore, this work proposes two DL-based frameworks, GAN-1D-CNN, and GAN-Bi-LSTM. These frameworks contain: (1) a generative adversarial network (GAN) and (2) a one-dimensional convolutional neural network (1D-CNN) or bi-directional long short-term memory (Bi-LSTM). The GAN model is utilized to augment the small and imbalanced dataset, which is the Cleveland dataset. The 1D-CNN and Bi-LSTM models are then trained using the enlarged dataset to diagnose HD. Unlike previous works, the proposed frameworks increase the dataset first to avoid the prediction bias caused by the limited data. The GAN-1D-CNN achieved 99.1% accuracy, specificity, sensitivity, F1-score, and 100% area under the curve (AUC). Similarly, the GAN-Bi-LSTM obtained 99.3% accuracy, 99.2% specificity, 99.3% sensitivity, 99.2% F1-score, and 100% AUC. Furthermore, time complexity of proposed frameworks is investigated with and without principal component analysis (PCA). The PCA method reduced prediction times for 61 samples using GAN-1D-CNN and GAN-Bi-LSTM to 68.8 and 74.8 ms, respectively. These results show that it is reliable to use our frameworks for augmenting limited data and predicting heart disease."
+   }
+  ]
+ },
+ "ds1ds2_stats": {
+  "count": "6",
+  "papers": [
+   {
+    "pmid": "17805974",
+    "title": "QRS template matching for recognition of ventricular ectopic beats.",
+    "year": "2007",
+    "journal": "Annals of biomedical engineering",
+    "doi": "10.1007/s10439-007-9368-9",
+    "authors": [
+     "Krasteva V",
+     "Jekova I"
+    ],
+    "abstract": "We propose a quasi real-time method for discrimination of ventricular ectopic beats from both supraventricular and paced beats in the electrocardiogram (ECG). The heartbeat waveforms were evaluated within a fixed-length window around the fiducial points (100 ms before, 450 ms after). Our algorithm was designed to operate with minimal expert intervention and we define that the operator is required only to initially select up to three 'normal' heartbeats (the most frequently seen supraventricular or paced complexes). These were named original QRS templates and their copies were substituted continuously throughout the ECG analysis to capture slight variations in the heartbeat waveforms of the patient's sustained rhythm. The method is based on matching of the evaluated heartbeat with the QRS templates by a complex set of ECG descriptors, including maximal cross-correlation, area difference and frequency spectrum difference. Temporal features were added by analyzing the R-R intervals. The classification criteria were trained by statistical assessment of the ECG descriptors calculated for all heartbeats in MIT-BIH Supraventricular Arrhythmia Database. The performance of the classifiers was tested on the independent MIT-BIH Arrhythmia Database. The achieved unbiased accuracy is represented by sensitivity of 98.4% and specificity of 98.86%, both being competitive to other published studies. The provided computationally efficient techniques enable the fast post-recording analysis of lengthy Holter-monitor ECG recordings, as well as they can serve as a quasi real-time detection method embedded into surface ECG monitors."
+   },
+   {
+    "pmid": "37145258",
+    "title": "Ensemble classifier fostered detection of arrhythmia using ECG data.",
+    "year": "2023",
+    "journal": "Medical & biological engineering & computing",
+    "doi": "10.1007/s11517-023-02839-6",
+    "authors": [
+     "Ramkumar M",
+     "Alagarsamy M",
+     "Balakumar A"
+    ],
+    "abstract": "Electrocardiogram (ECG) is a non-invasive medical tool that divulges the rhythm and function of the human heart. This is broadly employed in heart disease detection including arrhythmia. Arrhythmia is a general term for abnormal heart rhythms that can be identified and classified into many categories. Automatic ECG analysis is provided by arrhythmia categorization in cardiac patient monitoring systems. It aids cardiologists to diagnose the ECG signal. In this work, an Ensemble classifier is proposed for accurate arrhythmia detection using ECG Signal. Input data are taken from the MIT-BIH arrhythmia dataset. Then the input data was pre-processed using Python in Jupyter Notebook which run the code in an isolated manner and was able to keep code, formula, comments, and images. Then, Residual Exemplars Local Binary Pattern is applied for extracting statistical features. The extracted features are given to ensemble classifiers, like Support vector machines (SVM), Naive Bayes (NB), and random forest (RF) for classifying the arrhythmia as normal (N), supraventricular ectopic beat (S), ventricular ectopic beat (V), fusion beat (F), and unknown beat (Q). The proposed AD-Ensemble SVM-NB-RF method is implemented in Python. The proposed AD-Ensemble SVM-NB-RF method is 44.57%, 52.41%, and 29.49% higher accuracy; 2.01%, 3.33%, and 3.19% higher area under the curve (AUC); and 21.52%, 23.05%, and 12.68% better F-Measure compared with existing models, like multi-model depending on the ensemble of deep learning for ECG heartbeats arrhythmia categorization (AD-Ensemble CNN-LSTM-RRHOS), ECG signal categorization utilizing VGGNet: a neural network based classification method (AD-Ensemble CNN-LSTM) and higher performance arrhythmic heartbeat categorization utilizing ensemble learning along PSD based feature extraction method (AD-Ensemble MLP-NB-RF)."
+   },
+   {
+    "pmid": "35918202",
+    "title": "An automated detection of atrial fibrillation from single\u2011lead ECG using HRV features and machine learning.",
+    "year": "2022",
+    "journal": "Journal of electrocardiology",
+    "doi": "10.1016/j.jelectrocard.2022.07.069",
+    "authors": [
+     "Udawat AS",
+     "Singh P"
+    ],
+    "abstract": "Atrial fibrillation (AF) is a disorder of the heart rhythm where irregular and rapid heartbeats are observed. This supraventricular arrhythmia may increase the risk of blood clots, stroke, heart failure, and other serious heart complications. Automatic analysis of AF that is based on machine learning (ML) plays an important role in detecting this heart disease. A new approach for automated AF detection is presented using heart rate variability (HRV) features and machine learning. A set of time-domain, frequency-domain and nonlinear features are extracted from the R-R intervals. A new method for frequency-domain analysis of R-R intervals using the Fourier Decomposition Method is presented, which provides promising results as compared to the usual method of power spectral density estimation. We train the algorithm on the Massachusetts Institute of Technology-Beth Israel Hospital (MIT-BIH) atrial fibrillation database and perform a comprehensive analysis using statistical tests to obtain the results without any intra-patient bias. The proposed method is able to achieve average result of 95.16% sensitivity, 92.46% specificity and 94.43% accuracy and its performance is better than the existing approaches. Furthermore, the efficacy of the proposed algorithm is tested on eight records from a previously unseen MIT-BIH Arrhythmia Database. This work shows that the proposed HRV features and ML approach can be effectively used for the analysis, detection, and classification of AF."
+   },
+   {
+    "pmid": "38418030",
+    "title": "ECG arrhythmia detection in an inter-patient setting using Fourier decomposition and machine learning.",
+    "year": "2024",
+    "journal": "Medical engineering & physics",
+    "doi": "10.1016/j.medengphy.2024.104102",
+    "authors": [
+     "Fatimah B",
+     "Singhal A",
+     "Singh P"
+    ],
+    "abstract": "ECG beat classification or arrhythmia detection through artificial intelligence (AI) is an active topic of research. It is vital to recognize and detect the type of arrhythmia for monitoring cardiac abnormalities. The AI-based ECG beat classification algorithms proposed in the literature suffer from two main drawbacks. Firstly, some of the works have not considered any unseen test data to validate the performance of their algorithms. Secondly, the accuracy of detecting superventricular ectopic beats (SVEB) needs to be improved. In this work, we address these issues by considering an inter-patient paradigm where the test dataset is collected from a different set of subjects than the training data. Also, the proposed methodology detects SVEB with an F1 score of 89.35%, which is better than existing algorithms. We have used the Fourier decomposition method (FDM) for multi-scale analysis of ECG signals and extracted time-domain and statistical features from the narrow-band signal components obtained using FDM. Feature selection techniques, including the Kruskal-Wallis test and minimum redundancy maximum relevance (mRMR) have been used to select only the relevant features and rank these features to remove any redundancy. Since the dataset used is highly imbalanced, Mathew's correlation coefficient (MCC) has also been used to analyze the performance of the proposed method. Support vector machine classifier with linear kernel achieves an overall 98.03% accuracy and 91.84% MCC for the MIT-BIH arrhythmia dataset."
+   },
+   {
+    "pmid": "42270695",
+    "title": "Hybrid and advanced convolution techniques for highly accurate, reliable and automated ECG classification.",
+    "year": "2026",
+    "journal": "Scientific reports",
+    "doi": "10.1038/s41598-026-55382-3",
+    "authors": [
+     "Gokul R",
+     "Penumalli YS",
+     "Ranjith C"
+    ],
+    "abstract": "Cardiac arrhythmias are a leading cause of cardiovascular mortality worldwide, and auto- mated analysis of electrocardiogram (ECG) recordings is an unmet clinical need. This paper introduces a hybrid 1D Convolutional Neural Network (CNN) architecture for automated ECG heartbeat classification that captures both multi-scale morphological and long-range temporal dependencies. The architecture combines Dynamic Kernel Switching (DKS) with adaptive gating over kernel sizes {3, 5, 7}, a Self-Attention module, and Dilated Convolutions at dilation rates 2 and 4. For low-power edge deployment on Neural Processing Units (NPUs) and FPGA/ASIC platforms, three quantization paths are evaluated: (1) Dynamic Post-Training Quantization (PTQ) with INT8 weights and FP32 I/O, (2) Full-Integer PTQ with INT8 weights and activations, and (3) Quantization-Aware Training (QAT). With a corrected stratified 72/8/20 train/validation/test protocol, focal loss (\u03b3\u2009=\u20092.0), AdamW optimization and cosine learning rate decay, the proposed model achieves 98.99% test accuracy and a macro F1-score of 0.9484 on the MIT-BIH Arrhythmia Database (16,219 held-out test beats, five AAMI classes). Five-fold stratified cross-validation confirms statistical robustness: 98.93%\u2009\u00b1\u20090.10% accuracy with 95% confidence interval [98.84%, 99.02%]. A comprehensive seven-variant ablation study covering Self-Attention, CBAM, CSA, and SimSA demonstrates that the proposed DKS\u2009+\u2009Self-Attention combination outperforms all alternatives. Generalization is further validated on five independently withheld MIT-BIH patient recordings (10,444 beats), achieving 92.86% accuracy and macro F1 of 0.8219. The model comprises only 331,733 parameters and reduces to \u22480.32\u00a0MB under Dynamic PTQ, enabling direct TFLite/INT8 conversion for RTL-level FPGA deployment."
+   },
+   {
+    "pmid": "42939029",
+    "title": "A Fast and Generalizable Deep Neural Network for the Detection of Atrial Fibrillation.",
+    "year": "2026",
+    "journal": "Bioengineering (Basel, Switzerland)",
+    "doi": "10.3390/bioengineering13101174",
+    "authors": [
+     "Mishra H",
+     "Adam F",
+     "Makwana N"
+    ],
+    "abstract": "Atrial fibrillation (AFib) is the most prevalent sustained cardiac arrhythmia, yet most deep learning detectors are validated on a single cohort and few report uncertainty. We developed a compact 14M-parameter convolutional neural network for binary AFib classification from 10 s, 12-lead ECG at 500 Hz, trained exclusively on the HDXML dataset (67,432 ECGs; 9628 AFib) with on-the-fly augmentation for noise, drift and missing channels. Using one unchanged checkpoint, we evaluated six independently sourced public cohorts totaling over 1.25 million recordings, including MIMIC-IV critical care and two ambulatory Holter cohorts. All metrics are reported with 95% confidence intervals from a cluster bootstrap at the patient, recording or subject levels. ROC-AUC exceeded 0.95 in every cohort, from 0.960 (95% CI 0.956-0.963) on CODE-15 to 0.999 (0.998-0.999) on SPH, including 0.966 (0.965-0.967) on MIMIC-IV with 75.3% sensitivity and 97.7% specificity, 0.963 (0.929-0.987) on CPSC 2021 and 0.995 (0.988-0.999) on MIT-BIH. Performance was stable under progressive lead masking without retraining, and median inference took 110 ms per segment on a server-class CPU without a GPU. A compact network trained on one curated source can therefore generalize across hospitals, countries and recording hardware. This study is retrospective; prospective validation is required before clinical use."
+   }
+  ]
+ }
+}

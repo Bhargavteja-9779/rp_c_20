@@ -1,0 +1,1 @@
+{"task": {"id": "lgbm_DIL_s33", "kind": "lgbm", "arch": "lgbm", "variant": "DIL", "seed": 33, "tta": false, "noise": false, "shift": false}, "train_sec": 42.88214087486267, "total_sec": 298.0050609111786, "history": null}

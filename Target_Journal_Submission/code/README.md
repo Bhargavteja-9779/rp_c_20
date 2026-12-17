@@ -1,0 +1,51 @@
+# ecgdet – detector-in-the-loop evaluation and detector-aware training for inter-patient heartbeat classification
+
+Code, protocol and results accompanying the manuscript *Detector-in-the-loop evaluation and detector-aware training for inter-patient ECG heartbeat classification*.
+
+## What is here
+| Path | Content |
+|---|---|
+| `src/ecgdet/` | package: data handling, QRS detectors, matching/scoring, models, detector-aware training pool, trainer, statistics, audit, analysis, figures, tables |
+| `run_all.py` | single entry point: `--mode quick` (pipeline smoke test, **numbers are not results**), `--mode full` (pre-registered experiments, "v1") `--mode v2` (post-hoc re-run of the neural arms with the recipe chosen by DS1-only cross-validation) or `--mode lgbmctl` (post-hoc LightGBM controls U / CA / DIL against the DAT variant; deviation 13) |
+| `config/default.yaml`, `config/quick.yaml`, `config/v2.yaml` | all hyper-parameters, seeds, splits (full / quick / v2 overlays) |
+| `experiments/PREREGISTRATION.md` | hypotheses, protocol and statistics fixed before test data were scored |
+| `results/deviations.md` | chronological log of every deviation from the protocol |
+| `results/` | machine-generated results: `raw_results.csv`, `metrics.json`, `statistics.json`, `audit/`, `efficiency.json`, `noise_robustness.json`, `shift_curves.json`, `counts/` (per-run confusion counts), `logs/` |
+| `tests/` | unit and smoke tests (`pytest tests`) |
+| `scripts/citation_audit.py` | verifies every reference against Crossref / arXiv / OpenAlex |
+| `scripts/dev_baseline_cv.py` | DS1-only record-grouped cross-validation used for the post-hoc baseline-strength check (results: `results/dev_baseline_cv*.json`) |
+| `scripts/bbb_composition.py` | descriptive audit of bundle-branch-block beats per record (`results/bbb_composition.json`) |
+| `manuscript/` | manuscript template, builder (`build_manuscript.py`) and the code that resolves every number from the result files |
+| `supplementary/` | exploratory DS1-only shortcut probe run before the protocol was written |
+
+## Setup
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt           # CPU PyTorch is sufficient; CUDA / Apple-MPS are auto-detected
+python scripts/download_data.py           # PhysioNet: mitdb, svdb, incartdb, nstdb (~1 GB, public, no login)
+python -m pytest tests -q
+python run_all.py --mode quick            # ~3 min, 4 CPU cores: verifies the pipeline end to end (writes results_quick/)
+python run_all.py --mode full             # all experiments (~hours on 4 CPU cores; resumable, one result file per run)
+```
+Stages can be run separately: `--stages prepare,audit,train,analysis,posthoc,efficiency,tables,figures` (the post-hoc fusion/shift experiments are `posthoc_fusion`, `posthoc_shift`, `posthoc_analysis`). `--mode v2` and `--mode lgbmctl` reuse the data cache of `--mode full` and write to `results_v2/` and `results_lgbmctl/` (the latter compares with the `lgbm:JX` results of the full run, so run `--mode full` first). Interrupted `train` stages resume from the stored per-run result files.
+
+## Building the manuscript
+```bash
+python manuscript/build_manuscript.py out.docx pdf       # resolves every {{placeholder}} from results/*.json (+ results_v2/, results_lgbmctl/); aborts on an unresolved one
+python manuscript/build_cover_letter.py cover_letter.docx
+```
+In the exported submission package the results live in `results/` (`results/v2`, `results/lgbm_controls`) and the figures in `figures/`; build there with
+`ECGDET_RESULTS=$PWD/results ECGDET_FIGURES=$PWD/figures python code/manuscript/build_manuscript.py out.docx pdf`.
+`manuscript/manuscript_template_part*.md` are concatenated into `manuscript_template.md` (`cat part1 part2a part2b part3 > manuscript_template.md`). Author names, declarations and the repository URL are bracketed placeholders in `manuscript/manuscript_meta.py`.
+
+## Experimental design in one paragraph
+Beat classifiers (CNN, residual CNN, depthwise-separable CNN, LightGBM, logistic regression) are trained on 18 MIT-BIH DS1 records and tested on 21 DS2 records (record 202 excluded: same subject as 201), 78 SVDB and 75 INCART records. Every test set is scored twice: with windows centred on reference annotations (the usual protocol) and with windows centred on the output of five QRS detectors (end-to-end, AAMI EC57 matching, missed beats and false detections counted). Detector-aware training (empirical-offset jitter J, non-beat class X, test-time offset ensembling T) and three controls are compared with record-cluster bootstrap and Holm-corrected tests.
+
+## Data
+Public PhysioNet databases are downloaded by `scripts/download_data.py` (not redistributed here). INCART DOI and licensing are those of PhysioNet.
+
+## Determinism and compute
+Seeds are fixed in `config/default.yaml` (main 11,22,33,44,55; ablation 11,22,33). Torch runs on one thread per worker; results can differ in the last digits between CPU architectures.
+
+## Limitations to keep in mind
+See the manuscript. In short: INCART patient IDs are unavailable; models are small by design (CPU budget); hyper-parameters were not tuned; unseen-detector results depend on the NeuroKit2 implementations used.

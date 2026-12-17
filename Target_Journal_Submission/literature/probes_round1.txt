@@ -1,0 +1,16 @@
+C01|conformal prediction ECG arrhythmia classification uncertainty
+C02|conformal prediction wearable sensor activity recognition subject shift coverage
+C03|cross-database generalization ECG beat classification inter-patient MIT-BIH INCART
+C04|cross-dataset generalization network intrusion detection feature harmonization
+C05|duplicate samples data leakage intrusion detection dataset CICIDS2017 evaluation flaws
+C06|early dropout prediction OULAD leakage temporal evaluation fairness
+C07|time series anomaly detection point adjustment evaluation flaw benchmark
+C08|EEG motor imagery cross-subject Euclidean alignment generalization
+C09|cross-project defect prediction time-aware evaluation leakage
+C10|phishing URL detection data leakage duplicate domains evaluation
+C11|TabPFN gradient boosting clinical tabular distribution shift site
+C12|cross-dataset human activity recognition accelerometer sensor placement generalization
+C13|remaining useful life prediction conformal prediction intervals coverage
+C14|credit scoring concept drift calibration temporal validation
+C15|patient-level cluster bootstrap confidence intervals ECG classifier evaluation
+C16|group-aware conformal prediction clustered data patient-level coverage

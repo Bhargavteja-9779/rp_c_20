@@ -1,0 +1,80 @@
+== Neural Computing and Applications
+   {'n_with_dates': 431, 'median_days': 252, 'q1': 168.0, 'q3': 369.0, 'share_le_72d': 0.016}
+== Complex & Intelligent Systems
+   {'n_with_dates': 373, 'median_days': 149, 'q1': 110.0, 'q3': 222.0, 'share_le_72d': 0.059}
+== Journal of Big Data
+   {'n_with_dates': 318, 'median_days': 208.0, 'q1': 154.8, 'q3': 332.0, 'share_le_72d': 0.016}
+== Artificial Intelligence Review
+   {'n_with_dates': 0}
+== Journal of Cheminformatics
+   {'n_with_dates': 269, 'median_days': 132, 'q1': 103.0, 'q3': 181.5, 'share_le_72d': 0.071}
+== Scientific Reports
+   {'n_with_dates': 491, 'median_days': 134, 'q1': 89.0, 'q3': 201.0, 'share_le_72d': 0.116}
+== Applied Intelligence
+   {'n_with_dates': 133, 'median_days': 223, 'q1': 160.0, 'q3': 325.0, 'share_le_72d': 0.023}
+== Cognitive Computation
+   {'n_with_dates': 242, 'median_days': 230.0, 'q1': 151.5, 'q3': 333.2, 'share_le_72d': 0.037}
+== Engineering with Computers
+   {'n_with_dates': 285, 'median_days': 144, 'q1': 101.0, 'q3': 207.5, 'share_le_72d': 0.116}
+== Journal of Intelligent Manufacturing
+   {'n_with_dates': 323, 'median_days': 185, 'q1': 136.0, 'q3': 260.0, 'share_le_72d': 0.05}
+== Int. J. Machine Learning and Cybernetics
+   {'n_with_dates': 402, 'median_days': 273.5, 'q1': 199.5, 'q3': 316.2, 'share_le_72d': 0.02}
+== Journal of King Saud Univ. CIS
+   {'n_with_dates': 358, 'median_days': 80.0, 'q1': 59.0, 'q3': 108.5, 'share_le_72d': 0.399}
+== Health Information Science and Systems
+   {'n_with_dates': 167, 'median_days': 171, 'q1': 102.0, 'q3': 274.0, 'share_le_72d': 0.108}
+== International Journal of Intelligent Systems
+   {'n_with_dates': 251, 'median_days': 217, 'q1': 133.0, 'q3': 342.0, 'share_le_72d': 0.092}
+== Expert Systems
+   {'n_with_dates': 268, 'median_days': 205.5, 'q1': 129.2, 'q3': 344.8, 'share_le_72d': 0.104}
+== Computational Intelligence
+   {'n_with_dates': 155, 'median_days': 255, 'q1': 155.0, 'q3': 363.0, 'share_le_72d': 0.071}
+== Int. J. Production Research
+   {'n_with_dates': 356, 'median_days': 250.5, 'q1': 147.2, 'q3': 351.5, 'share_le_72d': 0.076}
+== Production Planning & Control
+   {'n_with_dates': 146, 'median_days': 256.5, 'q1': 152.8, 'q3': 411.0, 'share_le_72d': 0.082}
+== Virtual and Physical Prototyping
+   {'n_with_dates': 271, 'median_days': 90, 'q1': 58.0, 'q3': 173.0, 'share_le_72d': 0.369}
+== GIScience & Remote Sensing
+   {'n_with_dates': 217, 'median_days': 161, 'q1': 115.0, 'q3': 237.5, 'share_le_72d': 0.12}
+== Applied Artificial Intelligence
+   {'n_with_dates': 117, 'median_days': 180, 'q1': 92.0, 'q3': 293.5, 'share_le_72d': 0.137}
+== Bioinformatics
+   {'n_with_dates': 397, 'median_days': 157, 'q1': 124.0, 'q3': 202.0, 'share_le_72d': 0.013}
+== Briefings in Bioinformatics
+   {'n_with_dates': 399, 'median_days': 129, 'q1': 92.0, 'q3': 178.0, 'share_le_72d': 0.1}
+== JAMIA
+   {'n_with_dates': 389, 'median_days': 119, 'q1': 85.0, 'q3': 159.0, 'share_le_72d': 0.165}
+== GigaScience
+   {'n_with_dates': 391, 'median_days': 180, 'q1': 131.0, 'q3': 237.0, 'share_le_72d': 0.077}
+== Database (Oxford)
+   {'n_with_dates': 280, 'median_days': 160.5, 'q1': 122.0, 'q3': 215.8, 'share_le_72d': 0.036}
+== Computers in Biology and Medicine
+   {'n_with_dates': 359, 'median_days': 120, 'q1': 76.0, 'q3': 196.0, 'share_le_72d': 0.22}
+== Comput Methods Programs Biomed
+   {'n_with_dates': 400, 'median_days': 189.0, 'q1': 137.2, 'q3': 246.8, 'share_le_72d': 0.028}
+== Journal of Biomedical Informatics
+   {'n_with_dates': 399, 'median_days': 143, 'q1': 110.0, 'q3': 181.0, 'share_le_72d': 0.03}
+== Artificial Intelligence in Medicine
+   {'n_with_dates': 399, 'median_days': 269, 'q1': 180.0, 'q3': 367.0, 'share_le_72d': 0.008}
+== Medical Image Analysis
+   {'n_with_dates': 398, 'median_days': 231.5, 'q1': 169.8, 'q3': 315.0, 'share_le_72d': 0.003}
+== Int. J. Medical Informatics
+   {'n_with_dates': 400, 'median_days': 92.0, 'q1': 59.2, 'q3': 150.8, 'share_le_72d': 0.355}
+== Neural Networks
+   {'n_with_dates': 399, 'median_days': 220, 'q1': 166.0, 'q3': 291.0, 'share_le_72d': 0.008}
+== IEEE J. Biomed. Health Inform.
+   {'n_with_dates': 0}
+== IEEE Trans. Neural Syst. Rehabil. Eng.
+   {'n_with_dates': 0}
+== Nucleic Acids Research
+   {'n_with_dates': 397, 'median_days': 75, 'q1': 41.0, 'q3': 191.0, 'share_le_72d': 0.484}
+== npj Digital Medicine
+   {'n_with_dates': 446, 'median_days': 149.0, 'q1': 108.0, 'q3': 214.0, 'share_le_72d': 0.103}
+== BMC Bioinformatics
+   {'n_with_dates': 361, 'median_days': 146, 'q1': 98.0, 'q3': 222.5, 'share_le_72d': 0.122}
+== J. Medical Internet Research
+   {'n_with_dates': 397, 'median_days': 148, 'q1': 94.5, 'q3': 207.0, 'share_le_72d': 0.169}
+== Diagnostics/PLOS Comput Biol
+   {'n_with_dates': 368, 'median_days': 196.0, 'q1': 146.0, 'q3': 273.0, 'share_le_72d': 0.005}
