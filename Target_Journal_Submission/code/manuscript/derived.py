@@ -97,6 +97,34 @@ def compute(ctx) -> dict:
                 for arm, v in cv["results"].items(): D[f"cv3{nm}_{arm}"] = v["cv_score"]
                 for arm, v in cv["results"].items():
                     for m in cv["modes"]: D[f"cv3{nm}_{arm}_{m[:4]}"] = v[m]["f1_sv"]
+    S4 = getattr(getattr(ctx, "v4", None), "S", None)
+    if S4:                                                                  # v4 addendum (online operation, other architectures): counts over the 15 (database x detector) cells
+        def summ4(name, ct, tag=None):
+            h = [x for x in S4 if x["ctype"] == ct and (tag is None or x["tag"] == tag)]
+            if not h: return
+            D[f"v4_{name}_n"], D[f"v4_{name}_pos"], D[f"v4_{name}_neg"] = float(len(h)), float(sum(x["estimate"] > 0 for x in h)), float(sum(x["estimate"] < 0 for x in h))
+            D[f"v4_{name}_sigpos"], D[f"v4_{name}_signeg"] = float(sum(x["p_holm"] < 0.05 and x["estimate"] > 0 for x in h)), float(sum(x["p_holm"] < 0.05 and x["estimate"] < 0 for x in h))
+            D[f"v4_{name}_min"], D[f"v4_{name}_max"], D[f"v4_{name}_mean"] = min(x["estimate"] for x in h), max(x["estimate"] for x in h), float(np.mean([x["estimate"] for x in h]))
+            for db in ("ds2", "svdb", "incartdb"):
+                hd = [x for x in h if x["db"] == db]; D[f"v4_{name}_{db}_sigpos"] = float(sum(x["p_holm"] < 0.05 and x["estimate"] > 0 for x in hd)); D[f"v4_{name}_{db}_pos"] = float(sum(x["estimate"] > 0 for x in hd)); D[f"v4_{name}_{db}_n"] = float(len(hd))
+        for name, ct, tag in (("h12a", "H12a_cnnOnline_vs_standard", None), ("h12b", "H12b_lgbmOnline_vs_standard", None), ("h12a_ann", "H12a_cnnOnline_vs_standard_annotation", None), ("h12b_ann", "H12b_lgbmOnline_vs_standard_annotation", None),
+                              ("h12c_cnn", "H12c_cnnOnline_vs_offline", None), ("h12c_lgbm", "H12c_lgbmOnline_vs_offline", None), ("h12d_cnn", "H12d_cnnOnline_vs_DAT", None), ("h12d_lgbm", "H12d_lgbmOnline_vs_DAT", None),
+                              ("h13_tiny", "H13_ROCTM_vs_standard", "tiny"), ("h13_resnet", "H13_ROCTM_vs_standard", "resnet"), ("h13b_tiny", "H13b_ROCTM_vs_DAT", "tiny"), ("h13b_resnet", "H13b_ROCTM_vs_DAT", "resnet"),
+                              ("h13a_tiny", "H13_ROCTM_vs_standard_annotation", "tiny"), ("h13a_resnet", "H13_ROCTM_vs_standard_annotation", "resnet")):
+            summ4(name, ct, tag)
+        # retained share of the offline gain (ratio of the means over the 15 cells; the offline and online comparisons are against the same standard models)
+        M3s, M4s = getattr(ctx.v3, "S", None), S4
+        def gain(S, ct): h = [x["estimate"] for x in S if x["ctype"] == ct]; return float(np.mean(h)) if h else None
+        for nm, c_on, c_off in (("cnn", "H12a_cnnOnline_vs_standard", "H10_cnnM_vs_standard"), ("lgbm", "H12b_lgbmOnline_vs_standard", "H7b_M_vs_standard")):
+            a, b = gain(S4, c_on), gain(M3s, c_off)
+            if a is not None and b: D[f"v4_ret_{nm}"], D[f"v4_gain_on_{nm}"], D[f"v4_gain_off_{nm}"] = a / b, a, b
+    LI = getattr(getattr(ctx, "v4", None), "LI", None)
+    if LI:                                                                  # H14: label-free indicators of the detector-induced loss
+        for suf, mn in (("lgbm_std", "LightGBM standard (v1)"), ("cnn_std", "CNN standard (v2)"), ("lgbm_m", "LightGBM ROC+TM (v3)"), ("cnn_m", "CNN ROC+TM (v3)")):
+            z, sd = LI["models"][mn]["seen"], LI["models"][mn]["sd_posthoc_seen"]
+            D[f"v4_h14_ok_{suf}"] = float(sum(z[db]["rho"] > 0 and z[db]["ci95"][0] > 0 for db in z)); D[f"v4_h14_sd_gt_{suf}"] = float(sum(sd[db]["rho"] > z[db]["rho"] for db in z))
+            D[f"v4_h14_sdok_{suf}"] = float(sum(sd[db]["rho"] > 0 and sd[db]["ci95"][0] > 0 for db in sd))
+            D[f"v4_h14_zmin_{suf}"], D[f"v4_h14_zmax_{suf}"] = min(z[db]["rho"] for db in z), max(z[db]["rho"] for db in z); D[f"v4_h14_sdmin_{suf}"], D[f"v4_h14_sdmax_{suf}"] = min(sd[db]["rho"] for db in sd), max(sd[db]["rho"] for db in sd)
     VF = getattr(getattr(ctx, "v3", None), "V", None)
     if VF and "ds2" in VF and "v2:cnn:base" in VF["ds2"] and "v3:cnn:ROCTM" in VF["ds2"]:
         D["v3_vfp_cut_ds2"] = 1 - VF["ds2"]["v3:cnn:ROCTM"]["total_nonV_predicted_V"] / VF["ds2"]["v2:cnn:base"]["total_nonV_predicted_V"]

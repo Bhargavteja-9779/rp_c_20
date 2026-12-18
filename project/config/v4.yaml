@@ -1,0 +1,2 @@
+# v4 (post-hoc addendum, pre-declared before any v4 result; see experiments/PREREGISTRATION_ADDENDUM_v4.md): neural arms use the v1 recipe (default configuration, nothing overridden)
+note: v4 uses the default neural recipe of v1 (wd 1e-4, dropout 0.3)

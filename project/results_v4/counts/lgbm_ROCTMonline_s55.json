@@ -1,0 +1,1 @@
+{"task": {"id": "lgbm_ROCTMonline_s55", "kind": "online", "arch": "lgbm", "variant": "ROCTMonline", "seed": 55, "tta": false, "noise": false, "shift": false}, "total_sec": 272.76942586898804, "protocol": "block 30 s, trailing window 300 s, start-up 60 s, min 20 beats"}

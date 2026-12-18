@@ -33,10 +33,10 @@ class _Res(nn.Module):
 
 class ResNet1D(nn.Module):
     """Residual CNN in the spirit of Kachuee et al. 2018 / Hannun et al. 2019 but narrower (CPU budget) - documented deviation."""
-    def __init__(self, n_out: int, width: int = 16, dropout: float = 0.3, inorm: bool = False):
+    def __init__(self, n_out: int, width: int = 16, dropout: float = 0.3, inorm: bool = False, in_ch: int = 1):
         super().__init__()
         w = width; self.inorm = inorm
-        self.stem = nn.Sequential(nn.Conv1d(1, w, 7, padding=3, bias=False), nn.BatchNorm1d(w), nn.ReLU())
+        self.stem = nn.Sequential(nn.Conv1d(in_ch, w, 7, padding=3, bias=False), nn.BatchNorm1d(w), nn.ReLU())
         self.blocks = nn.Sequential(_Res(w, w, 1), _Res(w, 2 * w, 2), _Res(2 * w, 2 * w, 1), _Res(2 * w, 4 * w, 2), _Res(4 * w, 4 * w, 1), _Res(4 * w, 8 * w, 2))
         self.head = nn.Sequential(nn.Linear(16 * w + RR_DIM, 64), nn.ReLU(), nn.Dropout(dropout), nn.Linear(64, n_out))
     def forward(self, x, rr):
@@ -53,10 +53,10 @@ class _DS(nn.Module):
 
 class TinyDS(nn.Module):
     """Efficient/lightweight baseline (~5 k parameters)."""
-    def __init__(self, n_out: int, inorm: bool = False):
+    def __init__(self, n_out: int, inorm: bool = False, in_ch: int = 1):
         super().__init__()
         self.inorm = inorm
-        self.stem = nn.Sequential(nn.Conv1d(1, 8, 7, stride=2, padding=3, bias=False), nn.BatchNorm1d(8), nn.ReLU())
+        self.stem = nn.Sequential(nn.Conv1d(in_ch, 8, 7, stride=2, padding=3, bias=False), nn.BatchNorm1d(8), nn.ReLU())
         self.blocks = nn.Sequential(_DS(8, 16, 5, 2), _DS(16, 32, 5, 2), _DS(32, 32, 3, 1))
         self.head = nn.Sequential(nn.Linear(64 + RR_DIM, 32), nn.ReLU(), nn.Linear(32, n_out))
     def forward(self, x, rr):
@@ -66,10 +66,8 @@ class TinyDS(nn.Module):
 
 ARCHS = {"cnn": CNN1D, "resnet": ResNet1D, "tiny": TinyDS}
 def build_model(arch: str, n_out: int, dropout: float = 0.3, inorm: bool = False, in_ch: int = 1) -> nn.Module:
-    if in_ch != 1:
-        assert arch == "cnn", "template (2-channel) input is implemented for the CNN only"
-        return CNN1D(n_out, dropout=dropout, inorm=inorm, in_ch=in_ch)
-    return ARCHS[arch](n_out, inorm=inorm) if arch == "tiny" else ARCHS[arch](n_out, dropout=dropout, inorm=inorm)
+    if arch == "tiny": return TinyDS(n_out, inorm=inorm, in_ch=in_ch)                 # in_ch = 2: template input (v3 CNN, v4 ResNet / TinyDS)
+    return ARCHS[arch](n_out, dropout=dropout, inorm=inorm, in_ch=in_ch)
 
 def count_params(m: nn.Module) -> int: return sum(p.numel() for p in m.parameters())
 

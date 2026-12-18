@@ -18,6 +18,12 @@ def build_tasks(cfg: dict) -> list[dict]:
         for v in ("ROC", "TM"): add3("cnn", v, abl, True)
         add3("cnn", "RJXTM", main, True)                                        # post-hoc extension (after the LightGBM and CNN-M test results were seen; deviation 14): CNN version of the best LightGBM arm, five main seeds
         return T
+    if cfg["mode"] == "v4":                                                    # addendum v4: H13 (ROC+TM for ResNet-1D and TinyDS, v1 recipe, 5 main seeds) and H12 (online/causal evaluation of the saved v3 ROC+TM models; no training)
+        for arch in ("tiny", "resnet"):
+            for s in main: T.append(dict(id=f"{arch}_ROCTM_s{s}", kind="torch", arch=arch, variant="ROCTM", seed=s, tta=True, noise=False, shift=False))
+        for arch in ("cnn", "lgbm"):
+            for s in main: T.append(dict(id=f"{arch}_ROCTMonline_s{s}", kind="online", arch=arch, variant="ROCTMonline", seed=s, tta=False, noise=False, shift=False))
+        return T
     if cfg["mode"] == "v2":                                                    # post-hoc stronger-baseline analysis: neural arms only, no noise / shift curves, no ResNet
         def add2(arch, variant, seeds):
             for s in seeds: T.append(dict(id=f"{arch}_{variant}_s{s}", kind="torch", arch=arch, variant=variant, seed=s, tta=True, noise=False, shift=False))

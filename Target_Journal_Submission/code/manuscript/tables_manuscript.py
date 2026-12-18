@@ -127,4 +127,58 @@ def v3hyp(ctx, sub):
             ["H11b", "removing ROC from LightGBM ROC+TM lowers F1_SV", "≥ 10/15 positive", cell("h11_tm"), ok(g("h11_tm_pos") >= 10)]]
     return ["", "Hypothesis", "Declared criterion", "Result (15 cells)", "Verdict"], rows, [0.45, 2.0, 1.6, 1.7, 0.75]
 
-TABLES = {"v3main": v3main, "v3cv": v3cv, "v3hyp": v3hyp, "v1v2": v1v2, "c2_components": c2_components, "noise": noise, "data": data, "detectors": detectors, "main_f1": main_f1, "c2_cnn": c2_cnn, "ablation": ablation, "efficiency": efficiency}
+def v4hyp(ctx, sub):
+    """Outcome of the hypotheses declared in addendum v4 (H12, H13, H14), computed from the statistics files with the declared criteria."""
+    D = ctx.D; ok = lambda b: "supported" if b else "not supported"; g = lambda k: D[f"v4_{k}"]
+    def cell(n): return f"{g(n + '_pos'):.0f}/{g(n + '_n'):.0f} positive; {g(n + '_sigpos'):.0f} significant" + (f"; {g(n + '_signeg'):.0f} significantly negative" if g(n + "_signeg") else "")
+    crit = "≥ 10/15 positive and ≥ 5/15 significant"
+    rows = [["H12a", "CNN ROC+TM, online (causal) > CNN standard", crit, cell("h12a"), ok(g("h12a_pos") >= 10 and g("h12a_sigpos") >= 5)],
+            ["H12b", "LightGBM ROC+TM, online (causal) > LightGBM standard", crit, cell("h12b"), ok(g("h12b_pos") >= 10 and g("h12b_sigpos") >= 5)],
+            ["H13", "TinyDS ROC+TM > TinyDS standard (v1)", crit, cell("h13_tiny"), ok(g("h13_tiny_pos") >= 10 and g("h13_tiny_sigpos") >= 5)],
+            ["H13", "ResNet-1D ROC+TM > ResNet-1D standard (v1)", crit, cell("h13_resnet"), ok(g("h13_resnet_pos") >= 10 and g("h13_resnet_sigpos") >= 5)],
+            ["H14", "indicator z predicts the loss of the standard LightGBM (Spearman ρ > 0, 95 % interval excluding 0)", "≥ 2 of 3 databases", f"{D['v4_h14_ok_lgbm_std']:.0f}/3 databases", ok(D["v4_h14_ok_lgbm_std"] >= 2)],
+            ["H12c", "online vs offline ROC+TM (descriptive)", "none declared", f"CNN {g('h12c_cnn_mean'):+.3f}, LightGBM {g('h12c_lgbm_mean'):+.3f} (mean difference over 15 cells)", "–"]]
+    return ["", "Hypothesis", "Declared criterion", "Result", "Verdict"], rows, [0.5, 2.1, 1.4, 1.9, 0.75]
+
+def v4arch(ctx, sub):
+    """End-to-end F1_SV of ResNet-1D and TinyDS: pre-registered standard and DAT models (v1) next to ROC+TM (addendum v4; v1 recipe, five seeds)."""
+    M4 = ctx.v4.M or {}; cols = [("v1:tiny:base", "TinyDS standard"), ("v1:tiny:JX+T", "TinyDS DAT"), ("v4:tiny:ROCTM", "TinyDS ROC+TM"), ("v1:resnet:base", "ResNet standard"), ("v1:resnet:JX+T", "ResNet DAT"), ("v4:resnet:ROCTM", "ResNet ROC+TM")]
+    rows = []
+    for db in ["ds2", "svdb", "incartdb"]:
+        for mode in MODES:
+            r = [DB_H[db] if mode == "annotation" else "", MODE_H[mode]]
+            for key, _ in cols:
+                e = M4.get(db, {}).get(key, {}).get(mode); r.append(f3(e["f1_sv_mean"]) if e else "–")
+            rows.append(r)
+    return ["Database", "Mode"] + [c[1] for c in cols], rows, [0.7, 0.85] + [0.8] * 6
+
+def v4ind(ctx, sub):
+    """H14: Spearman correlation between a label-free per-record indicator and the detector-induced loss (seen detectors pooled), per database; 95 % record-cluster bootstrap intervals."""
+    LI = ctx.v4.LI; rows = []
+    for mn in ("LightGBM standard (v1)", "CNN standard (v2)", "LightGBM ROC+TM (v3)", "CNN ROC+TM (v3)"):
+        for ds, lab in (("seen", "z (declared)"), ("sd_posthoc_seen", "scatter (post hoc)")):
+            e = LI["models"][mn][ds]; rows.append([mn if ds == "seen" else "", lab] + [f"{e[db]['rho']:+.2f} [{e[db]['ci95'][0]:+.2f}, {e[db]['ci95'][1]:+.2f}]" for db in ("ds2", "svdb", "incartdb")])
+    return ["Model", "Indicator", "MIT-BIH DS2", "SVDB", "INCART"], rows, [1.5, 1.2, 1.3, 1.3, 1.3]
+
+def hypsum(ctx, sub):
+    """One-page overview of all hypotheses of the three protocols (H1-H6 pre-registered; H7-H11 addendum v3; H12-H14 addendum v4) with their verdicts; H7-H14 are computed from the statistics files with the declared criteria."""
+    D = ctx.D; ok = lambda b: "supported" if b else "not supported"; g3 = lambda k: D[f"v3_{k}"]; g4 = lambda k: D[f"v4_{k}"]
+    two = lambda a, b: g3(a) >= 10 and g3(b) >= 5
+    rows = [["H1", "pre-registered", "detector-in-the-loop F1_SV of the standard CNN is lower than annotation-centred with every detector (gap > 0.02)", "not supported (only the weak Elgendi detector costs significantly)"],
+            ["H2a", "pre-registered", "the annotation offset alone discriminates V from N (AUC > 0.60)", "partly (lower interval bound > 0.60 on INCART only)"],
+            ["H2b", "pre-registered", "the CNN relies on the annotation alignment (Se_V falls when re-aligned)", "not supported"],
+            ["H3", "pre-registered", "DAT beats the standard CNN with every detector on every database", "not supported for the CNN; DAT helps LightGBM and logistic regression with Pan–Tompkins and Hamilton"],
+            ["H4", "pre-registered", "removing any DAT component lowers F1_SV", "supported only for the jitter J"],
+            ["H5", "pre-registered", "DAT degrades more slowly with noise", "not supported (electrode motion), weak (muscle artefact)"],
+            ["H6", "pre-registered", "the DAT advantage persists on external databases and for an unseen detector", "partly"],
+            ["H7", "addendum v3", "LightGBM ROC+TM beats LightGBM DAT", ok(two("h7_pos", "h7_sigpos"))],
+            ["H7b", "addendum v3", "LightGBM ROC+TM beats LightGBM standard", ok(two("h7b_pos", "h7b_sigpos")) + " (none significant on DS2)"],
+            ["H8", "addendum v3", "ROC+TM also improves the annotation-centred F1_SV of LightGBM", ok(g3("h8_pos") >= 2 and g3("h8_sigpos") >= 1) + " (one significant database)"],
+            ["H10", "addendum v3", "CNN ROC+TM beats the standard CNN", ok(two("h10_pos", "h10_sigpos"))],
+            ["H11", "addendum v3", "removing ROC or TM from LightGBM ROC+TM lowers F1_SV", ok(g3("h11_roc_pos") >= 10 and g3("h11_tm_pos") >= 10)],
+            ["H12", "addendum v4", "ROC+TM keeps its gain with causal (online) estimation (CNN, LightGBM)", ok(g4("h12a_pos") >= 10 and g4("h12a_sigpos") >= 5 and g4("h12b_pos") >= 10 and g4("h12b_sigpos") >= 5)],
+            ["H13", "addendum v4", "ROC+TM beats the standard model for ResNet-1D and TinyDS", ok(g4("h13_tiny_pos") >= 10 and g4("h13_tiny_sigpos") >= 5 and g4("h13_resnet_pos") >= 10 and g4("h13_resnet_sigpos") >= 5)],
+            ["H14", "addendum v4", "a label-free offset indicator predicts the detector-induced loss of the standard LightGBM", ok(D["v4_h14_ok_lgbm_std"] >= 2) + " (moderate correlations)"]]
+    return ["", "Source", "Hypothesis (abbreviated)", "Verdict"], rows, [0.45, 0.95, 3.2, 2.0]
+
+TABLES = {"hypsum": hypsum, "v4hyp": v4hyp, "v4arch": v4arch, "v4ind": v4ind, "v3main": v3main, "v3cv": v3cv, "v3hyp": v3hyp, "v1v2": v1v2, "c2_components": c2_components, "noise": noise, "data": data, "detectors": detectors, "main_f1": main_f1, "c2_cnn": c2_cnn, "ablation": ablation, "efficiency": efficiency}

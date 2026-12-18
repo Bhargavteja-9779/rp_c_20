@@ -87,7 +87,7 @@ def _worker(args):
 def stage_train_eval(cfg: dict, workers: int | None = None, only: list[str] | None = None):
     import multiprocessing as mp
     from concurrent.futures import ProcessPoolExecutor, as_completed
-    tasks = build_tasks(cfg)
+    tasks = [t for t in build_tasks(cfg) if t["kind"] != "online"]              # online tasks (addendum v4) re-use saved models and run in stage_online
     if only: tasks = [t for t in tasks if any(t["id"].startswith(o) for o in only)]
     # record names (for stats) – written once from the parent
     (Path(cfg["paths"]["results"]) / "counts").mkdir(parents=True, exist_ok=True); Path(cfg["paths"]["models"]).mkdir(parents=True, exist_ok=True)
@@ -104,3 +104,28 @@ def stage_train_eval(cfg: dict, workers: int | None = None, only: list[str] | No
             tid, status, sec = f.result(); n_done += 1
             log(cfg, f"[{n_done}/{len(tasks)}] {tid}: {status[:300]} ({sec:.0f}s; elapsed {(time.time()-t0)/60:.1f} min)")
             if status.startswith("ERROR"): raise RuntimeError(f"{tid}: {status}")
+
+
+def stage_online(cfg: dict):
+    """Addendum v4, H12: causal (online) estimation of ROC offset and record template for the saved v3 ROC+TM models (CNN and LightGBM, main seeds); counts in the same format as run_task."""
+    import pickle, torch
+    from .evaluation.online import evaluate_online
+    from .models.cnn import build_model
+    from .config import load_config
+    torch.set_num_threads(2); v3 = load_config("v3"); res = Path(cfg["paths"]["results"]) / "counts"; res.mkdir(parents=True, exist_ok=True)
+    S = {"test": {"ds2": [get_record("mitdb", r, cfg) for r in records_for("mitdb", cfg, "ds2_full")], "svdb": [get_record("svdb", r, cfg) for r in records_for("svdb", cfg)],
+                  "incartdb": [get_record("incartdb", r, cfg) for r in records_for("incartdb", cfg)]}}                  # same record order as run_task
+    if not (res / "_records.json").exists(): json.dump({k: [r.name for r in v] for k, v in S["test"].items()}, open(res / "_records.json", "w"))
+    modes = ["annotation"] + DETECTORS
+    for task in [t for t in build_tasks(cfg) if t["kind"] == "online"]:
+        out = res / f"{task['id']}.npz"
+        if out.exists(): continue
+        t0 = time.time(); mdir = Path(v3["paths"]["models"]); tc = v3.get("train", {})
+        if task["arch"] == "lgbm": pred = pickle.load(open(mdir / f"lgbm_ROCTM_s{task['seed']}.pkl", "rb"))
+        else:
+            m = build_model("cnn", 4, tc.get("dropout", 0.3), tc.get("inorm", False), in_ch=2); m.load_state_dict(torch.load(mdir / f"cnn_ROCTM_s{task['seed']}.pt", map_location="cpu")); pred = TorchPredictor(m, 4, tm=True)
+        pred.tm = True; pred.roc = True; r = {}
+        for dbk, recs in S["test"].items():
+            for mode, (conf, fp) in evaluate_online(pred, recs, modes, cfg).items(): r[f"{dbk}|{mode}|0|conf"] = conf.astype(np.int32); r[f"{dbk}|{mode}|0|fp"] = fp.astype(np.int32)
+        np.savez_compressed(out, **r); json.dump({"task": task, "total_sec": time.time() - t0, "protocol": "block 30 s, trailing window 300 s, start-up 60 s, min 20 beats"}, open(out.with_suffix(".json"), "w"))
+        log(cfg, f"online {task['id']} done ({time.time() - t0:.0f}s)")

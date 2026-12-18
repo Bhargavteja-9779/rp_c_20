@@ -212,6 +212,42 @@ def fig_v3_roc(d: Path, R: dict):
     fig.legend([Line2D([0], [0], marker="o", color="w", markerfacecolor=C["grey"], markersize=4), Line2D([0], [0], marker="o", color="w", markerfacecolor=C["blue"], markersize=4)], ["Raw detector output", "After ROC"], loc="upper center", ncol=2, fontsize=7.5, bbox_to_anchor=(0.5, 1.06))
     fig.tight_layout(); _save(fig, d, "fig14_v3_roc_offsets")
 
+V4_STYLE = {"cnn": [("v2:cnn:base", "Standard", C["grey"]), ("v3:cnn:ROCTM", "ROC+TM, offline", C["blue"]), ("v4:cnn:ROCTMonline", "ROC+TM, online (causal)", C["aqua"])],
+            "lgbm": [("v1:lgbm:base", "Standard", C["grey"]), ("v3:lgbm:ROCTM", "ROC+TM, offline", C["blue"]), ("v4:lgbm:ROCTMonline", "ROC+TM, online (causal)", C["aqua"])]}
+
+def fig_v4_online(d: Path, M4: dict):
+    """Addendum v4, H12: end-to-end F1_SV of the standard model, offline ROC+TM and online (causal) ROC+TM, CNN (top) and LightGBM (bottom). Bars: seed mean; error bars: 95 % record-cluster bootstrap."""
+    fig, axs = plt.subplots(2, 3, figsize=(7.4, 4.6), sharey=True); w = 0.26
+    for r, arch in enumerate(("cnn", "lgbm")):
+        for ax, db in zip(axs[r], ["ds2", "svdb", "incartdb"]):
+            for k, (key, lab, col) in enumerate(V4_STYLE[arch]):
+                xs, ys, lo, hi = [], [], [], []
+                for i, m in enumerate(MODES):
+                    e = M4.get(db, {}).get(key, {}).get(m)
+                    if e: xs.append(i + (k - 1) * w); ys.append(e["f1_sv_mean"]); lo.append(e["f1_sv_mean"] - e["f1_sv_ci95"][0]); hi.append(e["f1_sv_ci95"][1] - e["f1_sv_mean"])
+                ax.bar(xs, ys, width=w * 0.92, color=col, label=lab, edgecolor="white", linewidth=0.6); ax.errorbar(xs, ys, yerr=[lo, hi], fmt="none", ecolor=INK, elinewidth=0.6, capsize=1.2)
+            ax.set_xticks(range(len(MODES))); ax.set_xticklabels([MODE_LABEL[m] for m in MODES], rotation=40, ha="right"); ax.set_ylim(0, 1.0)
+            if r == 0: ax.set_title(DB_LABEL[db], pad=4)
+        axs[r][0].set_ylabel("End-to-end F1$_{SV}$ (" + ("CNN" if arch == "cnn" else "LightGBM") + ")")
+    h, l = axs[0][0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, fontsize=7.5, bbox_to_anchor=(0.5, 1.03))
+    fig.text(0.99, -0.01, "* detector never used to build training offset / false-alarm pools. Error bars: 95% record-cluster bootstrap interval.", ha="right", fontsize=6.3, color="#555555")
+    fig.tight_layout(rect=(0, 0, 1, 0.96)); _save(fig, d, "fig15_v4_online")
+
+def fig_v4_indicator(d: Path, LI: dict):
+    """Addendum v4, H14: per-record loss (matched-beat error with the detector minus with the annotation) against two label-free indicators, LightGBM standard vs ROC+TM; seen detectors pooled."""
+    fig, axs = plt.subplots(2, 3, figsize=(7.4, 4.4), sharey="row"); rows = (("seen", "|offset - training convention| (samples)  [declared]"), ("sd_posthoc_seen", "within-record scatter of detector centres (samples)  [post hoc]"))
+    for r, (dset, xl) in enumerate(rows):
+        for ax, db in zip(axs[r], ["ds2", "svdb", "incartdb"]):
+            for mname, col, lab in (("LightGBM standard (v1)", C["grey"], "Standard"), ("LightGBM ROC+TM (v3)", C["blue"], "ROC+TM")):
+                pr = LI["pairs"][mname][dset][db]; ax.scatter(pr["x"], pr["y"], s=5, color=col, alpha=0.45, linewidths=0, label=lab)
+            rho = [LI["models"][m][dset][db]["rho"] for m in ("LightGBM standard (v1)", "LightGBM ROC+TM (v3)")]
+            ax.axhline(0, color=INK, linewidth=0.5); ax.text(0.97, 0.96, f"Spearman ρ: {rho[0]:.2f} / {rho[1]:.2f}", transform=ax.transAxes, ha="right", va="top", fontsize=6.6)
+            ax.set_xlabel(xl if db == "svdb" else "", fontsize=6.8)
+            if r == 0: ax.set_title(DB_LABEL[db], pad=4)
+        axs[r][0].set_ylabel("Loss\n(error with detector\n- error with annotation)", fontsize=6.8); axs[r][0].set_ylim(-0.4, 0.6)
+    h, l = axs[0][0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=2, fontsize=7.5, bbox_to_anchor=(0.5, 1.03), markerscale=2)
+    fig.tight_layout(rect=(0, 0, 1, 0.96)); _save(fig, d, "fig16_v4_loss_indicator")
+
 def make_figures(cfg: dict, fig_dir: Path | None = None):
     _style(); res = Path(cfg["paths"]["results"]); d = fig_dir or (res.parent / "figures" if cfg["mode"] == "full" else res / "figures")
     M, ST, N, S, A, E = (_load(res, f) for f in ["metrics.json", "statistics.json", "noise_robustness.json", "shift_curves.json", "audit/audit.json", "efficiency.json"])
@@ -231,4 +267,8 @@ def make_figures(cfg: dict, fig_dir: Path | None = None):
     M3, R3 = (_load(r3, f) for f in ("metrics.json", "roc_offsets.json"))
     if M3: fig_v3_modes(d, M3)
     if R3: fig_v3_roc(d, R3)
+    r4 = res.parent / "results_v4"                                                         # v4 addendum figures
+    M4, LI4 = (_load(r4, f) for f in ("metrics.json", "loss_indicator.json"))
+    if M4 and any("v4:cnn:ROCTMonline" in v for v in M4.values()): fig_v4_online(d, M4)
+    if LI4 and "pairs" in LI4: fig_v4_indicator(d, LI4)
     return d

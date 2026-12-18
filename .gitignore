@@ -11,3 +11,4 @@ project/results_quick/
 *.log.tmp
 project/results_lgbmctl/models/
 project/results_v3/models/
+project/results_v4/models/

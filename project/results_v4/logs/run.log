@@ -1,0 +1,29 @@
+04:50:51 mode=v4 stages=['train'] hardware={"platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+04:51:00 train/eval: 10 tasks, 3 workers
+04:51:11 mode=v4 stages=['online'] hardware={"platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+04:53:17 [1/10] tiny_ROCTM_s33: done (135s; elapsed 2.3 min)
+04:53:19 [2/10] tiny_ROCTM_s11: done (137s; elapsed 2.3 min)
+04:53:21 [3/10] tiny_ROCTM_s22: done (139s; elapsed 2.3 min)
+04:54:49 online cnn_ROCTMonline_s11 done (218s)
+04:55:39 [4/10] tiny_ROCTM_s44: done (141s; elapsed 4.6 min)
+04:55:40 [5/10] tiny_ROCTM_s55: done (141s; elapsed 4.7 min)
+04:58:42 online cnn_ROCTMonline_s22 done (233s)
+05:02:03 online cnn_ROCTMonline_s33 done (201s)
+05:05:20 online cnn_ROCTMonline_s44 done (197s)
+05:08:48 online cnn_ROCTMonline_s55 done (208s)
+05:13:11 online lgbm_ROCTMonline_s11 done (263s)
+05:17:30 online lgbm_ROCTMonline_s22 done (259s)
+05:21:57 online lgbm_ROCTMonline_s33 done (267s)
+05:26:22 online lgbm_ROCTMonline_s44 done (265s)
+05:29:40 [6/10] resnet_ROCTM_s11: done (2179s; elapsed 38.7 min)
+05:30:54 online lgbm_ROCTMonline_s55 done (273s)
+05:30:55 finished in 39.8 min
+05:31:58 [7/10] resnet_ROCTM_s22: done (2180s; elapsed 41.0 min)
+05:32:11 [8/10] resnet_ROCTM_s33: done (2191s; elapsed 41.2 min)
+05:32:51 mode=v4 stages=['analysis'] hardware={"platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+05:33:06 finished in 0.3 min
+06:05:02 [9/10] resnet_ROCTM_s44: done (2122s; elapsed 74.0 min)
+06:07:08 [10/10] resnet_ROCTM_s55: done (2110s; elapsed 76.1 min)
+06:07:09 finished in 76.3 min
+06:07:20 mode=v4 stages=['analysis'] hardware={"platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+06:07:24 finished in 0.1 min

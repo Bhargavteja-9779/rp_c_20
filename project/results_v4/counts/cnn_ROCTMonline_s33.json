@@ -1,0 +1,1 @@
+{"task": {"id": "cnn_ROCTMonline_s33", "kind": "online", "arch": "cnn", "variant": "ROCTMonline", "seed": 33, "tta": false, "noise": false, "shift": false}, "total_sec": 200.93202686309814, "protocol": "block 30 s, trailing window 300 s, start-up 60 s, min 20 beats"}

@@ -291,3 +291,55 @@ def stage_analysis_v3(cfg: dict):
         w = csv.writer(fh); w.writerow(["comparison", "db", "A", "B", "metric", "tag", "F1 A", "F1 B", "delta (A - B)", "ci_lo", "ci_hi", "p_holm", "n_seeds"])
         for x in stats: w.writerow([x["ctype"], x["db"], x["A"], x["B"], x["metric"], x["tag"], f"{x['point_a']:.4f}", f"{x['point_b']:.4f}", f"{x['estimate']:.4f}", f"{x['ci_lo']:.4f}", f"{x['ci_hi']:.4f}", f"{x['p_holm']:.4f}", x["n_seeds"]])
     print(f"v3 analysis: {len(stats)} comparisons", flush=True)
+
+
+def stage_analysis_v4(cfg: dict):
+    """Addendum v4 (experiments/PREREGISTRATION_ADDENDUM_v4.md): H12 online (causal) ROC+TM of the saved v3 models, H13 ROC+TM for ResNet-1D and TinyDS (v1 recipe) against the v1 models,
+    same paired record-cluster bootstrap resamples as v1-v3, Holm within (comparison type, database)."""
+    from .config import load_config
+    st = {"v1": load_all(load_config("full"))[0], "v2": load_all(load_config("v2"))[0], "v3": load_all(load_config("v3"))[0]}; st["v4"], _, names, _ = load_all(cfg)
+    res_dir = Path(cfg["paths"]["results"]); B, seed = cfg["bootstrap"]["B"], cfg["bootstrap"]["seed"]; Ws = {}
+    def W(R):
+        if R not in Ws: Ws[R] = bootstrap_weights(R, B, seed)
+        return Ws[R]
+    def ent(src, m, db, mode):
+        e = st[src].get(m, {}).get(db, {}).get(mode); return e if e and e["seeds"] else None
+    stats, summary = [], {}
+    def cmp(ctype, db, A, B_, mode, tag=""):
+        ea, eb = ent(A[0], A[1], db, mode), ent(B_[0], B_[1], db, mode)
+        if ea is None or eb is None: return
+        common = sorted(set(ea["seeds"]) & set(eb["seeds"]))
+        if not common: return
+        a, b = _stack(ea, common), _stack(eb, common); R = a[0].shape[1]
+        r = paired_boot(a, b, "f1_sv", W(R), None); wc = wilcoxon_paired(record_error_rate(a[0]), record_error_rate(b[0]))
+        stats.append({"ctype": ctype, "db": db, "A": f"{A[0]}:{A[1]}@{mode}", "B": f"{B_[0]}:{B_[1]}@{mode}", "metric": "f1_sv", "tag": tag, "n_seeds": len(common), "n_records": R, **r, "wilcoxon_p": wc["p"], "rank_biserial": wc["rank_biserial"], "wilcoxon_n": wc["n"]})
+    ON_C, ON_L, OFF_C, OFF_L = ("v4", "cnn:ROCTMonline"), ("v4", "lgbm:ROCTMonline"), ("v3", "cnn:ROCTM"), ("v3", "lgbm:ROCTM")
+    STD_C, STD_L, DAT_C, DAT_L = ("v2", "cnn:base"), ("v1", "lgbm:base"), ("v2", "cnn:JX+T"), ("v1", "lgbm:JX")
+    for db in DBS:
+        for d in ["annotation"] + DETS:
+            ann = "_annotation" if d == "annotation" else ""
+            cmp("H12a_cnnOnline_vs_standard" + ann, db, ON_C, STD_C, d, "cnn"); cmp("H12b_lgbmOnline_vs_standard" + ann, db, ON_L, STD_L, d, "lgbm")
+            cmp("H12c_cnnOnline_vs_offline" + ann, db, ON_C, OFF_C, d, "cnn"); cmp("H12c_lgbmOnline_vs_offline" + ann, db, ON_L, OFF_L, d, "lgbm")
+            cmp("H12d_cnnOnline_vs_DAT" + ann, db, ON_C, DAT_C, d, "cnn"); cmp("H12d_lgbmOnline_vs_DAT" + ann, db, ON_L, DAT_L, d, "lgbm")
+            for arch in ("tiny", "resnet"):
+                cmp("H13_ROCTM_vs_standard" + ann, db, ("v4", f"{arch}:ROCTM"), ("v1", f"{arch}:base"), d, arch)
+                cmp("H13b_ROCTM_vs_DAT" + ann, db, ("v4", f"{arch}:ROCTM"), ("v1", f"{arch}:JX+T"), d, arch)
+    fam = defaultdict(list)
+    for i, s in enumerate(stats): fam[(s["ctype"], s["db"], s["tag"])].append(i)
+    for idx in fam.values():
+        for key, pk in (("p_holm", "p_boot"), ("wilcoxon_p_holm", "wilcoxon_p")):
+            for k, p in zip(idx, holm([stats[i][pk] for i in idx])): stats[k][key] = p
+    for src, m in (ON_C, ON_L, OFF_C, OFF_L, STD_C, STD_L, DAT_C, DAT_L, ("v4", "tiny:ROCTM"), ("v4", "resnet:ROCTM"), ("v1", "tiny:base"), ("v1", "tiny:JX+T"), ("v1", "resnet:base"), ("v1", "resnet:JX+T")):
+        for db in DBS:
+            for mode in ["annotation"] + DETS:
+                e = ent(src, m, db, mode)
+                if e is None: continue
+                conf, fp, seeds = _stack(e); mt = metrics_pooled(conf.sum(1), fp.sum(1)); pt, bt = pooled_metric(conf, fp, "f1_sv", None, W(conf.shape[1]))
+                summary.setdefault(db, {}).setdefault(f"{src}:{m}", {})[mode] = {"f1_sv_mean": pt, "f1_sv_ci95": [float(np.percentile(bt, 2.5)), float(np.percentile(bt, 97.5))], "n_seeds": len(seeds), "n_records": int(conf.shape[1]),
+                    "f1_sv_sd_seeds": float(np.std(mt["f1_sv"], ddof=1)) if len(seeds) > 1 else None, "missed": float(mt["missed"].mean()), "false_det": float(mt["false_det"].mean())}
+    json.dump(stats, open(res_dir / "statistics.json", "w"), indent=1); json.dump(summary, open(res_dir / "metrics.json", "w"), indent=1)
+    tdir = res_dir / "tables"; tdir.mkdir(exist_ok=True)
+    with open(tdir / "table_v4_comparisons.csv", "w", newline="") as fh:
+        w = csv.writer(fh); w.writerow(["comparison", "db", "A", "B", "metric", "tag", "F1 A", "F1 B", "delta (A - B)", "ci_lo", "ci_hi", "p_holm", "n_seeds"])
+        for x in stats: w.writerow([x["ctype"], x["db"], x["A"], x["B"], x["metric"], x["tag"], f"{x['point_a']:.4f}", f"{x['point_b']:.4f}", f"{x['estimate']:.4f}", f"{x['ci_lo']:.4f}", f"{x['ci_hi']:.4f}", f"{x['p_holm']:.4f}", x["n_seeds"]])
+    print(f"v4 analysis: {len(stats)} comparisons", flush=True)
