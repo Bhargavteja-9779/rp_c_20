@@ -31,6 +31,10 @@ if (P / "results_lgbmctl").exists():
 if (P / "results_v3").exists():                                                              # v3 addendum: record-relative representation (DS1-only CV, confirmatory test run, ROC-offset analysis)
     for f in ("metrics.json", "statistics.json", "dev_cv_lgbm.json", "dev_cv_cnn.json", "roc_offsets.json", "vfp_by_record.json", "posthoc_template_swap.json"): cp(P / "results_v3" / f, res / "v3" / f)
     cp(P / "results_v3" / "counts", res / "v3" / "counts"); cp(P / "results_v3" / "logs", res / "v3" / "experiment_logs"); cp(P / "results_v3" / "tables", T / "tables" / "v3")
+if (P / "results_v5").exists():                                                              # v5 addendum: fresh database (LTDB) and self-check referral
+    for f in ("metrics.json", "statistics.json", "referral.json", "referral_baselines.json"): cp(P / "results_v5" / f, res / "v5" / f)
+    cp(P / "results_v5" / "segments_posthoc", res / "v5" / "segments_posthoc")
+    cp(P / "results_v5" / "counts", res / "v5" / "counts"); cp(P / "results_v5" / "segments", res / "v5" / "segments"); cp(P / "results_v5" / "logs", res / "v5" / "experiment_logs")
 if (P / "results_v4").exists():                                                              # v4 addendum: online operation, other architectures, label-free loss indicator
     for f in ("metrics.json", "statistics.json", "loss_indicator.json"): cp(P / "results_v4" / f, res / "v4" / f)
     cp(P / "results_v4" / "counts", res / "v4" / "counts"); cp(P / "results_v4" / "logs", res / "v4" / "experiment_logs"); cp(P / "results_v4" / "tables", T / "tables" / "v4")
@@ -42,4 +46,5 @@ sup = T / "supplementary"; cp(P / "supplementary", sup); cp(P / "experiments" / 
 cp(P / "results" / "audit" / "hardcoded_numbers.txt", sup / "hardcoded_numbers_audit.txt")
 cp(P / "experiments" / "PREREGISTRATION_ADDENDUM_v3.md", sup / "PREREGISTRATION_ADDENDUM_v3.md")
 cp(P / "experiments" / "PREREGISTRATION_ADDENDUM_v4.md", sup / "PREREGISTRATION_ADDENDUM_v4.md")
+cp(P / "experiments" / "PREREGISTRATION_ADDENDUM_v5.md", sup / "PREREGISTRATION_ADDENDUM_v5.md")
 print("assembled", T)

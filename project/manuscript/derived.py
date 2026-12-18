@@ -1,5 +1,6 @@
 """Derived scalar values used in the manuscript text (computed from the result files only)."""
 import numpy as np
+DETS5 = ("xqrs", "pantompkins1985", "hamilton2002", "elgendi2010", "rodrigues2021")
 SEEN = ["xqrs", "pantompkins1985", "hamilton2002"]
 def compute(ctx) -> dict:
     D = {}
@@ -125,6 +126,50 @@ def compute(ctx) -> dict:
             D[f"v4_h14_ok_{suf}"] = float(sum(z[db]["rho"] > 0 and z[db]["ci95"][0] > 0 for db in z)); D[f"v4_h14_sd_gt_{suf}"] = float(sum(sd[db]["rho"] > z[db]["rho"] for db in z))
             D[f"v4_h14_sdok_{suf}"] = float(sum(sd[db]["rho"] > 0 and sd[db]["ci95"][0] > 0 for db in sd))
             D[f"v4_h14_zmin_{suf}"], D[f"v4_h14_zmax_{suf}"] = min(z[db]["rho"] for db in z), max(z[db]["rho"] for db in z); D[f"v4_h14_sdmin_{suf}"], D[f"v4_h14_sdmax_{suf}"] = min(sd[db]["rho"] for db in sd), max(sd[db]["rho"] for db in sd)
+    S5 = getattr(getattr(ctx, "v5", None), "S", None)
+    if S5:                                                                  # v5 addendum, H15: fresh database (LTDB), 5 detector cells per comparison, primary metric F1_V
+        for name, ct in (("h15a", "H15a_cnn_ROCTM_vs_standard"), ("h15b", "H15b_lgbm_ROCTM_vs_standard"), ("h15c", "H15c_lgbm_RJXTM_vs_DAT"), ("h15c_t", "H15c_lgbm_RJXTM_vs_DAT_withT"), ("h15d_tiny", "H15d_tiny_ROCTM_vs_standard"), ("h15d_resnet", "H15d_resnet_ROCTM_vs_standard"),
+                         ("x_lgbm_dat", "X_lgbm_ROCTM_vs_DAT"), ("x_cnn_dat", "X_cnn_ROCTM_vs_DAT"), ("x_tiny_dat", "X_tiny_ROCTM_vs_DAT"), ("x_resnet_dat", "X_resnet_ROCTM_vs_DAT"), ("x_lgbm_rjx", "X_lgbm_RJXTM_vs_standard"), ("x_cnn_rjx", "X_cnn_RJXTM_vs_standard"), ("x_cnn_rjx_dat", "X_cnn_RJXTM_vs_DAT")):
+            h = [x for x in S5 if x["ctype"] == ct and x["mode"] != "annotation"]; a = [x for x in S5 if x["ctype"] == ct and x["mode"] == "annotation"]
+            if not h: continue
+            e = [x["f1_V"]["estimate"] for x in h]
+            D[f"v5_{name}_n"], D[f"v5_{name}_pos"], D[f"v5_{name}_neg"] = float(len(h)), float(sum(v > 0 for v in e)), float(sum(v < 0 for v in e))
+            D[f"v5_{name}_cipos"], D[f"v5_{name}_cineg"] = float(sum(x["f1_V"]["ci_lo"] > 0 for x in h)), float(sum(x["f1_V"]["ci_hi"] < 0 for x in h))
+            D[f"v5_{name}_min"], D[f"v5_{name}_max"], D[f"v5_{name}_mean"] = min(e), max(e), float(np.mean(e))
+            D[f"v5_{name}_sv_pos"] = float(sum(x["f1_SV"]["estimate"] > 0 for x in h))
+            if a: D[f"v5_{name}_ann"], D[f"v5_{name}_ann_cipos"] = a[0]["f1_V"]["estimate"], float(a[0]["f1_V"]["ci_lo"] > 0)
+    R5 = getattr(getattr(ctx, "v5", None), "REF", None)
+    if R5:                                                                  # v5 addendum, H16: self-check referral (q = 20 %), cells = database x detector
+        SEENd = ("xqrs", "pantompkins1985", "hamilton2002"); cells = R5["cells"]
+        for arm, nm in (("lgbm:base", "lgbm_std"), ("cnn:base", "cnn_std"), ("lgbm:ROCTM", "lgbm_m"), ("cnn:ROCTM", "cnn_m")):
+            seen = [cells[db][d]["q"]["0.2"][arm] for db in ("ds2", "svdb", "incartdb") for d in SEENd]; dl = [x["delta"] for x in seen]
+            D[f"v5_h16_{nm}_n"], D[f"v5_h16_{nm}_pos"], D[f"v5_h16_{nm}_cipos"] = float(len(seen)), float(sum(v > 0 for v in dl)), float(sum(x["ci"][0] > 0 for x in seen))
+            D[f"v5_h16_{nm}_min"], D[f"v5_h16_{nm}_max"], D[f"v5_h16_{nm}_mean"] = min(dl), max(dl), float(np.mean(dl))
+            for db in ("ds2", "svdb", "incartdb", "ltdb"):
+                dd = [cells[db][d]["q"]["0.2"][arm]["delta"] for d in SEENd]; D[f"v5_h16_{nm}_{db}_mean"] = float(np.mean(dd)); D[f"v5_h16_{nm}_{db}_pos"] = float(sum(v > 0 for v in dd))
+            al = [cells[db][d]["q"]["0.2"][arm]["delta"] for db in ("ds2", "svdb", "incartdb") for d in DETS5]; D[f"v5_h16_{nm}_all5_pos"], D[f"v5_h16_{nm}_all5_n"] = float(sum(v > 0 for v in al)), float(len(al))
+            lt = [cells["ltdb"][d]["q"]["0.2"][arm] for d in SEENd]; D[f"v5_h16_{nm}_lt_pos"] = float(sum(x["delta"] > 0 for x in lt)); D[f"v5_h16_{nm}_lt_cipos"] = float(sum(x["ci"][0] > 0 for x in lt))
+            D[f"v5_h16_{nm}_rand"] = float(np.mean([cells[db][d]["random20"][arm] for db in ("ds2", "svdb", "incartdb") for d in SEENd]))
+            D[f"v5_h16_{nm}_s1"] = float(np.mean([cells[db][d]["S1_20"][arm] for db in ("ds2", "svdb", "incartdb") for d in SEENd])); D[f"v5_h16_{nm}_u1"] = float(np.mean([cells[db][d]["U1_20"][arm] for db in ("ds2", "svdb", "incartdb") for d in SEENd]))
+            D[f"v5_h16_{nm}_orac"] = float(np.mean([cells[db][d]["oracle20"][arm] for db in ("ds2", "svdb", "incartdb") for d in SEENd]))
+            for qq, tag in (("0.1", "q10"), ("0.3", "q30")): D[f"v5_h16_{nm}_{tag}"] = float(np.mean([cells[db][d]["q"][qq][arm]["delta"] for db in ("ds2", "svdb", "incartdb") for d in SEENd]))
+        for arm, nm in (("lgbm:base", "lgbm_std"), ("cnn:base", "cnn_std")):
+            rr = [cells[db][d]["spearman_C_err"][arm] for db in ("ds2", "svdb", "incartdb") for d in DETS5]
+            D[f"v5_h16_{nm}_rho_n"], D[f"v5_h16_{nm}_rho_pos"], D[f"v5_h16_{nm}_rho_min"], D[f"v5_h16_{nm}_rho_med"], D[f"v5_h16_{nm}_rho_max"] = float(len(rr)), float(sum(v > 0 for v in rr)), min(rr), float(np.median(rr)), max(rr)
+            for d, tag in (("elgendi2010", "elg"), ("rodrigues2021", "rod")):
+                v = [cells[db][d]["q"]["0.2"][arm]["delta"] for db in ("ds2", "svdb", "incartdb", "ltdb")]; D[f"v5_h16_{nm}_{tag}_pos"], D[f"v5_h16_{nm}_{tag}_mean"], D[f"v5_h16_{nm}_{tag}_n"] = float(sum(x > 0 for x in v)), float(np.mean(v)), float(len(v))
+        D["v5_h16_share"] = float(np.mean([cells[db][d]["sv_share_referred"] for db in ("ds2", "svdb", "incartdb") for d in SEENd]))
+        D["v5_h16_a_met"] = float(D["v5_h16_lgbm_std_pos"] >= 6 and D["v5_h16_lgbm_std_cipos"] >= 3); D["v5_h16_b_met"] = float(D["v5_h16_cnn_std_pos"] >= 6 and D["v5_h16_cnn_std_cipos"] >= 3)
+        D["v5_h16_c_met"] = float(D["v5_h16_lgbm_std_lt_pos"] >= 2 and D["v5_h16_cnn_std_lt_pos"] >= 2)
+    BL = getattr(getattr(ctx, "v5", None), "BL", None)                      # post-hoc baselines (results_v5/referral_baselines.json): point estimates only
+    if BL:
+        bc = BL["cells"]; cells12 = [(db, d) for db in ("ds2", "svdb", "incartdb", "ltdb") for d in ("xqrs", "pantompkins1985", "hamilton2002")]
+        for arm, nm in (("lgbm:base", "lgbm"), ("cnn:base", "cnn")):
+            for sc, tag in (("C", "c"), ("confidence", "conf"), ("noise", "noise")):
+                v = [bc[db][d][sc][arm] for db, d in cells12]; D[f"v5_bl_{nm}_{tag}_pos"], D[f"v5_bl_{nm}_{tag}_n"], D[f"v5_bl_{nm}_{tag}_mean"] = float(sum(x > 0 for x in v)), float(len(v)), float(np.mean(v))
+                for db in ("ds2", "svdb", "incartdb", "ltdb"): D[f"v5_bl_{nm}_{tag}_{db}"] = float(np.mean([bc[db][d][sc][arm] for d in ("xqrs", "pantompkins1985", "hamilton2002")]))
+            D[f"v5_bl_{nm}_conf_gt_c"] = float(sum(bc[db][d]["confidence"][arm] > bc[db][d]["C"][arm] for db, d in cells12)); D[f"v5_bl_{nm}_noise_gt_c"] = float(sum(bc[db][d]["noise"][arm] > bc[db][d]["C"][arm] for db, d in cells12))
+            D[f"v5_bl_{nm}_rho_med"] = float(np.median([bc[db][d]["C_conf_spearman"][arm] for db, d in cells12])); D[f"v5_bl_{nm}_c_gt_conf"] = float(sum(bc[db][d]["C"][arm] > bc[db][d]["confidence"][arm] for db, d in cells12))
     VF = getattr(getattr(ctx, "v3", None), "V", None)
     if VF and "ds2" in VF and "v2:cnn:base" in VF["ds2"] and "v3:cnn:ROCTM" in VF["ds2"]:
         D["v3_vfp_cut_ds2"] = 1 - VF["ds2"]["v3:cnn:ROCTM"]["total_nonV_predicted_V"] / VF["ds2"]["v2:cnn:base"]["total_nonV_predicted_V"]

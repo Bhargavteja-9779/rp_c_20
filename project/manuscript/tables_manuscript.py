@@ -161,7 +161,7 @@ def v4ind(ctx, sub):
     return ["Model", "Indicator", "MIT-BIH DS2", "SVDB", "INCART"], rows, [1.5, 1.2, 1.3, 1.3, 1.3]
 
 def hypsum(ctx, sub):
-    """One-page overview of all hypotheses of the three protocols (H1-H6 pre-registered; H7-H11 addendum v3; H12-H14 addendum v4) with their verdicts; H7-H14 are computed from the statistics files with the declared criteria."""
+    """One-page overview of all hypotheses of the three protocols (H1-H6 pre-registered; H7-H11 addendum v3; H12-H14 addendum v4; H15-H16 addendum v5) with their verdicts; H7-H16 are computed from the statistics files with the declared criteria."""
     D = ctx.D; ok = lambda b: "supported" if b else "not supported"; g3 = lambda k: D[f"v3_{k}"]; g4 = lambda k: D[f"v4_{k}"]
     two = lambda a, b: g3(a) >= 10 and g3(b) >= 5
     rows = [["H1", "pre-registered", "detector-in-the-loop F1_SV of the standard CNN is lower than annotation-centred with every detector (gap > 0.02)", "not supported (only the weak Elgendi detector costs significantly)"],
@@ -179,6 +179,57 @@ def hypsum(ctx, sub):
             ["H12", "addendum v4", "ROC+TM keeps its gain with causal (online) estimation (CNN, LightGBM)", ok(g4("h12a_pos") >= 10 and g4("h12a_sigpos") >= 5 and g4("h12b_pos") >= 10 and g4("h12b_sigpos") >= 5)],
             ["H13", "addendum v4", "ROC+TM beats the standard model for ResNet-1D and TinyDS", ok(g4("h13_tiny_pos") >= 10 and g4("h13_tiny_sigpos") >= 5 and g4("h13_resnet_pos") >= 10 and g4("h13_resnet_sigpos") >= 5)],
             ["H14", "addendum v4", "a label-free offset indicator predicts the detector-induced loss of the standard LightGBM", ok(D["v4_h14_ok_lgbm_std"] >= 2) + " (moderate correlations)"]]
+    if "v5_h15a_pos" in D:
+        g5 = lambda k: D[f"v5_{k}"]
+        rows += [["H15", "addendum v5", "on a database no earlier analysis had used (LTDB), ROC+TM beats the standard model (CNN, LightGBM, TinyDS, ResNet-1D; F1_V, 4 of 5 detectors each)", ok(all(g5(k) >= 4 for k in ("h15a_pos", "h15b_pos", "h15d_tiny_pos", "h15d_resnet_pos")))],
+                 ["H15c", "addendum v5", "on LTDB, LightGBM ROC+TM+J+X beats LightGBM DAT (4 of 5 detectors)", ok(g5("h15c_pos") >= 4)],
+                 ["H16", "addendum v5", "the self-check (refer the 20 % least reliable segments) raises F1 of the segments kept: standard LightGBM and CNN on the three test databases (≥ 6/9 cells, ≥ 3 with interval above 0) and on LTDB (≥ 2/3 detectors)", ok(g5("h16_a_met") and g5("h16_b_met") and g5("h16_c_met"))]]
     return ["", "Source", "Hypothesis (abbreviated)", "Verdict"], rows, [0.45, 0.95, 3.2, 2.0]
 
-TABLES = {"hypsum": hypsum, "v4hyp": v4hyp, "v4arch": v4arch, "v4ind": v4ind, "v3main": v3main, "v3cv": v3cv, "v3hyp": v3hyp, "v1v2": v1v2, "c2_components": c2_components, "noise": noise, "data": data, "detectors": detectors, "main_f1": main_f1, "c2_cnn": c2_cnn, "ablation": ablation, "efficiency": efficiency}
+def v5hyp(ctx, sub):
+    """Outcome of each hypothesis declared in addendum v5 with the declared criterion (all numbers from the statistics / referral files)."""
+    D = ctx.D; ok = lambda b: "supported" if b else "not supported"; g = lambda k: D[f"v5_{k}"]; f0 = lambda v: f"{v:.0f}"
+    cell = lambda nm: f"{f0(g(nm + '_pos'))}/5 positive; {f0(g(nm + '_cipos'))} with interval above 0"
+    rows = [["H15a", "CNN ROC+TM > standard CNN (F1_V, LTDB)", "≥ 4 of 5 detectors", cell("h15a"), ok(g("h15a_pos") >= 4)],
+            ["H15b", "LightGBM ROC+TM > standard LightGBM", "≥ 4 of 5", cell("h15b"), ok(g("h15b_pos") >= 4)],
+            ["H15c", "LightGBM ROC+TM+J+X > LightGBM DAT", "≥ 4 of 5", cell("h15c"), ok(g("h15c_pos") >= 4)],
+            ["H15d", "TinyDS ROC+TM > TinyDS standard", "≥ 4 of 5", cell("h15d_tiny"), ok(g("h15d_tiny_pos") >= 4)],
+            ["H15d", "ResNet-1D ROC+TM > ResNet-1D standard", "≥ 4 of 5", cell("h15d_resnet"), ok(g("h15d_resnet_pos") >= 4)],
+            ["H16a", "self-check (20 % referred) raises F1_SV of the standard LightGBM, 3 databases × 3 seen detectors", "≥ 6/9 cells positive and ≥ 3 with interval above 0", f"{f0(g('h16_lgbm_std_pos'))}/9 positive; {f0(g('h16_lgbm_std_cipos'))} with interval above 0", ok(g("h16_a_met"))],
+            ["H16b", "same, standard CNN", "same", f"{f0(g('h16_cnn_std_pos'))}/9 positive; {f0(g('h16_cnn_std_cipos'))} with interval above 0", ok(g("h16_b_met"))],
+            ["H16c", "same on LTDB (F1_V), standard LightGBM and standard CNN", "≥ 2 of 3 seen detectors for each", f"LightGBM {f0(g('h16_lgbm_std_lt_pos'))}/3, CNN {f0(g('h16_cnn_std_lt_pos'))}/3 positive", ok(g("h16_c_met"))]]
+    return ["", "Hypothesis", "Declared criterion", "Result", "Verdict"], rows, [0.45, 2.1, 1.3, 2.0, 0.75]
+
+def v5fresh(ctx, sub):
+    """F1_V on the fresh database for every detector and every arm (mean of five seeds)."""
+    M = ctx.v5.M; arms = [("lgbm:base", "LightGBM standard"), ("lgbm:JX", "LightGBM DAT"), ("lgbm:ROCTM", "LightGBM ROC+TM"), ("lgbm:RJXTM", "LightGBM ROC+TM+J+X"), ("cnn:base", "CNN standard"), ("cnn:JX+T", "CNN DAT"), ("cnn:ROCTM", "CNN ROC+TM"), ("cnn:RJXTM", "CNN ROC+TM+J+X")]
+    names = {"annotation": "Annotation", "xqrs": "XQRS", "pantompkins1985": "Pan–Tompkins", "hamilton2002": "Hamilton", "elgendi2010": "Elgendi*", "rodrigues2021": "Rodrigues*"}
+    rows = [[names[m]] + [f"{M[f'{a}|{m}']['f1_V']:.3f}" for a, _ in arms] for m in names]
+    return ["Mode"] + [n.replace(" ", "\n", 1) if False else n for _, n in arms], rows, [0.85] + [0.7] * 8
+
+def v5arch(ctx, sub):
+    M = ctx.v5.M; arms = [("tiny:base", "TinyDS standard"), ("tiny:JX+T", "TinyDS DAT"), ("tiny:ROCTM", "TinyDS ROC+TM"), ("resnet:base", "ResNet standard"), ("resnet:JX+T", "ResNet DAT"), ("resnet:ROCTM", "ResNet ROC+TM")]
+    names = {"annotation": "Annotation", "xqrs": "XQRS", "pantompkins1985": "Pan–Tompkins", "hamilton2002": "Hamilton", "elgendi2010": "Elgendi*", "rodrigues2021": "Rodrigues*"}
+    rows = [[names[m]] + [f"{M[f'{a}|{m}']['f1_V']:.3f}" for a, _ in arms] for m in names]
+    return ["Mode"] + [n for _, n in arms], rows, [0.9] + [0.85] * 6
+
+def v5ref(ctx, sub):
+    """Change in F1 when 20 % of the segments are referred (declared score C), per database and seen detector."""
+    R = ctx.v5.REF["cells"]; arms = [("lgbm:base", "LightGBM standard"), ("cnn:base", "CNN standard"), ("lgbm:ROCTM", "LightGBM ROC+TM"), ("cnn:ROCTM", "CNN ROC+TM")]
+    dbn = {"ds2": "MIT-BIH DS2", "svdb": "SVDB", "incartdb": "INCART", "ltdb": "LTDB (new; F1_V)"}; dn = {"xqrs": "XQRS", "pantompkins1985": "Pan–Tompkins", "hamilton2002": "Hamilton"}; rows = []
+    for db in dbn:
+        for d in dn:
+            c = R[db][d]; rows.append([dbn[db] if d == "xqrs" else "", dn[d], f"{c['f1_all']['lgbm:base']:.3f}"] + [f"{c['q']['0.2'][a]['delta']:+.3f} [{c['q']['0.2'][a]['ci'][0]:+.3f}, {c['q']['0.2'][a]['ci'][1]:+.3f}]" for a, _ in arms])
+    return ["Database", "Detector", "F1 all (LightGBM std.)"] + [n for _, n in arms], rows, [0.95, 0.85, 0.7, 1.05, 1.05, 1.05, 1.05]
+
+def v5bl(ctx, sub):
+    """Post-hoc comparison of three referral triggers at the 20 % operating point (point estimates; seen detectors; standard LightGBM and CNN)."""
+    B = ctx.v5.BL["cells"]; dbn = {"ds2": "MIT-BIH DS2", "svdb": "SVDB", "incartdb": "INCART", "ltdb": "LTDB (F1_V)"}; dn = {"xqrs": "XQRS", "pantompkins1985": "Pan–Tompkins", "hamilton2002": "Hamilton"}; rows = []
+    for db in dbn:
+        for d in dn:
+            rows.append([dbn[db] if d == "xqrs" else "", dn[d]] + [f"{B[db][d][sc][arm]:+.3f}" for arm in ("lgbm:base", "cnn:base") for sc in ("C", "confidence", "noise")])
+    D = ctx.D; rows.append(["Mean (12 cells)", ""] + [f"{D[f'v5_bl_{nm}_{tg}_mean']:+.3f}" for nm in ("lgbm", "cnn") for tg in ("c", "conf", "noise")])
+    rows.append(["Cells above 0", ""] + [f"{D[f'v5_bl_{nm}_{tg}_pos']:.0f}/12" for nm in ("lgbm", "cnn") for tg in ("c", "conf", "noise")])
+    return ["Database", "Detector", "LightGBM C", "LightGBM confidence", "LightGBM noise", "CNN C", "CNN confidence", "CNN noise"], rows, [0.95, 0.9, 0.7, 0.8, 0.7, 0.7, 0.8, 0.7]
+
+TABLES = {"v5bl": v5bl, "hypsum": hypsum, "v5hyp": v5hyp, "v5fresh": v5fresh, "v5arch": v5arch, "v5ref": v5ref, "v4hyp": v4hyp, "v4arch": v4arch, "v4ind": v4ind, "v3main": v3main, "v3cv": v3cv, "v3hyp": v3hyp, "v1v2": v1v2, "c2_components": c2_components, "noise": noise, "data": data, "detectors": detectors, "main_f1": main_f1, "c2_cnn": c2_cnn, "ablation": ablation, "efficiency": efficiency}

@@ -37,3 +37,8 @@
 | torralba2011 | VERIFIED | 10.1109/cvpr.2011.5995347 | Torralba | 2011 | Unbiased look at dataset bias | CVPR 2011 |
 | elgendi2014 | VERIFIED | 10.1371/journal.pone.0084018 | Elgendi | 2014 | Revisiting QRS Detection Methodologies for Portable, Wearable, Battery-Operated, and Wirel | PLoS ONE |
 | ke2017 | VERIFIED | None | Guolin Ke | 2017 | LightGBM: A Highly Efficient Gradient Boosting Decision Tree | Advances in Neural Information Processing Systems |
+| chow1970 | VERIFIED | 10.1109/tit.1970.1054406 | Chow | 1970 | On optimum recognition error and reject tradeoff | IEEE Transactions on Information Theory |
+| geifman2017 | VERIFIED | arXiv:1705.08500 | Geifman | 2017 | Selective Classification for Deep Neural Networks | arXiv |
+| zidelmal2012 | VERIFIED | 10.1142/s0218001412500012 | ZIDELMAL | 2012 | HEARTBEAT CLASSIFICATION USING SUPPORT VECTOR MACHINES (SVMs) WITH AN EMBEDDED REJECT OPTI | International Journal of Pattern Recognition and Artificial Intelligence |
+| zidelmal2013 | VERIFIED | 10.1016/j.cmpb.2013.05.011 | Zidelmal | 2013 | ECG beat classification using a cost sensitive classifier | Computer Methods and Programs in Biomedicine |
+| clifford2012 | VERIFIED | 10.1088/0967-3334/33/9/1419 | Clifford | 2012 | Signal quality indices and data fusion for determining clinical acceptability of electroca | Physiological Measurement |

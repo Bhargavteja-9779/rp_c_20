@@ -19,9 +19,9 @@ def load_config(mode: str = "full") -> dict:
         cfg = _merge(cfg, yaml.safe_load(open(ROOT / "config" / f"{mode}.yaml")))
     cfg["mode"] = mode
     # quick: separate results *and* cache; v2 (stronger neural recipe, post-hoc): separate results/models, shared record cache with the full run
-    out = {"full": "results", "quick": "results_quick", "v2": "results_v2", "lgbmctl": "results_lgbmctl", "v3": "results_v3", "v4": "results_v4"}[mode]
+    out = {"full": "results", "quick": "results_quick", "v2": "results_v2", "lgbmctl": "results_lgbmctl", "v3": "results_v3", "v4": "results_v4", "v5": "results_v5"}[mode]
     for k, v in cfg["paths"].items():
-        if k == "raw" or (mode in ("v2", "lgbmctl", "v3", "v4") and k == "cache"): cfg["paths"][k] = str(ROOT / v)
+        if k == "raw" or (mode in ("v2", "lgbmctl", "v3", "v4", "v5") and k == "cache"): cfg["paths"][k] = str(ROOT / v)
         else: cfg["paths"][k] = str(ROOT / v.replace("results", out, 1))
     for p in cfg["paths"].values():
         if not p.endswith("raw"):

@@ -46,6 +46,11 @@ REFS = [
  ("torralba2011", "Torralba", 2011, "Unbiased look at dataset bias", None, "crossref"),
  ("elgendi2014", "Elgendi", 2014, "Revisiting QRS detection methodologies for portable, wearable, battery-operated, and wireless ECG systems", "10.1371/journal.pone.0084018", "crossref"),
  ("ke2017", "Ke", 2017, "LightGBM: A highly efficient gradient boosting decision tree", None, "openalex"),
+ ("chow1970", "Chow", 1970, "On optimum recognition error and reject tradeoff", "10.1109/TIT.1970.1054406", "crossref"),
+ ("geifman2017", "Geifman", 2017, "Selective Classification for Deep Neural Networks", "1705.08500", "arxiv"),
+ ("zidelmal2012", "Zidelmal", 2012, "Heartbeat classification using support vector machines (SVMs) with an embedded reject option", "10.1142/S0218001412500012", "crossref"),
+ ("zidelmal2013", "Zidelmal", 2013, "ECG beat classification using a cost sensitive classifier", "10.1016/j.cmpb.2013.05.011", "crossref"),
+ ("clifford2012", "Clifford", 2012, "Signal quality indices and data fusion for determining clinical acceptability of electrocardiograms", "10.1088/0967-3334/33/9/1419", "crossref"),
 ]
 
 def get(url):
@@ -53,7 +58,7 @@ def get(url):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40) as r: return r.read().decode("utf-8", "replace")
         except Exception as e:
-            time.sleep(3 * (i + 1)); err = e
+            time.sleep((30 if "429" in str(e) else 3) * (i + 1)); err = e
     raise RuntimeError(f"{url}: {err}")
 
 def fam_given(names): return [(n.split()[-1] + ", " + " ".join(n.split()[:-1])) if " " in n else n for n in names]

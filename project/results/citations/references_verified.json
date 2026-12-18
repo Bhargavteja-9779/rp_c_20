@@ -687,5 +687,90 @@
   "status": "VERIFIED",
   "volume": "30",
   "note": "volume from the OpenAlex record; page numbers differ between records and are omitted."
+ },
+ {
+  "key": "chow1970",
+  "doi": "10.1109/tit.1970.1054406",
+  "title": "On optimum recognition error and reject tradeoff",
+  "first_author": "Chow",
+  "authors": [
+   "Chow, C."
+  ],
+  "year": 1970,
+  "venue": "IEEE Transactions on Information Theory",
+  "volume": "16",
+  "issue": "1",
+  "pages": "41-46",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "geifman2017",
+  "doi": "arXiv:1705.08500",
+  "title": "Selective Classification for Deep Neural Networks",
+  "first_author": "Geifman",
+  "authors": [
+   "Geifman, Yonatan",
+   "El-Yaniv, Ran"
+  ],
+  "year": 2017,
+  "venue": "arXiv",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "zidelmal2012",
+  "doi": "10.1142/s0218001412500012",
+  "title": "HEARTBEAT CLASSIFICATION USING SUPPORT VECTOR MACHINES (SVMs) WITH AN EMBEDDED REJECT OPTION",
+  "first_author": "ZIDELMAL",
+  "authors": [
+   "ZIDELMAL, ZAHIA",
+   "AMIROU, AHMED",
+   "BELOUCHRANI, ADEL"
+  ],
+  "year": 2012,
+  "venue": "International Journal of Pattern Recognition and Artificial Intelligence",
+  "volume": "26",
+  "issue": "01",
+  "pages": "1250001",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "zidelmal2013",
+  "doi": "10.1016/j.cmpb.2013.05.011",
+  "title": "ECG beat classification using a cost sensitive classifier",
+  "first_author": "Zidelmal",
+  "authors": [
+   "Zidelmal, Z.",
+   "Amirou, A.",
+   "Ould-Abdeslam, D.",
+   "Merckle, J."
+  ],
+  "year": 2013,
+  "venue": "Computer Methods and Programs in Biomedicine",
+  "volume": "111",
+  "issue": "3",
+  "pages": "570-577",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "clifford2012",
+  "doi": "10.1088/0967-3334/33/9/1419",
+  "title": "Signal quality indices and data fusion for determining clinical acceptability of electrocardiograms",
+  "first_author": "Clifford",
+  "authors": [
+   "Clifford, G D",
+   "Behar, J",
+   "Li, Q",
+   "Rezek, I"
+  ],
+  "year": 2012,
+  "venue": "Physiological Measurement",
+  "volume": "33",
+  "issue": "9",
+  "pages": "1419-1433",
+  "type": "journal-article",
+  "status": "VERIFIED"
  }
 ]

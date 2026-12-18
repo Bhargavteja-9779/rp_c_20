@@ -2,7 +2,7 @@
 """Regenerate Target_Journal_Submission/MANIFEST.md: every file is listed with its size, except folders of machine-written per-run count files, which are summarised (count, total size)."""
 from pathlib import Path
 T = Path(__file__).resolve().parents[2] / "Target_Journal_Submission"
-SUMMARISED = ["results/counts_v1", "results/lgbm_controls/counts", "results/v2/counts", "results/v3/counts", "results/v4/counts"]
+SUMMARISED = ["results/counts_v1", "results/lgbm_controls/counts", "results/v2/counts", "results/v3/counts", "results/v4/counts", "results/v5/counts", "results/v5/segments", "results/v5/segments_posthoc"]
 def kb(n): return f"{n / 1e6:.2f} MB" if n >= 1e6 else f"{n / 1e3:.1f} kB"
 rows, done = [], set()
 for f in sorted(T.rglob("*")):

@@ -41,6 +41,7 @@ class Ctx:
         LC = RES.parent / "results_lgbmctl" if (RES.parent / "results_lgbmctl").exists() else RES / "lgbm_controls"; self.lc = SimpleNamespace(M=jl(LC / "metrics.json"), S=jl(LC / "statistics.json"))
         V3 = RES.parent / "results_v3" if (RES.parent / "results_v3").exists() else RES / "v3"; self.v3 = SimpleNamespace(M=jl(V3 / "metrics.json"), S=jl(V3 / "statistics.json"), CVL=jl(V3 / "dev_cv_lgbm.json"), CVC=jl(V3 / "dev_cv_cnn.json"), R=jl(V3 / "roc_offsets.json"), V=jl(V3 / "vfp_by_record.json"), W=jl(V3 / "posthoc_template_swap.json"))
         V4 = RES.parent / "results_v4" if (RES.parent / "results_v4").exists() else RES / "v4"; self.v4 = SimpleNamespace(M=jl(V4 / "metrics.json"), S=jl(V4 / "statistics.json"), LI=jl(V4 / "loss_indicator.json"))
+        V5 = RES.parent / "results_v5" if (RES.parent / "results_v5").exists() else RES / "v5"; self.v5 = SimpleNamespace(M=jl(V5 / "metrics.json"), S=jl(V5 / "statistics.json"), REF=jl(V5 / "referral.json"), BL=jl(V5 / "referral_baselines.json"))
         self.refs = {r["key"]: r for r in jl(RES / "citations" / "references_verified.json")}
         self.order: list[str] = []
         import derived; self.D = derived.compute(self)
@@ -85,6 +86,13 @@ def resolve(ctx: Ctx, spec: str) -> str:
         v = ctx.M[p[1]][p[2]][p[3]]; v = dotted(v, p[4]) if "." in p[4] else v[p[4]]; return fmt(v, p[5])
     if t == "V3": return fmt(dotted(ctx.v3.V[p[1]][p[2]], p[3]), p[4])                 # {{V3|db|method|dotted.path|fmt}} results_v3/vfp_by_record.json
     if t == "W3": return fmt(dotted(ctx.v3.W[f"{p[1]}|{p[2]}"], p[3]), p[4])                    # {{W3|db|arch|field|fmt}} results_v3/posthoc_template_swap.json (template-swap test)
+    if t == "Q5": return fmt(dotted(ctx.v5.REF, p[1]), p[2])                            # {{Q5|dotted/path|fmt}} results_v5/referral.json (H16, self-check referral)
+    if t == "M5": return fmt(ctx.v5.M[f"{p[1]}|{p[2]}"][p[3]], p[4])                  # {{M5|arm|mode|field|fmt}} results_v5/metrics.json (fresh database; arm e.g. lgbm:base, cnn:JX+T)
+    if t == "S5":                                                                      # {{S5|ctype|mode|metric|field|fmt}} results_v5/statistics.json (H15, fresh database)
+        hits = [x for x in ctx.v5.S if x["ctype"] == p[1] and x["mode"] == p[2]]
+        if len(hits) != 1: raise KeyError(f"statistic {spec}: {len(hits)} matches")
+        v = hits[0][p[3]]
+        return f"{v['ci_lo']:{p[5]}}, {v['ci_hi']:{p[5]}}" if p[4] == "ci" else fmt(v[p[4]], p[5])
     if t == "L4": return fmt(dotted(ctx.v4.LI, p[1]), p[2])                            # {{L4|dotted.path|fmt}} results_v4/loss_indicator.json (H14)
     if t == "R3": return fmt(ctx.v3.R[p[1]][p[2]][p[3]], p[4])                       # {{R3|db|detector|field|fmt}} results_v3/roc_offsets.json
     if t == "B": return fmt(ctx.B["per_record"][p[1]][p[2]], p[3])                       # {{B|record|field|fmt}} bbb_composition.json

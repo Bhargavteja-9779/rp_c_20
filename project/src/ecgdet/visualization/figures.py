@@ -30,7 +30,7 @@ def _load(res: Path, name: str):
     p = res / name; return json.load(open(p)) if p.exists() else None
 
 def fig_concept(d: Path):
-    fig, ax = plt.subplots(figsize=(7.2, 2.6)); ax.axis("off"); ax.set_xlim(-1.5, 101.5); ax.set_ylim(-1.5, 34)
+    fig, ax = plt.subplots(figsize=(7.2, 3.75)); ax.axis("off"); ax.set_xlim(-1.5, 101.5); ax.set_ylim(-20.5, 34)
     def box(x, y, w, h, t, fc="#f2f2f2", ec="#8a8a8a", fs=6.4):
         ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.0,rounding_size=1.2", fc=fc, ec=ec, lw=0.8)); ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=fs, color=INK)
     def arrow(x0, y0, x1, y1): ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color="#555555", lw=0.9))
@@ -44,6 +44,10 @@ def fig_concept(d: Path):
     row(22.0, [(17, "ECG record\n+ reference\nannotations", G, GE), (21, "Windows centred on\nannotated R-peak", G, GE), (19, "Beat classifier\n(N / S / V / F)", G, GE), (24, "Accuracy / F1 on\nannotated beats\n(detector never run)", B_, BE)], gap=5.0)
     row(7.0, [(10, "ECG\nrecord", G, GE), (17.5, "QRS detector\n(any; offsets and\nfalse alarms)", O, OE), (19.5, "Windows at detected\npositions;\ntest-time offsets \u00b14", O, OE), (18.5, "Classifier N/S/V/F\n+ non-beat class X", O, OE), (18.5, "End-to-end F1\n(missed beats and\nfalse alarms count)", B_, BE)], gap=3.8)
     ax.text(0, 1.2, "Training: class-conditional empirical offset jitter (J) + false-detection class (X)", fontsize=6.4, color="#555555", ha="left")
+    GR, GRE = "#e9f5ec", C["green"]
+    ax.text(0, -4.6, "C  Wearable use: label-free adaptation and a self-check that refers doubtful minutes to a person", fontsize=8.5, fontweight="bold", color=INK)
+    row(-14.5, [(9, "ECG\npatch", G, GE), (12, "QRS\ndetector", O, OE), (18, "Record calibration\n(ROC + TM;\nno labels)", GR, GRE), (12, "Beat\nclassifier", G, GE), (19, "Self-check per 60 s:\ndetector disagreement\n+ offset scatter", GR, GRE), (15, "Refer the least\ntrustworthy 20 %\nto a clinician", GR, GRE)], gap=3.2)
+    ax.text(0, -19.2, "Green = components added in this work; no beat labels of the wearer are needed at any step.", fontsize=6.4, color="#555555", ha="left")
     _save(fig, d, "fig01_concept")
 
 def fig_modes(d: Path, M: dict):
@@ -248,6 +252,36 @@ def fig_v4_indicator(d: Path, LI: dict):
     h, l = axs[0][0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=2, fontsize=7.5, bbox_to_anchor=(0.5, 1.03), markerscale=2)
     fig.tight_layout(rect=(0, 0, 1, 0.96)); _save(fig, d, "fig16_v4_loss_indicator")
 
+V5_STYLE = {"lgbm": [("lgbm:base", "Standard", C["grey"]), ("lgbm:JX", "DAT", C["orange"]), ("lgbm:ROCTM", "ROC+TM", C["blue"]), ("lgbm:RJXTM", "ROC+TM+J+X", C["aqua"])],
+            "cnn": [("cnn:base", "Standard", C["grey"]), ("cnn:JX+T", "DAT", C["orange"]), ("cnn:ROCTM", "ROC+TM", C["blue"]), ("cnn:RJXTM", "ROC+TM+J+X", C["aqua"])]}
+
+def fig_v5_fresh(d: Path, M5: dict):
+    """Addendum v5, H15: end-to-end F1_V on the database that no earlier protocol had used (LTDB, first 60 min of seven records), LightGBM (top) and CNN (bottom). Bars: mean of five seeds; error bars: SD over seeds."""
+    fig, axs = plt.subplots(2, 1, figsize=(6.4, 4.6), sharey=True); w = 0.2
+    for ax, arch in zip(axs, ("lgbm", "cnn")):
+        for k, (key, lab, col) in enumerate(V5_STYLE[arch]):
+            xs = [i + (k - 1.5) * w for i in range(len(MODES))]; e = [M5[f"{key}|{m}"] for m in MODES]
+            ax.bar(xs, [x["f1_V"] for x in e], width=w * 0.92, color=col, label=lab, edgecolor="white", linewidth=0.6); ax.errorbar(xs, [x["f1_V"] for x in e], yerr=[x["f1_V_sd"] for x in e], fmt="none", ecolor=INK, elinewidth=0.6, capsize=1.2)
+        ax.set_xticks(range(len(MODES))); ax.set_xticklabels([MODE_LABEL[m] for m in MODES]); ax.set_ylim(0, 1.0); ax.set_ylabel("End-to-end F1$_V$ (" + ("LightGBM" if arch == "lgbm" else "CNN") + ")")
+    h, l = axs[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=4, fontsize=7.5, bbox_to_anchor=(0.5, 1.03))
+    fig.text(0.99, -0.01, "* detector never used to build training offset / false-alarm pools. Error bars: SD over five seeds.", ha="right", fontsize=6.3, color="#555555")
+    fig.tight_layout(rect=(0, 0, 1, 0.96)); _save(fig, d, "fig17_v5_fresh")
+
+def fig_v5_referral(d: Path, R5: dict):
+    """Addendum v5, H16: change in F1 when the q highest-scoring (least reliable) segments are handed to a clinician, declared score C, standard LightGBM (top) and CNN (bottom), seen detectors. Right column: the database that no earlier protocol had used."""
+    fig, axs = plt.subplots(2, 4, figsize=(7.6, 4.2), sharex=True, sharey="row"); cols = {"xqrs": C["blue"], "pantompkins1985": C["orange"], "hamilton2002": C["aqua"]}; q = [100 * x for x in R5["q"]]
+    for r, arm in enumerate(("lgbm:base", "cnn:base")):
+        for c, db in enumerate(("ds2", "svdb", "incartdb", "ltdb")):
+            ax = axs[r][c]
+            for det, col in cols.items(): ax.plot(q, R5["cells"][db][det]["curve"]["C"][arm], color=col, linewidth=1.3, label=MODE_LABEL[det])
+            ax.axhline(0, color=INK, linewidth=0.6); ax.axvline(20, color="#999999", linewidth=0.6, linestyle=":")
+            if r == 0: ax.set_title({"ds2": "MIT-BIH DS2", "svdb": "SVDB", "incartdb": "INCART", "ltdb": "LTDB (new)"}[db], pad=4)
+            if r == 1: ax.set_xlabel("Segments referred (%)")
+        axs[r][0].set_ylabel("Change in F1\n(" + ("LightGBM" if arm.startswith("lgbm") else "CNN") + ")")
+    h, l = axs[0][0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=3, fontsize=7.5, bbox_to_anchor=(0.5, 1.03))
+    fig.text(0.99, -0.01, "F1_SV (F1_V for LTDB) of the segments kept, minus F1 of all segments. Dotted line: declared operating point (20 %). Random referral = 0 in expectation.", ha="right", fontsize=6.0, color="#555555")
+    fig.tight_layout(rect=(0, 0, 1, 0.95)); _save(fig, d, "fig18_v5_referral")
+
 def make_figures(cfg: dict, fig_dir: Path | None = None):
     _style(); res = Path(cfg["paths"]["results"]); d = fig_dir or (res.parent / "figures" if cfg["mode"] == "full" else res / "figures")
     M, ST, N, S, A, E = (_load(res, f) for f in ["metrics.json", "statistics.json", "noise_robustness.json", "shift_curves.json", "audit/audit.json", "efficiency.json"])
@@ -271,4 +305,8 @@ def make_figures(cfg: dict, fig_dir: Path | None = None):
     M4, LI4 = (_load(r4, f) for f in ("metrics.json", "loss_indicator.json"))
     if M4 and any("v4:cnn:ROCTMonline" in v for v in M4.values()): fig_v4_online(d, M4)
     if LI4 and "pairs" in LI4: fig_v4_indicator(d, LI4)
+    r5 = res.parent / "results_v5"                                                         # v5 addendum figures
+    M5, R5 = (_load(r5, f) for f in ("metrics.json", "referral.json"))
+    if M5 and "lgbm:base|xqrs" in M5: fig_v5_fresh(d, M5)
+    if R5 and "cells" in R5: fig_v5_referral(d, R5)
     return d

@@ -1,15 +1,14 @@
 """Front matter and declarations (title/abstract are written after the results exist; every number in them is a {{placeholder}})."""
-TITLE = "Detector-in-the-loop ECG beat classification: record-relative inputs and detector-aware training evaluated end to end with five QRS detectors on three databases"
+TITLE = "When the Beat Finder Is Wrong: Making Wearable-ECG Heartbeat Classifiers Reliable Behind Real QRS Detectors"
 AUTHORS = ["[Author names — to be completed by the submitting author]", "[Affiliations]", "[Corresponding author e-mail]"]
-ABSTRACT = ("Heartbeat classifiers are usually scored on windows centred on reference annotations, whereas a deployed monitor depends on a QRS detector. "
- "Under a pre-registered protocol we evaluated this detector-in-the-loop setting on MIT-BIH (inter-patient split), MIT-BIH Supraventricular and INCART, with five QRS detectors (two unseen), one-to-one beat matching, five classifiers and a record-cluster bootstrap with Holm correction. "
- "A standard CNN lost no significant F1_{SV} with XQRS, Pan–Tompkins or Hamilton (largest loss {{D|c1_cnn_seen_max_est|.3f}}) but {{S|C1_annotation_minus_detector|svdb|cnn:base|elgendi2010|estimate|.3f}}–{{S|C1_annotation_minus_detector|ds2|cnn:base|elgendi2010|estimate|.3f}} with the weak Elgendi detector; LightGBM lost {{D|classical_gap_min|.3f}}–{{D|classical_gap_max|.3f}} with Pan–Tompkins and Hamilton, and detector-aware training (DAT) recovered much of it but gave the CNN no reliable gain. "
- "In pre-declared addenda, developed on the training records only, we added label-free record-level offset calibration (ROC), which cut the mean record-level offset of Pan–Tompkins on DS2 from {{R3|ds2|pantompkins1985|mean_abs_record_offset_raw|.1f}} to {{R3|ds2|pantompkins1985|mean_abs_record_offset_roc|.1f}} samples, and a record template (TM). "
- "ROC+TM raised the end-to-end F1_{SV} of the CNN in {{D|v3_h10_pos|.0f}} of {{D|v3_h10_n|.0f}} database–detector cells ({{D|v3_h10_sigpos|.0f}} significant; hypothesis supported) and removed {{D|v3_vfp_cut_ds2|.0%}} of its ventricular false positives on DS2; "
- "for LightGBM it beat standard training ({{D|v3_h7b_pos|.0f}}/{{D|v3_h7b_n|.0f}} cells, none significant on DS2) but not DAT (not supported). "
- "The gain persisted when offset and template were estimated from past beats only (CNN {{D|v4_h12a_pos|.0f}}/15, LightGBM {{D|v4_h12b_pos|.0f}}/15 cells) and extended to ResNet-1D and TinyDS ({{D|v4_h13_resnet_pos|.0f}}/15 and {{D|v4_h13_tiny_pos|.0f}}/15). "
- "Combined with DAT (post hoc) it was best. The CNN stayed below LightGBM. Detector-in-the-loop results should accompany annotation-centred ones.")
-KEYWORDS = "heartbeat classification; electrocardiogram; QRS detection; inter-patient evaluation; record-relative representation; robustness"
+ABSTRACT = ("A wearable ECG monitor must find each heartbeat with a QRS detector before classifying it, yet heartbeat classifiers are scored on windows centred on reference annotations. "
+ "Under a pre-registered protocol we measured this cost on MIT-BIH (inter-patient split), MIT-BIH Supraventricular and INCART with five QRS detectors (two unseen) and five classifiers. "
+ "A standard CNN lost no significant F1_{SV} with three competent detectors (largest loss {{D|c1_cnn_seen_max_est|.3f}}) but {{S|C1_annotation_minus_detector|svdb|cnn:base|elgendi2010|estimate|.3f}}\u2013{{S|C1_annotation_minus_detector|ds2|cnn:base|elgendi2010|estimate|.3f}} with a weak one; LightGBM lost {{D|classical_gap_min|.3f}}\u2013{{D|classical_gap_max|.3f}} with two of them, and detector-aware training recovered much of that but gave the CNN no reliable gain. "
+ "We then added label-free record-level offset calibration and a record template, which raised the F1_{SV} of the CNN in {{D|v3_h10_pos|.0f}} of {{D|v3_h10_n|.0f}} database\u2013detector cells ({{D|v3_h10_sigpos|.0f}} significant), persisted when estimated from past beats only and extended to ResNet-1D and TinyDS. "
+ "On a fresh database (seven Long-Term ECG Database patients, fixed in advance) all declared criteria were met: the record-relative models beat the standard models of the same architecture with {{D|v5_h15a_pos|.0f}}, {{D|v5_h15b_pos|.0f}}, {{D|v5_h15d_tiny_pos|.0f}} and {{D|v5_h15d_resnet_pos|.0f}} of 5 detectors (CNN, LightGBM, TinyDS, ResNet-1D), although standard networks were weak there and the intervals are descriptive. "
+ "A self-check that refers the least reliable fifth of the minutes to a clinician, scored from QRS-detector scatter and disagreement, did not meet its criterion ({{D|v5_h16_lgbm_std_pos|.0f}} and {{D|v5_h16_cnn_std_pos|.0f}} of 9 cells positive; 6 needed); in a post-hoc comparison the classifier\u2019s own confidence was the better trigger for LightGBM. "
+ "The CNN stayed below LightGBM. Detector-in-the-loop reporting and record-relative inputs are inexpensive safeguards for wearable use.")
+KEYWORDS = "heartbeat classification; wearable ECG; QRS detection; inter-patient evaluation; label-free adaptation; selective prediction"
 DECLARATIONS = [
  ("Funding", "No funding was received for this work. [To be confirmed by the authors.]"),
  ("Competing interests", "The authors declare no competing interests. [To be confirmed by the authors.]"),
@@ -54,6 +53,15 @@ def _supp():
         rows = [[H[db] if d == "xqrs" else "", Dn[d], cell("H7_M_vs_DAT", "lgbm", db, d), cell("H7b_M_vs_standard", "lgbm", db, d), cell("H10_cnnM_vs_standard", "cnn", db, d), cell("X3_RJXTM_vs_DAT", "lgbm", db, d)] for db in H for d in Dn]
         out.append(("Addendum v3, all database-detector cells: paired difference in end-to-end F1_{SV} with 95 % record-cluster bootstrap interval and Holm-adjusted p in parentheses. H7: LightGBM ROC+TM minus LightGBM DAT; H7b: LightGBM ROC+TM minus standard LightGBM; H10: CNN ROC+TM minus standard CNN (recipe of Section 4.9); last column (post hoc): LightGBM ROC+TM+J+X minus LightGBM DAT. Asterisks: unseen detectors.",
                     ["Database", "Detector", "H7", "H7b", "H10", "post hoc"], rows, [0.7, 0.8, 1.25, 1.25, 1.25, 1.25]))
+    r5 = res.parent / "results_v5" if (res.parent / "results_v5").exists() else res / "v5"
+    if (r5 / "metrics.json").exists() and (r5 / "referral.json").exists():
+        from types import SimpleNamespace
+        import sys; sys.path.insert(0, str(Path(__file__).resolve().parent)); import tables_manuscript as TM
+        c5 = SimpleNamespace(v5=SimpleNamespace(M=json.load(open(r5 / "metrics.json")), REF=json.load(open(r5 / "referral.json"))))
+        for name, cap in (("v5fresh", "Addendum v5, F1_V on the fresh database (LTDB) for LightGBM and the CNN: standard, DAT (as in the earlier protocols), ROC+TM and ROC+TM+J+X (mean of five seeds). Asterisks: unseen detectors."),
+                          ("v5arch", "Addendum v5, F1_V on the fresh database for TinyDS and ResNet-1D: standard, DAT and ROC+TM (mean of five seeds). Asterisks: unseen detectors."),
+                          ("v5ref", "Addendum v5, change in F1 when the 20 % of segments with the highest self-check score are referred (point estimate [95 % record-cluster bootstrap interval, ranking recomputed in each resample]; F1_SV, F1_V for LTDB), per database and seen detector, for the four models with segment-level results. The first column gives F1 of all segments for the standard LightGBM.")):
+            header, rows, widths = TM.TABLES[name](c5, lambda x: x); out.append((cap, header, rows, widths))
     dev = res / "deviations.md"
     if dev.exists():
         rows = []

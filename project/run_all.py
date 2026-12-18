@@ -8,7 +8,7 @@ from ecgdet.config import load_config, hardware_report
 
 ALL = ["prepare", "audit", "train", "online", "analysis", "posthoc", "efficiency", "tables", "figures"]
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--mode", choices=["quick", "full", "v2", "lgbmctl", "v3", "v4"], default="quick"); ap.add_argument("--stages", default=",".join(ALL)); ap.add_argument("--workers", type=int, default=None)
+    ap = argparse.ArgumentParser(); ap.add_argument("--mode", choices=["quick", "full", "v2", "lgbmctl", "v3", "v4", "v5"], default="quick"); ap.add_argument("--stages", default=",".join(ALL)); ap.add_argument("--workers", type=int, default=None)
     ap.add_argument("--only", default=None, help="comma-separated task-id prefixes (train stage)")
     a = ap.parse_args(); cfg = load_config(a.mode); stages = a.stages.split(","); t0 = time.time()
     from ecgdet.pipeline import log
@@ -21,9 +21,16 @@ def main():
         from ecgdet.pipeline import stage_train_eval; stage_train_eval(cfg, workers=a.workers, only=a.only.split(",") if a.only else None)
     if "online" in stages and cfg["mode"] == "v4":
         from ecgdet.pipeline import stage_online; stage_online(cfg)
+    if "v5" in stages and cfg["mode"] == "v5":
+        from ecgdet.pipeline import stage_v5; stage_v5(cfg, workers=a.workers)
+    if "v5posthoc" in stages and cfg["mode"] == "v5":
+        from ecgdet.pipeline import stage_v5_posthoc; stage_v5_posthoc(cfg, workers=a.workers)
     if "analysis" in stages:
         from ecgdet.analysis import stage_analysis, stage_analysis_lgbmctl, stage_analysis_v3, stage_analysis_v4
-        stage_analysis_lgbmctl(cfg) if cfg["mode"] == "lgbmctl" else stage_analysis_v3(cfg) if cfg["mode"] == "v3" else stage_analysis_v4(cfg) if cfg["mode"] == "v4" else stage_analysis(cfg)
+        from ecgdet.analysis_v5 import stage_analysis_v5
+        if cfg["mode"] == "v5" and "v5posthoc" in stages:
+            from ecgdet.analysis_v5 import stage_analysis_v5_posthoc; stage_analysis_v5_posthoc(cfg)
+        stage_analysis_lgbmctl(cfg) if cfg["mode"] == "lgbmctl" else stage_analysis_v3(cfg) if cfg["mode"] == "v3" else stage_analysis_v4(cfg) if cfg["mode"] == "v4" else stage_analysis_v5(cfg) if cfg["mode"] == "v5" else stage_analysis(cfg)
     if any(x in stages for x in ("posthoc", "posthoc_fusion", "posthoc_shift", "posthoc_analysis")):     # exploratory, NOT pre-registered; re-uses saved models (the three parts can run in parallel processes)
         from ecgdet.posthoc import stage_posthoc, stage_posthoc_shift, analyze_posthoc
         if "posthoc" in stages or "posthoc_fusion" in stages: stage_posthoc(cfg)

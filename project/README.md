@@ -1,12 +1,13 @@
-# ecgdet – detector-in-the-loop evaluation and detector-aware training for inter-patient heartbeat classification
+# ecgdet – heartbeat classification behind real QRS detectors: detector-in-the-loop evaluation, record-relative inputs and a label-free self-check
 
-Code, protocol and results accompanying the manuscript *Detector-in-the-loop evaluation and detector-aware training for inter-patient ECG heartbeat classification*.
+Code, protocol and results accompanying the manuscript *When the Beat Finder Is Wrong: Making Wearable-ECG Heartbeat Classifiers Reliable Behind Real QRS Detectors*.
 
 ## What is here
 | Path | Content |
 |---|---|
 | `src/ecgdet/` | package: data handling, QRS detectors, matching/scoring, models, detector-aware training pool, trainer, statistics, audit, analysis, figures, tables |
 | `run_all.py` | single entry point: `--mode quick` (pipeline smoke test, **numbers are not results**), `--mode full` (pre-registered experiments, "v1") `--mode v2` (post-hoc re-run of the neural arms with the recipe chosen by DS1-only cross-validation) or `--mode lgbmctl` (post-hoc LightGBM controls U / CA / DIL against the DAT variant; deviation 13) or `--mode v3` (protocol addendum v3: record-relative representation ROC / TM, test-set run of the arm selected on DS1-only CV; deviation 14; the DS1 development study is `scripts/dev_v3_cv.py`, the offset analysis `scripts/roc_offset_analysis.py`, the post-hoc template-swap test `scripts/posthoc_template_swap.py`, run after `--mode v3`) `--mode v4` (addendum v4: ROC+TM for ResNet-1D and TinyDS, stages `train`, then `online` for the causal evaluation of the saved v3 models, then `analysis`; the label-free loss indicator is `scripts/loss_indicator.py`) |
+| `scripts/download_ltdb.py` | addendum v5: downloads the first hour of the seven MIT-BIH Long-Term ECG Database records into `data/raw/ltdb/`; `python run_all.py --mode v5 --stages v5,v5posthoc,analysis` then evaluates all saved models on it (H15), scores 60-s segments (H16) and adds the post-hoc confidence and noise baselines; inference only, but it needs the trained models of the earlier modes (not distributed because of their size; regenerate them with the earlier modes' `--stages train`) |
 | `config/default.yaml`, `config/quick.yaml`, `config/v2.yaml` | all hyper-parameters, seeds, splits (full / quick / v2 overlays) |
 | `experiments/PREREGISTRATION.md` | hypotheses, protocol and statistics fixed before test data were scored |
 | `results/deviations.md` | chronological log of every deviation from the protocol |

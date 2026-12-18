@@ -1,0 +1,4 @@
+# v5 (post-hoc addendum, pre-declared before any v5 result; see experiments/PREREGISTRATION_ADDENDUM_v5.md): inference only on saved models; new database ltdb (first 3600 s)
+note: v5 trains nothing
+data:
+  fresh_max_sec: 3600
