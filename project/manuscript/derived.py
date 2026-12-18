@@ -173,5 +173,25 @@ def compute(ctx) -> dict:
     VF = getattr(getattr(ctx, "v3", None), "V", None)
     if VF and "ds2" in VF and "v2:cnn:base" in VF["ds2"] and "v3:cnn:ROCTM" in VF["ds2"]:
         D["v3_vfp_cut_ds2"] = 1 - VF["ds2"]["v3:cnn:ROCTM"]["total_nonV_predicted_V"] / VF["ds2"]["v2:cnn:base"]["total_nonV_predicted_V"]
+    S3h, S4h, S5h = (getattr(getattr(ctx, v, None), "S", None) for v in ("v3", "v4", "v5"))
+    if S3h and S4h and S5h:                                                # v6 headline: counts over the confirmatory comparisons of ROC+TM against the standard model of the same architecture (descriptive pooling; no new analysis)
+        pk = lambda S, ct, tag=None: [x for x in S if x["ctype"] == ct and (tag is None or x["tag"] == tag)]
+        src = {"lgbm": pk(S3h, "H7b_M_vs_standard"), "cnn": pk(S3h, "H10_cnnM_vs_standard"), "resnet": pk(S4h, "H13_ROCTM_vs_standard", "resnet"), "tiny": pk(S4h, "H13_ROCTM_vs_standard", "tiny")}
+        c5 = {"lgbm": "H15b_lgbm_ROCTM_vs_standard", "cnn": "H15a_cnn_ROCTM_vs_standard", "resnet": "H15d_resnet_ROCTM_vs_standard", "tiny": "H15d_tiny_ROCTM_vs_standard"}
+        allc = [x for h in src.values() for x in h]; est = [x["estimate"] for x in allc]
+        D["head_n"], D["head_pos"] = float(len(allc)), float(sum(v > 0 for v in est)); D["head_sigpos"], D["head_signeg"] = float(sum(x["p_holm"] < 0.05 and x["estimate"] > 0 for x in allc)), float(sum(x["p_holm"] < 0.05 and x["estimate"] < 0 for x in allc))
+        D["head_min"], D["head_max"], D["head_mean"], D["head_median"] = min(est), max(est), float(np.mean(est)), float(np.median(est))
+        for db in ("ds2", "svdb", "incartdb"):
+            hd = [x for x in allc if x["db"] == db]; D[f"head_{db}_n"], D[f"head_{db}_pos"], D[f"head_{db}_mean"] = float(len(hd)), float(sum(x["estimate"] > 0 for x in hd)), float(np.mean([x["estimate"] for x in hd]))
+            D[f"head_{db}_sigpos"] = float(sum(x["p_holm"] < 0.05 and x["estimate"] > 0 for x in hd))
+        lt_all = []
+        for a, h in src.items():
+            e = [x["estimate"] for x in h]; D[f"head_{a}_n"], D[f"head_{a}_pos"], D[f"head_{a}_mean"], D[f"head_{a}_median"] = float(len(h)), float(sum(v > 0 for v in e)), float(np.mean(e)), float(np.median(e))
+            D[f"head_{a}_sigpos"], D[f"head_{a}_signeg"] = float(sum(x["p_holm"] < 0.05 and x["estimate"] > 0 for x in h)), float(sum(x["p_holm"] < 0.05 and x["estimate"] < 0 for x in h))
+            for db in ("ds2", "svdb", "incartdb"): D[f"head_{a}_{db}_pos"], D[f"head_{a}_{db}_mean"] = float(sum(x["estimate"] > 0 for x in h if x["db"] == db)), float(np.mean([x["estimate"] for x in h if x["db"] == db]))
+            lt = [x["f1_V"] for x in S5h if x["ctype"] == c5[a] and x["mode"] != "annotation"]; lt_all += lt
+            D[f"head_{a}_lt_n"], D[f"head_{a}_lt_pos"], D[f"head_{a}_lt_cipos"], D[f"head_{a}_lt_median"] = float(len(lt)), float(sum(x["estimate"] > 0 for x in lt)), float(sum(x["ci_lo"] > 0 for x in lt)), float(np.median([x["estimate"] for x in lt]))
+        D["head_lt_n"], D["head_lt_pos"], D["head_lt_cipos"] = float(len(lt_all)), float(sum(x["estimate"] > 0 for x in lt_all)), float(sum(x["ci_lo"] > 0 for x in lt_all))
+        D["head_lt_min"], D["head_lt_max"] = min(x["estimate"] for x in lt_all), max(x["estimate"] for x in lt_all)
     if "cv3l_ROCTM" in D: D["cv3_m_margin"] = D["cv3l_ROCTM"] - max(D["cv3l_base"], D["cv3l_JX"])
     return D

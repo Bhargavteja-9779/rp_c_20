@@ -181,13 +181,30 @@ def reference_text(r) -> str:
     doi = r.get("doi") or ""; doi = f" https://doi.org/{doi}" if doi.startswith("10.") else (f" {doi}" if doi else "")
     return f"{names} ({r.get('year')}) {r['title'].replace('&amp;', '&')}. {ven}{vol}{iss}{pg}.{doi}".replace("..", ".")
 
-def build(template: Path, out_docx: Path, title: str, authors_block: list[str], abstract: str, keywords: str, declarations: list[tuple[str, str]], supp_tables=None):
-    ctx = Ctx(); doc = Document()
-    st = doc.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(11); st.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
+def _new_doc():
+    doc = Document(); st = doc.styles["Normal"]; st.font.name = "Times New Roman"; st.font.size = Pt(11); st.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
     for s in doc.sections: s.left_margin = s.right_margin = Cm(2.5); s.top_margin = s.bottom_margin = Cm(2.5)
     for name, size in (("Heading 1", 14), ("Heading 2", 12), ("Heading 3", 11)):
         h = doc.styles[name]; h.font.name = "Times New Roman"; h.font.size = Pt(size); h.font.bold = True; h.font.color.rgb = RGBColor(0, 0, 0); h.element.rPr.rFonts.set(qn("w:eastAsia"), "Times New Roman")
-    page_number_footer(doc); add_line_numbers(doc)
+    page_number_footer(doc); add_line_numbers(doc); return doc
+
+DIRECTIVE = re.compile(r"<<(fig|tab|stab):([^|>]+)(?:\||>>)")
+
+def _labels(main_text: str, supp_text: str) -> dict:
+    """Numbering by order of appearance: the main paper gets Fig. 1.. / Table 1.., the supplement Fig. S1.. / Table S1.. (tables built from <<tab:..>> and <<stab:..>> share one counter). [[fig:name]], [[tab:name]] and [[stab:name]] resolve across both documents."""
+    lab = {}
+    for text, pre in ((main_text, ""), (supp_text, "S")):
+        nf = nt = 0
+        for m in DIRECTIVE.finditer(text):
+            kind, name = m.groups()
+            if kind == "fig":
+                if ("fig", name) not in lab: nf += 1; lab[("fig", name)] = f"Fig. {pre}{nf}"
+            elif ("tab", name) not in lab: nt += 1; lab[("tab", name)] = f"Table {pre}{nt}"
+    return lab
+
+def _render(ctx, lab, template_text, title, authors_block, abstract, keywords, declarations, SUPP, ref_range=None, ref_heading="References", cited_log=None):
+    """Render one document (main paper or supplement). Returns (doc, cited keys in order of first citation within this document)."""
+    doc = _new_doc(); cited: list[str] = []
     def para(text, align=None, bold=False, size=None, space=6, italic=False):
         p = doc.add_paragraph(); p.paragraph_format.space_after = Pt(space); p.paragraph_format.line_spacing = 1.15
         if align: p.alignment = align
@@ -195,35 +212,43 @@ def build(template: Path, out_docx: Path, title: str, authors_block: list[str], 
         if italic:
             for r in p.runs: r.italic = True
         return p
-    tmpl_text = Path(template).read_text()
-    NUM = {k: {n: i for i, n in enumerate(dict.fromkeys(re.findall(rf"<<{k}:([^|>]+)\|", tmpl_text)), 1)} for k in ("fig", "tab")}      # numbering by order of appearance; [[fig:name]] / [[tab:name]] give the number
     def sub(text):
-        text = re.sub(r"\[\[(fig|tab):([^\]]+)\]\]", lambda m: ("Fig. " if m.group(1) == "fig" else "Table ") + str(NUM[m.group(1)][m.group(2)]), text)
-        def r(m): return resolve(ctx, m.group(1))
-        text = re.sub(r"\{\{(.+?)\}\}", r, text)
-        text = re.sub(r"\[@([^\]]+)\]", lambda m: ctx.cite([k.strip().lstrip("@") for k in m.group(1).split(";")]), text); return text
+        text = re.sub(r"\[\[(fig|tab|stab):([^\]]+)\]\]", lambda m: lab[("fig" if m.group(1) == "fig" else "tab", m.group(2))], text)
+        text = re.sub(r"\{\{(.+?)\}\}", lambda m: resolve(ctx, m.group(1)), text)
+        def cite(m):
+            keys = [k.strip().lstrip("@") for k in m.group(1).split(";")]
+            for k in keys:
+                if k not in cited: cited.append(k)
+            return ctx.cite(keys)
+        return re.sub(r"\[@([^\]]+)\]", cite, text)
     t = doc.add_paragraph(); t.alignment = WD_ALIGN_PARAGRAPH.CENTER; r = t.add_run(title); r.bold = True; r.font.size = Pt(16)
     for a in authors_block: para(a, WD_ALIGN_PARAGRAPH.CENTER, size=10.5, space=2)
     doc.add_paragraph()
-    para("**Abstract**", space=2); para(sub(abstract), space=4); para(f"**Keywords:** {keywords}", space=10)
+    if abstract: para("**Abstract**", space=2); para(sub(abstract), space=4); para(f"**Keywords:** {keywords}", space=10)
     figs = tabs = 0; buf: list[str] = []
     def flush():
         nonlocal buf
         if buf: para(sub(" ".join(buf))); buf = []
-    for line in Path(template).read_text().splitlines():
+    import tables_manuscript as TM
+    for line in template_text.splitlines():
         s = line.strip()
         if not s: flush(); continue
         if s.startswith("<!--"): continue
-        m = re.match(r"<<(fig|tab):([^|>]+)\|(.+)>>$", s)
-        if m:
-            flush(); kind, name, cap = m.groups(); cap = sub(cap)
-            if kind == "fig":
-                figs += 1; p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.add_run().add_picture(str(FIG / f"{name}.png"), width=Inches(6.2))
-                p.paragraph_format.keep_with_next = True; para(f"**Fig. {figs}** {cap}", size=9.5, space=10)
+        m = re.match(r"<<(fig|tab):([^|>]+)\|(.+)>>$", s); ms = re.match(r"<<stab:([^|>]+)>>$", s)
+        if m or ms:
+            flush()
+            if ms:
+                name = ms.group(1); cap, header, rows, widths = SUPP[name]; cap = sub(cap); kind = "tab"
             else:
-                import tables_manuscript as TM
-                tabs += 1; para(f"**Table {tabs}** {cap}", size=9.5, space=2).paragraph_format.keep_with_next = True
-                header, rows, widths = TM.TABLES[name](ctx, sub); add_table(doc, rows, header, widths); doc.add_paragraph().paragraph_format.space_after = Pt(4)
+                kind, name, cap = m.groups(); cap = sub(cap)
+            label = lab[("fig" if kind == "fig" else "tab", name)]
+            if kind == "fig":
+                p = doc.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.add_run().add_picture(str(FIG / f"{name}.png"), width=Inches(6.2))
+                p.paragraph_format.keep_with_next = True; para(f"**{label}** {cap}", size=9.5, space=10)
+            else:
+                para(f"**{label}** {cap}", size=9.5, space=2).paragraph_format.keep_with_next = True
+                if not ms: header, rows, widths = TM.TABLES[name](ctx, sub)
+                add_table(doc, rows, header, widths); doc.add_paragraph().paragraph_format.space_after = Pt(4)
             continue
         if s.startswith("## "): flush(); doc.add_heading(sub(s[3:]), level=2); continue
         if s.startswith("# "): flush(); doc.add_heading(sub(s[2:]), level=1); continue
@@ -231,20 +256,26 @@ def build(template: Path, out_docx: Path, title: str, authors_block: list[str], 
         buf.append(s)
     flush()
     for head, body in declarations: doc.add_heading(head, level=2); para(sub(body))
-    doc.add_heading("References", level=1)
-    for i, k in enumerate(ctx.order, 1): p = para(f"[{i}] {reference_text(ctx.refs[k])}", size=9.5, space=3); p.paragraph_format.left_indent = Cm(0.8); p.paragraph_format.first_line_indent = Cm(-0.8)
-    if supp_tables:
-        doc.add_page_break(); doc.add_heading("Supplementary material (summary)", level=1)
-        for n, tb in enumerate(supp_tables, 1): cap, header, rows = tb[:3]; para(f"**Table S{n}** {cap}", size=9.5, space=2); add_table(doc, rows, header, tb[3] if len(tb) > 3 else None); doc.add_paragraph()
-    out_docx.parent.mkdir(parents=True, exist_ok=True); doc.save(out_docx)
+    doc.add_heading(ref_heading, level=1)
+    for k in sorted(cited, key=ctx.order.index):
+        i = ctx.order.index(k) + 1; p = para(f"[{i}] {reference_text(ctx.refs[k])}", size=9.5, space=3); p.paragraph_format.left_indent = Cm(0.8); p.paragraph_format.first_line_indent = Cm(-0.8)
+    return doc, cited
+
+def build(main_template: Path, supp_template: Path, out_main: Path, out_supp: Path, title: str, authors_block: list[str], abstract: str, keywords: str, declarations: list[tuple[str, str]], SUPP: dict, supp_title: str, supp_declarations=None):
+    """Main paper and separate supplementary material from one context: citation numbers are shared (the main paper cites first, so its numbers are 1..n; the supplement re-uses them and continues after n for references only it cites)."""
+    ctx = Ctx(); mt, st_ = Path(main_template).read_text(), Path(supp_template).read_text(); lab = _labels(mt, st_)
+    doc_m, cited_m = _render(ctx, lab, mt, title, authors_block, abstract, keywords, declarations, SUPP)
+    doc_s, cited_s = _render(ctx, lab, st_, supp_title, authors_block, None, None, supp_declarations or [], SUPP, ref_heading="References cited in the supplement (numbers as in the main paper; references first cited here continue the numbering)")
+    for out, doc in ((out_main, doc_m), (out_supp, doc_s)): Path(out).parent.mkdir(parents=True, exist_ok=True); doc.save(out)
     unresolved = [k for k in ctx.order if ctx.refs[k]["status"] != "VERIFIED"]; assert not unresolved
-    return ctx
+    ctx.cited_main, ctx.cited_supp = cited_m, cited_s; return ctx
 
 def to_pdf(docx: Path):
     subprocess.run(["soffice", "--headless", "--convert-to", "pdf", "--outdir", str(docx.parent), str(docx)], check=True, capture_output=True, timeout=240)
 
 if __name__ == "__main__":
     import manuscript_meta as MM
-    ctx = build(Path(__file__).parent / "manuscript_template.md", Path(sys.argv[1]), MM.TITLE, MM.AUTHORS, MM.ABSTRACT, MM.KEYWORDS, MM.DECLARATIONS, getattr(MM, "SUPP", None))
-    print("references cited:", len(ctx.order))
-    if len(sys.argv) > 2 and sys.argv[2] == "pdf": to_pdf(Path(sys.argv[1]))
+    here = Path(__file__).parent; out_main = Path(sys.argv[1]); out_supp = Path(sys.argv[2]) if len(sys.argv) > 2 and sys.argv[2] != "pdf" else out_main.with_name("Supplementary_Material.docx")
+    ctx = build(here / "manuscript_template_main.md", here / "manuscript_template_supp.md", out_main, out_supp, MM.TITLE, MM.AUTHORS, MM.ABSTRACT, MM.KEYWORDS, MM.DECLARATIONS, MM.SUPP, MM.SUPP_TITLE, getattr(MM, "SUPP_DECLARATIONS", None))
+    print("references cited: main", len(ctx.cited_main), "supplement", len(ctx.cited_supp), "total", len(ctx.order))
+    if "pdf" in sys.argv[2:]: to_pdf(out_main); to_pdf(out_supp)

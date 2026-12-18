@@ -4,8 +4,8 @@ Folders with many machine-written files are summarised (count, total size); ever
 
 | path | size |
 |---|---|
-| `REVIEW/README.md` | 2.7 kB |
-| `REVIEW/final_audit.md` | 19.4 kB |
+| `REVIEW/README.md` | 3.4 kB |
+| `REVIEW/final_audit.md` | 21.7 kB |
 | `REVIEW/review_01.md` | 3.4 kB |
 | `REVIEW/review_02.md` | 2.7 kB |
 | `REVIEW/review_03.md` | 3.7 kB |
@@ -19,7 +19,8 @@ Folders with many machine-written files are summarised (count, total size); ever
 | `REVIEW/review_11.md` | 7.1 kB |
 | `REVIEW/review_12.md` | 9.9 kB |
 | `REVIEW/review_13.md` | 8.5 kB |
-| `code/README.md` | 6.3 kB |
+| `REVIEW/review_14.md` | 5.8 kB |
+| `code/README.md` | 6.5 kB |
 | `code/config/default.yaml` | 1.0 kB |
 | `code/config/lgbmctl.yaml` | 0.2 kB |
 | `code/config/quick.yaml` | 0.3 kB |
@@ -32,21 +33,17 @@ Folders with many machine-written files are summarised (count, total size); ever
 | `code/experiments/PREREGISTRATION_ADDENDUM_v3.md` | 5.6 kB |
 | `code/experiments/PREREGISTRATION_ADDENDUM_v4.md` | 6.0 kB |
 | `code/experiments/PREREGISTRATION_ADDENDUM_v5.md` | 8.5 kB |
-| `code/manuscript/build_cover_letter.py` | 6.1 kB |
-| `code/manuscript/build_manuscript.py` | 18.4 kB |
-| `code/manuscript/derived.py` | 21.0 kB |
-| `code/manuscript/manuscript_meta.py` | 9.5 kB |
-| `code/manuscript/manuscript_template.md` | 141.1 kB |
-| `code/manuscript/manuscript_template_part1.md` | 36.9 kB |
-| `code/manuscript/manuscript_template_part2a.md` | 4.6 kB |
-| `code/manuscript/manuscript_template_part2b.md` | 54.7 kB |
-| `code/manuscript/manuscript_template_part2c.md` | 19.8 kB |
-| `code/manuscript/manuscript_template_part3.md` | 25.1 kB |
-| `code/manuscript/tables_manuscript.py` | 23.2 kB |
+| `code/manuscript/build_cover_letter.py` | 6.5 kB |
+| `code/manuscript/build_manuscript.py` | 20.6 kB |
+| `code/manuscript/derived.py` | 24.0 kB |
+| `code/manuscript/manuscript_meta.py` | 8.0 kB |
+| `code/manuscript/manuscript_template_main.md` | 36.2 kB |
+| `code/manuscript/manuscript_template_supp.md` | 118.8 kB |
+| `code/manuscript/tables_manuscript.py` | 27.9 kB |
 | `code/requirements.txt` | 0.2 kB |
 | `code/run_all.py` | 3.5 kB |
 | `code/scripts/assemble_package.py` | 5.0 kB |
-| `code/scripts/audit_hardcoded_numbers.py` | 1.6 kB |
+| `code/scripts/audit_hardcoded_numbers.py` | 1.7 kB |
 | `code/scripts/bbb_composition.py` | 1.3 kB |
 | `code/scripts/citation_audit.py` | 12.9 kB |
 | `code/scripts/dev_baseline_cv.py` | 4.4 kB |
@@ -88,7 +85,7 @@ Folders with many machine-written files are summarised (count, total size); ever
 | `code/src/ecgdet/training/pool.py` | 8.2 kB |
 | `code/src/ecgdet/training/trainer.py` | 4.7 kB |
 | `code/src/ecgdet/visualization/__init__.py` | 0.0 kB |
-| `code/src/ecgdet/visualization/figures.py` | 28.7 kB |
+| `code/src/ecgdet/visualization/figures.py` | 33.3 kB |
 | `code/supplementary/exploratory_ds1_shortcut_probe.py` | 2.2 kB |
 | `code/supplementary/exploratory_ds1_shortcut_probe.txt` | 0.4 kB |
 | `code/tests/conftest.py` | 0.1 kB |
@@ -132,6 +129,8 @@ Folders with many machine-written files are summarised (count, total size); ever
 | `figures/fig17_v5_fresh.png` | 143.4 kB |
 | `figures/fig18_v5_referral.pdf` | 30.2 kB |
 | `figures/fig18_v5_referral.png` | 280.4 kB |
+| `figures/fig19_headline_record_relative.pdf` | 51.9 kB |
+| `figures/fig19_headline_record_relative.png` | 235.7 kB |
 | `figures/v2/fig01_concept.pdf` | 27.3 kB |
 | `figures/v2/fig01_concept.png` | 189.2 kB |
 | `figures/v2/fig02_f1sv_by_mode.pdf` | 29.8 kB |
@@ -170,11 +169,13 @@ Folders with many machine-written files are summarised (count, total size); ever
 | `literature/probes_round2.txt` | 0.9 kB |
 | `literature/pubmed_abstracts.json` | 75.9 kB |
 | `literature/topic_selection.md` | 5.8 kB |
-| `manuscript/Final_Manuscript.docx` | 3.00 MB |
-| `manuscript/Final_Manuscript.pdf` | 3.93 MB |
-| `manuscript/cover_letter.docx` | 38.8 kB |
+| `manuscript/Final_Manuscript.docx` | 722.8 kB |
+| `manuscript/Final_Manuscript.pdf` | 636.9 kB |
+| `manuscript/Supplementary_Material.docx` | 2.53 MB |
+| `manuscript/Supplementary_Material.pdf` | 3.56 MB |
+| `manuscript/cover_letter.docx` | 39.0 kB |
 | `results/audit/audit.json` | 20.6 kB |
-| `results/audit/hardcoded_numbers.txt` | 17.3 kB |
+| `results/audit/hardcoded_numbers.txt` | 19.1 kB |
 | `results/audit/split_audit.json` | 0.9 kB |
 | `results/bbb_composition.json` | 4.7 kB |
 | `results/citations/references_verified.json` | 19.4 kB |
@@ -182,7 +183,7 @@ Folders with many machine-written files are summarised (count, total size); ever
 | `results/counts_v1/` (116 files: per-run confusion counts and run metadata) | 4.90 MB |
 | `results/dev_baseline_cv.json` | 4.0 kB |
 | `results/dev_baseline_cv_r67.json` | 1.1 kB |
-| `results/deviations.md` | 18.5 kB |
+| `results/deviations.md` | 21.6 kB |
 | `results/efficiency.json` | 2.7 kB |
 | `results/error_decomposition.json` | 176.2 kB |
 | `results/experiment_logs/run.log` | 9.9 kB |
@@ -238,10 +239,10 @@ Folders with many machine-written files are summarised (count, total size); ever
 | `supplementary/PREREGISTRATION_ADDENDUM_v3.md` | 5.6 kB |
 | `supplementary/PREREGISTRATION_ADDENDUM_v4.md` | 6.0 kB |
 | `supplementary/PREREGISTRATION_ADDENDUM_v5.md` | 8.5 kB |
-| `supplementary/deviations.md` | 18.5 kB |
+| `supplementary/deviations.md` | 21.6 kB |
 | `supplementary/exploratory_ds1_shortcut_probe.py` | 2.2 kB |
 | `supplementary/exploratory_ds1_shortcut_probe.txt` | 0.4 kB |
-| `supplementary/hardcoded_numbers_audit.txt` | 17.3 kB |
+| `supplementary/hardcoded_numbers_audit.txt` | 19.1 kB |
 | `tables/lgbm_controls/table_lgbm_controls.csv` | 3.1 kB |
 | `tables/table1_data_composition.csv` | 0.2 kB |
 | `tables/table1_data_composition.md` | 0.7 kB |

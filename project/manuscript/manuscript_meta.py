@@ -1,19 +1,20 @@
 """Front matter and declarations (title/abstract are written after the results exist; every number in them is a {{placeholder}})."""
 TITLE = "When the Beat Finder Is Wrong: Making Wearable-ECG Heartbeat Classifiers Reliable Behind Real QRS Detectors"
 AUTHORS = ["[Author names — to be completed by the submitting author]", "[Affiliations]", "[Corresponding author e-mail]"]
-ABSTRACT = ("A wearable ECG monitor must find each heartbeat with a QRS detector before classifying it, yet heartbeat classifiers are scored on windows centred on reference annotations. "
- "Under a pre-registered protocol we measured this cost on MIT-BIH (inter-patient split), MIT-BIH Supraventricular and INCART with five QRS detectors (two unseen) and five classifiers. "
- "A standard CNN lost no significant F1_{SV} with three competent detectors (largest loss {{D|c1_cnn_seen_max_est|.3f}}) but {{S|C1_annotation_minus_detector|svdb|cnn:base|elgendi2010|estimate|.3f}}\u2013{{S|C1_annotation_minus_detector|ds2|cnn:base|elgendi2010|estimate|.3f}} with a weak one; LightGBM lost {{D|classical_gap_min|.3f}}\u2013{{D|classical_gap_max|.3f}} with two of them, and detector-aware training recovered much of that but gave the CNN no reliable gain. "
- "We then added label-free record-level offset calibration and a record template, which raised the F1_{SV} of the CNN in {{D|v3_h10_pos|.0f}} of {{D|v3_h10_n|.0f}} database\u2013detector cells ({{D|v3_h10_sigpos|.0f}} significant), persisted when estimated from past beats only and extended to ResNet-1D and TinyDS. "
- "On a fresh database (seven Long-Term ECG Database patients, fixed in advance) all declared criteria were met: the record-relative models beat the standard models of the same architecture with {{D|v5_h15a_pos|.0f}}, {{D|v5_h15b_pos|.0f}}, {{D|v5_h15d_tiny_pos|.0f}} and {{D|v5_h15d_resnet_pos|.0f}} of 5 detectors (CNN, LightGBM, TinyDS, ResNet-1D), although standard networks were weak there and the intervals are descriptive. "
- "A self-check that refers the least reliable fifth of the minutes to a clinician, scored from QRS-detector scatter and disagreement, did not meet its criterion ({{D|v5_h16_lgbm_std_pos|.0f}} and {{D|v5_h16_cnn_std_pos|.0f}} of 9 cells positive; 6 needed); in a post-hoc comparison the classifier\u2019s own confidence was the better trigger for LightGBM. "
- "The CNN stayed below LightGBM. Detector-in-the-loop reporting and record-relative inputs are inexpensive safeguards for wearable use.")
+ABSTRACT = ("A wearable ECG monitor must find each heartbeat with a QRS detector and classify it for a wearer it has never seen, yet heartbeat classifiers are benchmarked on windows centred on reference annotations. "
+ "We scored a CNN, ResNet-1D, TinyDS and LightGBM end to end behind five QRS detectors (two unseen) on three public databases under an inter-patient protocol with hypotheses declared in advance. "
+ "A competent detector cost a standard CNN nothing detectable (largest loss {{D|c1_cnn_seen_max_est|.3f}} in F1_{SV}) but cost LightGBM {{D|classical_gap_min|.3f}}\u2013{{D|classical_gap_max|.3f}} with two detectors, and a weak detector cost every model. "
+ "We propose a label-free record-relative input: an offset calibration of the record\u2019s detector centres plus a template of its typical beat. "
+ "It beat the standard model of the same architecture in {{D|head_pos|.0f}} of {{D|head_n|.0f}} database\u2013detector cells ({{D|head_sigpos|.0f}} significant after Holm correction, {{D|head_signeg|.0f}} significantly lower), including when estimated from past beats only; its gain on the MIT-BIH DS2 benchmark was small. "
+ "On seven recordings of a database that no earlier step had used, F1 of ventricular beats rose in {{D|head_lt_pos|.0f}} of {{D|head_lt_n|.0f}} cells (descriptive intervals; the standard networks were weak there). "
+ "A self-check that refers the least reliable fifth of the minutes to a clinician, scored from detector behaviour, did not meet its declared criterion ({{D|v5_h16_lgbm_std_pos|.0f}} and {{D|v5_h16_cnn_std_pos|.0f}} of 9 cells positive; 6 needed), and the classifier\u2019s own confidence was the better trigger for LightGBM. "
+ "Detector-in-the-loop reporting and record-relative inputs are inexpensive safeguards for wearable use; the evidence comes from Holter and clinical recordings, not from wearables.")
 KEYWORDS = "heartbeat classification; wearable ECG; QRS detection; inter-patient evaluation; label-free adaptation; selective prediction"
 DECLARATIONS = [
  ("Funding", "No funding was received for this work. [To be confirmed by the authors.]"),
  ("Competing interests", "The authors declare no competing interests. [To be confirmed by the authors.]"),
  ("Ethics approval and consent to participate", "Not applicable. Only publicly available, de-identified PhysioNet databases were used."),
- ("Data availability", "All databases are public on PhysioNet (MIT-BIH Arrhythmia Database, MIT-BIH Supraventricular Arrhythmia Database, St Petersburg INCART 12-lead Arrhythmia Database, MIT-BIH Noise Stress Test Database). Per-run confusion counts and every derived result file are included in the supplementary package."),
+ ("Data availability", "All databases are public on PhysioNet (MIT-BIH Arrhythmia Database, MIT-BIH Supraventricular Arrhythmia Database, St Petersburg INCART 12-lead Arrhythmia Database, MIT-BIH Long-Term ECG Database, MIT-BIH Noise Stress Test Database). Per-run confusion counts and every derived result file are included in the supplementary package."),
  ("Code availability", "The complete code, configuration, pre-registered protocol, deviation log and unit tests are provided in the supplementary package (run_all.py regenerates every number, table and figure). A persistent public repository with a DOI will be created before publication. [Repository URL to be inserted by the authors.]"),
  ("Use of AI tools", "The study design, code, analysis and first draft of this manuscript were produced by an autonomous AI research agent (Claude, Anthropic) acting on the instructions of the submitting author. All numbers in the manuscript are generated by machine from the result files; references were checked against Crossref, arXiv and OpenAlex records. The authors are responsible for verifying the content and take full responsibility for it. [Authors to review this statement against the journal's policy on AI use before submission.]"),
  ("Author contributions", "[To be completed by the authors.]"),
@@ -33,7 +34,7 @@ def _supp():
     from pathlib import Path
     import os
     root = Path(__file__).resolve().parents[1]; res = Path(os.environ.get("ECGDET_RESULTS", root / "results"))
-    out = []
+    out = {}
     cv = {}
     for f in ("dev_baseline_cv.json", "dev_baseline_cv_r67.json"):
         if (res / f).exists(): d = json.load(open(res / f)); cv.update({k: (v, d["recipes"].get(k.split(":")[1], {})) for k, v in d["results"].items()})
@@ -42,8 +43,8 @@ def _supp():
         for k, (v, rc) in cv.items():
             rows.append([k.replace(":", " "), f"{rc.get('cw_power', '')}", f"{rc.get('wd', '')}", f"{rc.get('dropout', '')}", f"{rc.get('epochs', '')}", "yes" if rc.get("inorm") else "no",
                          f"{v['annotation']['f1_sv']:.3f}", f"{v['xqrs']['f1_sv']:.3f}", f"{v['mean_f1_sv']:.3f}", f"{v['annotation']['se'][0]:.3f}", f"{v['annotation']['ppv'][2]:.3f}"])
-        out.append(("DS1-only, record-grouped four-fold cross-validation of training recipes (standard CNN, one seed; DS2, SVDB and INCART untouched). cw: class-weight exponent; wd: weight decay; Se_N and PPV_V in annotation mode. LightGBM rows use the v1 recipe.",
-                    ["Model / recipe", "cw", "wd", "dropout", "epochs", "window z-score", "F1_{SV} annotation", "F1_{SV} XQRS", "Mean", "Se_N", "PPV_V"], rows, [1.15, 0.4, 0.5, 0.6, 0.5, 0.55, 0.65, 0.55, 0.5, 0.45, 0.5]))
+        out["cvrecipes"] = ("DS1-only, record-grouped four-fold cross-validation of training recipes (standard CNN, one seed; DS2, SVDB and INCART untouched). cw: class-weight exponent; wd: weight decay; Se_N and PPV_V in annotation mode. LightGBM rows use the v1 recipe.",
+                    ["Model / recipe", "cw", "wd", "dropout", "epochs", "window z-score", "F1_{SV} annotation", "F1_{SV} XQRS", "Mean", "Se_N", "PPV_V"], rows, [1.15, 0.4, 0.5, 0.6, 0.5, 0.55, 0.65, 0.55, 0.5, 0.45, 0.5])
     r3 = res.parent / "results_v3" if (res.parent / "results_v3").exists() else res / "v3"
     if (r3 / "statistics.json").exists():
         S3 = json.load(open(r3 / "statistics.json")); H = {"ds2": "DS2", "svdb": "SVDB", "incartdb": "INCART"}; Dn = {"xqrs": "XQRS", "pantompkins1985": "Pan–Tompkins", "hamilton2002": "Hamilton", "elgendi2010": "Elgendi*", "rodrigues2021": "Rodrigues*"}
@@ -51,23 +52,16 @@ def _supp():
             h = [x for x in S3 if x["ctype"] == ct and x["tag"] == tag and x["db"] == db and x["A"].split("@")[1] == d]
             return f"{h[0]['estimate']:+.3f} [{h[0]['ci_lo']:+.3f}, {h[0]['ci_hi']:+.3f}] ({h[0]['p_holm']:.3f})" if h else "–"
         rows = [[H[db] if d == "xqrs" else "", Dn[d], cell("H7_M_vs_DAT", "lgbm", db, d), cell("H7b_M_vs_standard", "lgbm", db, d), cell("H10_cnnM_vs_standard", "cnn", db, d), cell("X3_RJXTM_vs_DAT", "lgbm", db, d)] for db in H for d in Dn]
-        out.append(("Addendum v3, all database-detector cells: paired difference in end-to-end F1_{SV} with 95 % record-cluster bootstrap interval and Holm-adjusted p in parentheses. H7: LightGBM ROC+TM minus LightGBM DAT; H7b: LightGBM ROC+TM minus standard LightGBM; H10: CNN ROC+TM minus standard CNN (recipe of Section 4.9); last column (post hoc): LightGBM ROC+TM+J+X minus LightGBM DAT. Asterisks: unseen detectors.",
-                    ["Database", "Detector", "H7", "H7b", "H10", "post hoc"], rows, [0.7, 0.8, 1.25, 1.25, 1.25, 1.25]))
-    r5 = res.parent / "results_v5" if (res.parent / "results_v5").exists() else res / "v5"
-    if (r5 / "metrics.json").exists() and (r5 / "referral.json").exists():
-        from types import SimpleNamespace
-        import sys; sys.path.insert(0, str(Path(__file__).resolve().parent)); import tables_manuscript as TM
-        c5 = SimpleNamespace(v5=SimpleNamespace(M=json.load(open(r5 / "metrics.json")), REF=json.load(open(r5 / "referral.json"))))
-        for name, cap in (("v5fresh", "Addendum v5, F1_V on the fresh database (LTDB) for LightGBM and the CNN: standard, DAT (as in the earlier protocols), ROC+TM and ROC+TM+J+X (mean of five seeds). Asterisks: unseen detectors."),
-                          ("v5arch", "Addendum v5, F1_V on the fresh database for TinyDS and ResNet-1D: standard, DAT and ROC+TM (mean of five seeds). Asterisks: unseen detectors."),
-                          ("v5ref", "Addendum v5, change in F1 when the 20 % of segments with the highest self-check score are referred (point estimate [95 % record-cluster bootstrap interval, ranking recomputed in each resample]; F1_SV, F1_V for LTDB), per database and seen detector, for the four models with segment-level results. The first column gives F1 of all segments for the standard LightGBM.")):
-            header, rows, widths = TM.TABLES[name](c5, lambda x: x); out.append((cap, header, rows, widths))
+        out["v3cells"] = ("Addendum v3, all database-detector cells: paired difference in end-to-end F1_{SV} with 95 % record-cluster bootstrap interval and Holm-adjusted p in parentheses. H7: LightGBM ROC+TM minus LightGBM DAT; H7b: LightGBM ROC+TM minus standard LightGBM; H10: CNN ROC+TM minus standard CNN (recipe of Section 4.9); last column (post hoc): LightGBM ROC+TM+J+X minus LightGBM DAT. Asterisks: unseen detectors.",
+                    ["Database", "Detector", "H7", "H7b", "H10", "post hoc"], rows, [0.7, 0.8, 1.25, 1.25, 1.25, 1.25])
     dev = res / "deviations.md"
     if dev.exists():
         rows = []
         for line in dev.read_text().splitlines():
             m = re.match(r"(\d+)\. \*\*(.+?)\*\*(.*)", line)
             if m: rows.append([m.group(1), m.group(2).rstrip(".:").replace("`", ""), _short(m.group(3))])
-        out.append(("Deviations from the pre-registered protocol (abbreviated at a sentence or word boundary; the full text is in results/deviations.md of the supplementary package).", ["No.", "Deviation", "Detail"], rows, [0.4, 1.6, 4.0]))
+        out["deviations"] = ("Deviations from the pre-registered protocol (abbreviated at a sentence or word boundary; the full text is in results/deviations.md of the supplementary package).", ["No.", "Deviation", "Detail"], rows, [0.4, 1.6, 4.0])
     return out
 SUPP = _supp()
+SUPP_TITLE = "Supplementary Material to: " + TITLE
+SUPP_DECLARATIONS = []

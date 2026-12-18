@@ -282,6 +282,44 @@ def fig_v5_referral(d: Path, R5: dict):
     fig.text(0.99, -0.01, "F1_SV (F1_V for LTDB) of the segments kept, minus F1 of all segments. Dotted line: declared operating point (20 %). Random referral = 0 in expectation.", ha="right", fontsize=6.0, color="#555555")
     fig.tight_layout(rect=(0, 0, 1, 0.95)); _save(fig, d, "fig18_v5_referral")
 
+HEAD_ARCH = (("lgbm", "LightGBM"), ("cnn", "CNN"), ("resnet", "ResNet-1D"), ("tiny", "TinyDS"))
+
+def headline_cells(S3: list, S4: list, S5: list) -> dict:
+    """Paired differences (record-relative ROC+TM minus the standard model of the same architecture) for every database x detector cell, from the statistics files of the confirmatory protocols.
+    retro: {arch: [(db, detector, estimate, lo, hi, p_holm)]} on MIT-BIH DS2, SVDB and INCART (F1_SV; addenda v3 and v4); fresh: {arch: [(detector, estimate, lo, hi)]} on LTDB (F1_V; addendum v5)."""
+    def pick(S, ct, tag=None): return [x for x in S if x["ctype"] == ct and (tag is None or x["tag"] == tag)]
+    src = {"lgbm": pick(S3, "H7b_M_vs_standard"), "cnn": pick(S3, "H10_cnnM_vs_standard"), "resnet": pick(S4, "H13_ROCTM_vs_standard", "resnet"), "tiny": pick(S4, "H13_ROCTM_vs_standard", "tiny")}
+    retro = {a: [(x["db"], x["A"].split("@")[1], x["estimate"], x["ci_lo"], x["ci_hi"], x["p_holm"]) for x in h] for a, h in src.items()}
+    ct5 = {"lgbm": "H15b_lgbm_ROCTM_vs_standard", "cnn": "H15a_cnn_ROCTM_vs_standard", "resnet": "H15d_resnet_ROCTM_vs_standard", "tiny": "H15d_tiny_ROCTM_vs_standard"}
+    fresh = {a: [(x["mode"], x["f1_V"]["estimate"], x["f1_V"]["ci_lo"], x["f1_V"]["ci_hi"]) for x in S5 if x["ctype"] == c and x["mode"] != "annotation"] for a, c in ct5.items()}
+    return {"retro": retro, "fresh": fresh}
+
+def fig_headline(d: Path, S3: list, S4: list, S5: list):
+    """Headline figure: gain of the record-relative representation (ROC+TM) over the standard model of the same architecture, every cell of every confirmatory protocol. No new training: the points are the paired differences of the statistics files."""
+    H = headline_cells(S3, S4, S5); dbs = (("ds2", "MIT-BIH DS2", C["blue"]), ("svdb", "SVDB", C["orange"]), ("incartdb", "INCART", C["green"]))
+    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.4, 3.5), gridspec_kw={"width_ratios": [1.55, 1.0]}, sharey=True)
+    for i, (a, lab) in enumerate(HEAD_ARCH):
+        cells = H["retro"][a]; n, npos, nsig = len(cells), sum(c[2] > 0 for c in cells), sum(c[5] < 0.05 and c[2] > 0 for c in cells)
+        for k, (db, dl, col) in enumerate(dbs):
+            y = i + (k - 1) * 0.22
+            for c in [c for c in cells if c[0] == db]:
+                ax.plot([c[3], c[4]], [y, y], color=col, linewidth=0.7, alpha=0.35, solid_capstyle="butt", zorder=2)
+                ax.scatter([c[2]], [y], s=22, marker="o", facecolor=col if c[5] < 0.05 else "white", edgecolor=col, linewidths=1.0, zorder=3)
+        ax.text(0.595, i, f"{npos}/{n} \u2191\n{nsig} sig.", ha="right", va="center", fontsize=6.6, color=INK)
+        fc = H["fresh"][a]; yy = i
+        for j, c in enumerate(sorted(fc, key=lambda z: MODES.index(z[0]))):
+            y = yy + (j - 2) * 0.13; bx.plot([c[2], c[3]], [y, y], color=C["violet"], linewidth=0.8, alpha=0.4, solid_capstyle="butt", zorder=2)
+            bx.scatter([c[1]], [y], s=22, marker="o", facecolor=C["violet"] if c[2] > 0 else "white", edgecolor=C["violet"], linewidths=1.0, zorder=3)
+        bx.text(0.995, i - 0.34, f"{sum(c[1] > 0 for c in fc)}/{len(fc)} \u2191", ha="right", va="center", fontsize=6.6, color=INK)
+    for x_ in (ax, bx): x_.axvline(0, color=INK, linewidth=0.7, zorder=1); x_.grid(axis="y", visible=False)
+    ax.set_xlim(-0.22, 0.6); bx.set_xlim(-0.25, 1.0); ax.set_ylim(3.6, -0.6)
+    ax.set_yticks(range(4)); ax.set_yticklabels([l for _, l in HEAD_ARCH]); ax.set_xlabel("\u0394F1$_{SV}$: ROC+TM minus standard model"); bx.set_xlabel("\u0394F1$_{V}$: ROC+TM minus standard model")
+    ax.set_title("A  Three test databases (five detectors each)", pad=4); bx.set_title("B  Fresh database (LTDB)", pad=4)
+    hs = [Line2D([0], [0], marker="o", linestyle="", color=c, markerfacecolor=c, label=l, markersize=5) for _, l, c in dbs] + [Line2D([0], [0], marker="o", linestyle="", color="#555555", markerfacecolor="white", label="not significant (hollow)", markersize=5)]
+    fig.legend(handles=hs, loc="upper center", ncol=4, fontsize=7, bbox_to_anchor=(0.5, 1.04))
+    fig.text(0.99, -0.015, "Panel A: filled = Holm-adjusted p < 0.05 (record-cluster bootstrap); bars: 95 % intervals. Panel B: seven records, filled = interval above 0 (descriptive); top to bottom in each row: XQRS, Pan-Tompkins, Hamilton, Elgendi*, Rodrigues*. Left to right in A: no fixed order.", ha="right", fontsize=5.8, color="#555555")
+    fig.tight_layout(rect=(0, 0, 1, 0.95)); _save(fig, d, "fig19_headline_record_relative")
+
 def make_figures(cfg: dict, fig_dir: Path | None = None):
     _style(); res = Path(cfg["paths"]["results"]); d = fig_dir or (res.parent / "figures" if cfg["mode"] == "full" else res / "figures")
     M, ST, N, S, A, E = (_load(res, f) for f in ["metrics.json", "statistics.json", "noise_robustness.json", "shift_curves.json", "audit/audit.json", "efficiency.json"])
@@ -309,4 +347,6 @@ def make_figures(cfg: dict, fig_dir: Path | None = None):
     M5, R5 = (_load(r5, f) for f in ("metrics.json", "referral.json"))
     if M5 and "lgbm:base|xqrs" in M5: fig_v5_fresh(d, M5)
     if R5 and "cells" in R5: fig_v5_referral(d, R5)
+    S3_, S4_, S5_ = (_load(r3, "statistics.json"), _load(r4, "statistics.json"), _load(r5, "statistics.json"))
+    if S3_ and S4_ and S5_: fig_headline(d, S3_, S4_, S5_)
     return d

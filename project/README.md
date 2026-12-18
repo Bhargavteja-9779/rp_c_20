@@ -32,12 +32,12 @@ Stages can be run separately: `--stages prepare,audit,train,analysis,posthoc,eff
 
 ## Building the manuscript
 ```bash
-python manuscript/build_manuscript.py out.docx pdf       # resolves every {{placeholder}} from results/*.json (+ results_v2/, results_lgbmctl/, results_v3/); aborts on an unresolved one
+python manuscript/build_manuscript.py out.docx pdf       # writes the short main paper out.docx and the separate Supplementary_Material.docx (+ PDFs); resolves every {{placeholder}} from results/*.json (+ results_v2/ ... results_v5/); aborts on an unresolved one
 python manuscript/build_cover_letter.py cover_letter.docx
 ```
 In the exported submission package the results live in `results/` (`results/v2`, `results/lgbm_controls`) and the figures in `figures/`; build there with
 `ECGDET_RESULTS=$PWD/results ECGDET_FIGURES=$PWD/figures python code/manuscript/build_manuscript.py out.docx pdf`.
-`manuscript/manuscript_template_part*.md` are concatenated into `manuscript_template.md` (`cat part1 part2a part2b part3 > manuscript_template.md`). Author names, declarations and the repository URL are bracketed placeholders in `manuscript/manuscript_meta.py`.
+`manuscript/manuscript_template_main.md` is the main paper and `manuscript/manuscript_template_supp.md` the Supplementary Material (sections S0–S4; figures and tables numbered Fig. S1…, Table S1…). Author names, declarations and the repository URL are bracketed placeholders in `manuscript/manuscript_meta.py`.
 
 ## Experimental design in one paragraph
 Beat classifiers (CNN, residual CNN, depthwise-separable CNN, LightGBM, logistic regression) are trained on 18 MIT-BIH DS1 records and tested on 21 DS2 records (record 202 excluded: same subject as 201), 78 SVDB and 75 INCART records. Every test set is scored twice: with windows centred on reference annotations (the usual protocol) and with windows centred on the output of five QRS detectors (end-to-end, AAMI EC57 matching, missed beats and false detections counted). Detector-aware training (empirical-offset jitter J, non-beat class X, test-time offset ensembling T) and three controls are compared with record-cluster bootstrap and Holm-corrected tests.

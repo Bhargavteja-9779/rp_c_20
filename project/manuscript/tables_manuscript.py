@@ -232,4 +232,44 @@ def v5bl(ctx, sub):
     rows.append(["Cells above 0", ""] + [f"{D[f'v5_bl_{nm}_{tg}_pos']:.0f}/12" for nm in ("lgbm", "cnn") for tg in ("c", "conf", "noise")])
     return ["Database", "Detector", "LightGBM C", "LightGBM confidence", "LightGBM noise", "CNN C", "CNN confidence", "CNN noise"], rows, [0.95, 0.9, 0.7, 0.8, 0.7, 0.7, 0.8, 0.7]
 
-TABLES = {"v5bl": v5bl, "hypsum": hypsum, "v5hyp": v5hyp, "v5fresh": v5fresh, "v5arch": v5arch, "v5ref": v5ref, "v4hyp": v4hyp, "v4arch": v4arch, "v4ind": v4ind, "v3main": v3main, "v3cv": v3cv, "v3hyp": v3hyp, "v1v2": v1v2, "c2_components": c2_components, "noise": noise, "data": data, "detectors": detectors, "main_f1": main_f1, "c2_cnn": c2_cnn, "ablation": ablation, "efficiency": efficiency}
+def q1(ctx, sub):
+    """Main-text Table 1: what a real beat finder costs the two standard (pre-registered) models; F1_SV by evaluation mode."""
+    rows = []
+    for db in ["ds2", "svdb", "incartdb"]:
+        for m, lab in (("cnn:base", "CNN, standard"), ("lgbm:base", "LightGBM, standard")):
+            r = [DB_H[db] if m == "cnn:base" else "", lab]
+            for mode in MODES:
+                e = ctx.M[db][m].get(mode); r.append(f3(e["f1_sv_mean"]) if e else "–")
+            rows.append(r)
+    return ["Database", "Model"] + [MODE_H[m] for m in MODES], rows, [0.9, 1.35] + [0.7] * 6
+
+def claims(ctx, sub):
+    """Main-text Table 2: the declared claims on which the paper rests, with the verdict computed from the statistics files (verdicts from hypsum) and the cell counts."""
+    D = ctx.D; V = {r[0]: r[3] for r in hypsum(ctx, sub)[1]}; c = lambda k: f"{D[k]:.0f}"
+    cap = lambda t: t[0].upper() + t[1:]
+    rows = [["H1", "With every detector the end-to-end F1_{SV} of the standard CNN is more than 0.02 below its annotation-centred value", cap(V["H1"]),
+             f"3 competent detectors: {c('c1_cnn_seen_n_sig')} of {c('c1_cnn_seen_n')} losses significant (largest {D['c1_cnn_seen_max_est']:+.3f})"],
+            ["H3", "Detector-aware training (DAT) beats the standard CNN with every detector on every database", cap(V["H3"]), f"{c('c2_cnn_n_positive')} of {c('c2_cnn_n_total')} cells positive, {c('c2_cnn_n_sig')} significant"],
+            ["H7b", "LightGBM with record-relative input (ROC+TM) beats the standard LightGBM", cap(V["H7b"]), f"{c('v3_h7b_pos')} of {c('v3_h7b_n')} cells positive, {c('v3_h7b_sigpos')} significant, {c('v3_h7b_signeg')} significantly lower"],
+            ["H10", "CNN with ROC+TM beats the standard CNN", cap(V["H10"]), f"{c('v3_h10_pos')} of {c('v3_h10_n')} cells positive, {c('v3_h10_sigpos')} significant, {c('v3_h10_signeg')} significantly lower"],
+            ["H7", "LightGBM with ROC+TM beats LightGBM trained with DAT", cap(V["H7"]), f"{c('v3_h7_pos')} of {c('v3_h7_n')} cells positive, {c('v3_h7_sigpos')} significant, {c('v3_h7_signeg')} significantly lower"],
+            ["H12", "ROC+TM keeps its gain when estimated from past beats only (CNN, LightGBM)", cap(V["H12"]), f"CNN {c('v4_h12a_pos')} of {c('v4_h12a_n')}, LightGBM {c('v4_h12b_pos')} of {c('v4_h12b_n')} cells positive"],
+            ["H13", "ROC+TM beats the standard model for ResNet-1D and TinyDS", cap(V["H13"]), f"ResNet-1D {c('v4_h13_resnet_pos')} of {c('v4_h13_resnet_n')}, TinyDS {c('v4_h13_tiny_pos')} of {c('v4_h13_tiny_n')} cells positive"],
+            ["H15", "On a database no earlier step had used (LTDB; F1_{V}; five detectors), ROC+TM beats the standard model of the same architecture (at least 4 of 5)", cap(V["H15"]),
+             f"CNN {c('v5_h15a_pos')}, LightGBM {c('v5_h15b_pos')}, TinyDS {c('v5_h15d_tiny_pos')}, ResNet-1D {c('v5_h15d_resnet_pos')} of 5 detectors"],
+            ["H16", "Referring the 20 % least reliable minutes, scored from the QRS detector, raises the F1 of the minutes kept (standard LightGBM and CNN)", cap(V["H16"]),
+             f"LightGBM {c('v5_h16_lgbm_std_pos')} and CNN {c('v5_h16_cnn_std_pos')} of 9 cells positive (6 needed); fresh database met ({c('v5_h16_lgbm_std_lt_pos')} and {c('v5_h16_cnn_std_lt_pos')} of 3)"]]
+    return ["", "Claim declared before the result existed", "Verdict", "Evidence"], rows, [0.4, 2.6, 1.15, 2.3]
+
+def selfcheck(ctx, sub):
+    """Main-text Table 3: the self-check and the two reference triggers at the 20 % operating point (cells = database x seen detector)."""
+    D = ctx.D; c = lambda k: f"{D[k]:.0f}"
+    rows = []
+    for nm, lab in (("lgbm", "LightGBM"), ("cnn", "CNN")):
+        rows.append([f"{lab}, standard", f"{c(f'v5_h16_{nm}_std_pos')} / 9", c(f"v5_h16_{nm}_std_cipos"), f"{c(f'v5_h16_{nm}_std_lt_pos')} / 3",
+                     f"{c(f'v5_bl_{nm}_c_pos')} / 12 ({D[f'v5_bl_{nm}_c_mean']:+.3f})", f"{c(f'v5_bl_{nm}_conf_pos')} / 12 ({D[f'v5_bl_{nm}_conf_mean']:+.3f})", f"{c(f'v5_bl_{nm}_noise_pos')} / 12 ({D[f'v5_bl_{nm}_noise_mean']:+.3f})"])
+    for nm, lab in (("lgbm", "LightGBM"), ("cnn", "CNN")):
+        rows.append([f"{lab}, ROC+TM", f"{c(f'v5_h16_{nm}_m_pos')} / 9", c(f"v5_h16_{nm}_m_cipos"), f"{c(f'v5_h16_{nm}_m_lt_pos')} / 3", "–", "–", "–"])
+    return ["Model", "Self-check: cells > 0 (test databases)", "Intervals > 0", "Self-check: fresh database", "Self-check: cells > 0 (mean change)", "Confidence: cells > 0 (mean change)", "Noise proxy: cells > 0 (mean change)"], rows, [1.2, 0.95, 0.6, 0.8, 1.05, 1.05, 1.05]
+
+TABLES = {"q1": q1, "claims": claims, "selfcheck": selfcheck, "v5bl": v5bl, "hypsum": hypsum, "v5hyp": v5hyp, "v5fresh": v5fresh, "v5arch": v5arch, "v5ref": v5ref, "v4hyp": v4hyp, "v4arch": v4arch, "v4ind": v4ind, "v3main": v3main, "v3cv": v3cv, "v3hyp": v3hyp, "v1v2": v1v2, "c2_components": c2_components, "noise": noise, "data": data, "detectors": detectors, "main_f1": main_f1, "c2_cnn": c2_cnn, "ablation": ablation, "efficiency": efficiency}
