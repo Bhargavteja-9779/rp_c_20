@@ -42,3 +42,5 @@
 | zidelmal2012 | VERIFIED | 10.1142/s0218001412500012 | ZIDELMAL | 2012 | HEARTBEAT CLASSIFICATION USING SUPPORT VECTOR MACHINES (SVMs) WITH AN EMBEDDED REJECT OPTI | International Journal of Pattern Recognition and Artificial Intelligence |
 | zidelmal2013 | VERIFIED | 10.1016/j.cmpb.2013.05.011 | Zidelmal | 2013 | ECG beat classification using a cost sensitive classifier | Computer Methods and Programs in Biomedicine |
 | clifford2012 | VERIFIED | 10.1088/0967-3334/33/9/1419 | Clifford | 2012 | Signal quality indices and data fusion for determining clinical acceptability of electroca | Physiological Measurement |
+| cheng2026 | VERIFIED | 10.1088/1361-6579/aebae3 | Cheng | 2026 | Measured, not labeled: un-analyzable input versus misclassification in single-lead wearabl | Physiological Measurement |
+| tan2022icentia | VERIFIED | 10.13026/kk0v-r952 | Tan | 2022 | Icentia11k Single Lead Continuous Raw Electrocardiogram Dataset | PhysioNet |

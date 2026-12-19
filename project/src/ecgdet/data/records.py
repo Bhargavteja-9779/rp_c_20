@@ -16,13 +16,15 @@ DS2 = [100, 103, 105, 111, 113, 117, 121, 123, 200, 202, 210, 212, 213, 214, 219
 SVDB = [800 + i for i in range(0, 13)] + [820 + i for i in range(0, 10)] + [840 + i for i in range(0, 55)]
 INCART = list(range(1, 76))
 LTDB = [14046, 14134, 14149, 14157, 14172, 14184, 15814]   # addendum v5: MIT-BIH Long-Term ECG Database, first 3600 s, lead ECG1 (never used before v5)
+ICENTIA = [9, 10, 15, 18, 19, 29, 30, 62, 63, 75, 76, 82]  # addendum v6: Icentia11k chest-patch recordings, segment s00 of these patients, first 3600 s (selection rule: experiments/PREREGISTRATION_ADDENDUM_v6.md)
 CLASSES = ["N", "S", "V", "F"]                            # 0..3; 4 = Q (ignored); X = reject/non-beat (model output 4)
 AAMI = {"N": 0, "L": 0, "R": 0, "e": 0, "j": 0, "A": 1, "a": 1, "J": 1, "S": 1, "V": 2, "E": 2, "F": 3}
 BEAT_SYMBOLS = set("NLRBAaJSVrFejnE/fQ?")
-DB_DIR = {"mitdb": "mitdb", "svdb": "svdb", "incartdb": "incartdb", "nstdb": "nstdb", "ltdb": "ltdb"}
-LEAD = {"mitdb": "MLII", "svdb": "ECG1", "incartdb": "II", "ltdb": "ECG1"}
+DB_DIR = {"mitdb": "mitdb", "svdb": "svdb", "incartdb": "incartdb", "nstdb": "nstdb", "ltdb": "ltdb", "icentia": "icentia"}
+LEAD = {"mitdb": "MLII", "svdb": "ECG1", "incartdb": "II", "ltdb": "ECG1", "icentia": "ecg"}
 
 def rec_name(db: str, rec: int) -> str:
+    if db == "icentia": return f"p{rec:05d}_s00"
     return f"I{rec:02d}" if db == "incartdb" else str(rec)
 
 def records_for(db: str, cfg: dict, split: str | None = None) -> list[int]:
@@ -35,6 +37,7 @@ def records_for(db: str, cfg: dict, split: str | None = None) -> list[int]:
         lim = n_tr if split == "ds1" else n_te
         return r[:lim] if lim else r
     if db == "ltdb": return list(LTDB)
+    if db == "icentia": return list(ICENTIA)
     r = SVDB if db == "svdb" else INCART
     return r[:n_te] if n_te else r
 
@@ -93,7 +96,7 @@ def load_raw_360(db: str, rec: int, cfg: dict, max_sec: float | None = None):
     return x.astype(np.float32), pos[ok], cls[ok], fs0
 
 def build_record(db: str, rec: int, cfg: dict, keep_raw: bool = False) -> Record:
-    ms = cfg["data"]["external_max_sec"] if db in ("svdb", "incartdb") else (cfg["data"].get("fresh_max_sec", 3600) if db == "ltdb" else None)
+    ms = cfg["data"]["external_max_sec"] if db in ("svdb", "incartdb") else (cfg["data"].get("fresh_max_sec", 3600) if db in ("ltdb", "icentia") else None)
     raw, pos, cls, fs0 = load_raw_360(db, rec, cfg, ms)
     return Record(db, rec_name(db, rec), fs0, preprocess(raw, cfg), pos, cls, raw if keep_raw else None)
 

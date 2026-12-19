@@ -184,6 +184,11 @@ def hypsum(ctx, sub):
         rows += [["H15", "addendum v5", "on a database no earlier analysis had used (LTDB), ROC+TM beats the standard model (CNN, LightGBM, TinyDS, ResNet-1D; F1_V, 4 of 5 detectors each)", ok(all(g5(k) >= 4 for k in ("h15a_pos", "h15b_pos", "h15d_tiny_pos", "h15d_resnet_pos")))],
                  ["H15c", "addendum v5", "on LTDB, LightGBM ROC+TM+J+X beats LightGBM DAT (4 of 5 detectors)", ok(g5("h15c_pos") >= 4)],
                  ["H16", "addendum v5", "the self-check (refer the 20 % least reliable segments) raises F1 of the segments kept: standard LightGBM and CNN on the three test databases (≥ 6/9 cells, ≥ 3 with interval above 0) and on LTDB (≥ 2/3 detectors)", ok(g5("h16_a_met") and g5("h16_b_met") and g5("h16_c_met"))]]
+    if "ic_h17a_met" in D:
+        ok2 = lambda b: "supported" if b else "not supported"; gi = lambda k: D[f"ic_{k}"]
+        rows += [["H17", "addendum v6", "on twelve patients of a chest-worn patch (Icentia11k), ROC+TM beats the standard model (CNN, LightGBM, TinyDS, ResNet-1D; F1_V, 4 of 5 detectors each); strict reading: also ≥ 3 intervals above 0", ok2(all(gi(k) >= 4 for k in ("cnn_pos", "lgbm_pos", "tiny_pos", "resnet_pos"))) + " in direction; strict reading met for " + (", ".join(n for n, k in (("CNN", "a"), ("LightGBM", "b"), ("TinyDS", "d_tiny"), ("ResNet-1D", "d_resnet")) if D.get(f"ic_h17{k}_strict")) or "none")],
+                 ["H17c", "addendum v6", "on the patch, LightGBM ROC+TM+J+X beats LightGBM DAT (4 of 5 detectors)", ok2(gi("rjxtm_pos") >= 4) + f" ({gi('rjxtm_cipos'):.0f} intervals above 0)"],
+                 ["H18", "addendum v6", "on the patch, the self-check raises F1_V of the segments kept (standard LightGBM and CNN, ≥ 2 of 3 seen detectors) and so does the classifier's own confidence (standard LightGBM)", ok2(D["ic_h18a_met"] and D["ic_h18b_met"])]]
     return ["", "Source", "Hypothesis (abbreviated)", "Verdict"], rows, [0.45, 0.95, 3.2, 2.0]
 
 def v5hyp(ctx, sub):
@@ -259,6 +264,11 @@ def claims(ctx, sub):
              f"CNN {c('v5_h15a_pos')}, LightGBM {c('v5_h15b_pos')}, TinyDS {c('v5_h15d_tiny_pos')}, ResNet-1D {c('v5_h15d_resnet_pos')} of 5 detectors"],
             ["H16", "Referring the 20 % least reliable minutes, scored from the QRS detector, raises the F1 of the minutes kept (standard LightGBM and CNN)", cap(V["H16"]),
              f"LightGBM {c('v5_h16_lgbm_std_pos')} and CNN {c('v5_h16_cnn_std_pos')} of 9 cells positive (6 needed); fresh database met ({c('v5_h16_lgbm_std_lt_pos')} and {c('v5_h16_cnn_std_lt_pos')} of 3)"]]
+    if "ic_h17a_met" in D:
+        rows += [["H17", "On twelve patients of a chest-worn patch (F1_{V}; five detectors), ROC+TM beats the standard model of the same architecture (at least 4 of 5)", cap(V["H17"]),
+                  f"CNN {c('ic_cnn_pos')}, LightGBM {c('ic_lgbm_pos')}, TinyDS {c('ic_tiny_pos')}, ResNet-1D {c('ic_resnet_pos')} of 5 detectors; only {c('head_ic_cipos')} of {c('head_ic_n')} intervals above 0; gains carried by a few patients"],
+                 ["H18", "On the patch, the self-check (standard LightGBM and CNN) and the classifier's own confidence (standard LightGBM) raise the F1 of the minutes kept", cap(V["H18"]),
+                  f"self-check: LightGBM {c('ic_h18a_lgbm_pos')} and CNN {c('ic_h18a_cnn_pos')} of 3 detectors; confidence, LightGBM: {c('ic_h18b_lgbm_pos')} of 3 ({D['ic_h18b_lgbm_mean']:+.3f} on average)"]]
     return ["", "Claim declared before the result existed", "Verdict", "Evidence"], rows, [0.4, 2.6, 1.15, 2.3]
 
 def selfcheck(ctx, sub):
@@ -266,10 +276,61 @@ def selfcheck(ctx, sub):
     D = ctx.D; c = lambda k: f"{D[k]:.0f}"
     rows = []
     for nm, lab in (("lgbm", "LightGBM"), ("cnn", "CNN")):
-        rows.append([f"{lab}, standard", f"{c(f'v5_h16_{nm}_std_pos')} / 9", c(f"v5_h16_{nm}_std_cipos"), f"{c(f'v5_h16_{nm}_std_lt_pos')} / 3",
+        rows.append([f"{lab}, standard", f"{c(f'v5_h16_{nm}_std_pos')} / 9", c(f"v5_h16_{nm}_std_cipos"), f"{c(f'v5_h16_{nm}_std_lt_pos')} / 3" + (f"; patch {c(f'ic_h18a_{nm}_pos')} / 3 ({D[f'ic_h18a_{nm}_mean']:+.3f}); patch, confidence {c(f'ic_h18b_{nm}_pos')} / 3 ({D[f'ic_h18b_{nm}_mean']:+.3f})" if "ic_h18a_met" in D else ""),
                      f"{c(f'v5_bl_{nm}_c_pos')} / 12 ({D[f'v5_bl_{nm}_c_mean']:+.3f})", f"{c(f'v5_bl_{nm}_conf_pos')} / 12 ({D[f'v5_bl_{nm}_conf_mean']:+.3f})", f"{c(f'v5_bl_{nm}_noise_pos')} / 12 ({D[f'v5_bl_{nm}_noise_mean']:+.3f})"])
     for nm, lab in (("lgbm", "LightGBM"), ("cnn", "CNN")):
         rows.append([f"{lab}, ROC+TM", f"{c(f'v5_h16_{nm}_m_pos')} / 9", c(f"v5_h16_{nm}_m_cipos"), f"{c(f'v5_h16_{nm}_m_lt_pos')} / 3", "–", "–", "–"])
-    return ["Model", "Self-check: cells > 0 (test databases)", "Intervals > 0", "Self-check: fresh database", "Self-check: cells > 0 (mean change)", "Confidence: cells > 0 (mean change)", "Noise proxy: cells > 0 (mean change)"], rows, [1.2, 0.95, 0.6, 0.8, 1.05, 1.05, 1.05]
+    return ["Model", "Self-check: cells > 0 (test databases)", "Intervals > 0", "Self-check: fresh database (LTDB; wearable patch: self-check, confidence)", "Self-check: cells > 0 (mean change)", "Confidence: cells > 0 (mean change)", "Noise proxy: cells > 0 (mean change)"], rows, [1.1, 0.85, 0.55, 1.45, 0.95, 0.95, 0.95]
 
 TABLES = {"q1": q1, "claims": claims, "selfcheck": selfcheck, "v5bl": v5bl, "hypsum": hypsum, "v5hyp": v5hyp, "v5fresh": v5fresh, "v5arch": v5arch, "v5ref": v5ref, "v4hyp": v4hyp, "v4arch": v4arch, "v4ind": v4ind, "v3main": v3main, "v3cv": v3cv, "v3hyp": v3hyp, "v1v2": v1v2, "c2_components": c2_components, "noise": noise, "data": data, "detectors": detectors, "main_f1": main_f1, "c2_cnn": c2_cnn, "ablation": ablation, "efficiency": efficiency}
+
+# ------------------------------------------------------------------ addendum v6 (wearable chest patch, Icentia11k)
+_DET6 = {"annotation": "Annotation", "xqrs": "XQRS", "pantompkins1985": "Pan–Tompkins", "hamilton2002": "Hamilton", "elgendi2010": "Elgendi*", "rodrigues2021": "Rodrigues*"}
+
+def v6fresh(ctx, sub):
+    """F1_V on the wearable-patch database for every detector and every arm of LightGBM and the CNN (mean of five seeds)."""
+    M = ctx.v6.M; arms = [("lgbm:base", "LightGBM standard"), ("lgbm:JX", "LightGBM DAT"), ("lgbm:ROCTM", "LightGBM ROC+TM"), ("lgbm:RJXTM", "LightGBM ROC+TM+J+X"), ("cnn:base", "CNN standard"), ("cnn:JX+T", "CNN DAT"), ("cnn:ROCTM", "CNN ROC+TM"), ("cnn:RJXTM", "CNN ROC+TM+J+X")]
+    rows = [[_DET6[m]] + [f"{M[f'{a}|{m}']['f1_V']:.3f}" for a, _ in arms] for m in _DET6]
+    return ["Mode"] + [n for _, n in arms], rows, [0.85] + [0.7] * 8
+
+def v6arch(ctx, sub):
+    M = ctx.v6.M; arms = [("tiny:base", "TinyDS standard"), ("tiny:JX+T", "TinyDS DAT"), ("tiny:ROCTM", "TinyDS ROC+TM"), ("resnet:base", "ResNet standard"), ("resnet:JX+T", "ResNet DAT"), ("resnet:ROCTM", "ResNet ROC+TM")]
+    rows = [[_DET6[m]] + [f"{M[f'{a}|{m}']['f1_V']:.3f}" for a, _ in arms] for m in _DET6]
+    return ["Mode"] + [n for _, n in arms], rows, [0.9] + [0.85] * 6
+
+def v6coh(ctx, sub):
+    """The twelve patients: annotated beats in the first hour, share of Q annotations, detections of XQRS and Elgendi, reference offset."""
+    C = ctx.v6.COH; rows = []
+    for r in C["records"]:
+        rows.append([r["record"].replace("_s00", ""), f"{r['N']:,}", f"{r['S']:,}", f"{r['V']:,}", f"{r['q_share']:.2f}", f"{r['n_det']['xqrs']:,}", f"{r['n_det']['elgendi2010']:,}", f"{r['offset_median']:+.0f}"])
+    return ["Patient", "N", "S", "V", "Q share", "XQRS detections", "Elgendi* detections", "Median offset (samples)"], rows, [0.8, 0.6, 0.55, 0.55, 0.65, 0.95, 1.0, 1.0]
+
+def v6ref(ctx, sub):
+    """Addendum v6: change in F1_V when 20 % of segments are referred (self-check C and the classifier's own confidence), seen detectors, standard LightGBM and CNN, plus ROC+TM models (descriptive)."""
+    R = ctx.v6.REF["cells"]["icentia"]; BL = ctx.v6.BL["cells"]["icentia"] if ctx.v6.BL else None; dn = {"xqrs": "XQRS", "pantompkins1985": "Pan–Tompkins", "hamilton2002": "Hamilton"}; rows = []
+    for d in dn:
+        c = R[d]; q = c["q"]["0.2"]
+        rows.append([dn[d], f"{c['f1_all']['lgbm:base']:.3f}"] + [f"{q[a]['delta']:+.3f} [{q[a]['ci'][0]:+.3f}, {q[a]['ci'][1]:+.3f}]" for a in ("lgbm:base", "cnn:base", "lgbm:ROCTM", "cnn:ROCTM")] + ([f"{BL[d]['confidence']['lgbm:base']:+.3f}", f"{BL[d]['confidence']['cnn:base']:+.3f}"] if BL else ["", ""]))
+    return ["Detector", "F1_V all (LightGBM std.)", "LightGBM std., C", "CNN std., C", "LightGBM ROC+TM, C", "CNN ROC+TM, C", "LightGBM std., confidence", "CNN std., confidence"], rows, [0.85, 0.75, 1.05, 1.05, 1.05, 1.05, 0.8, 0.8]
+
+def v6pp(ctx, sub):
+    """Per-patient direction of the five H17 comparisons: number of patients (with at least 10 V beats) whose F1_V is higher with the record-relative arm, per detector."""
+    P = ctx.v6.PP; dn = {k: v for k, v in _DET6.items() if k != "annotation"}; names = {"H17a": "CNN: ROC+TM vs standard", "H17b": "LightGBM: ROC+TM vs standard", "H17c": "LightGBM: ROC+TM+J+X vs DAT", "H17d_tiny": "TinyDS: ROC+TM vs standard", "H17d_resnet": "ResNet-1D: ROC+TM vs standard"}; rows = []
+    for h, nm in names.items():
+        rows.append([nm] + [f"{P[h]['modes'][m]['n_better']}/{P[h]['modes'][m]['n']}" for m in dn])
+    return ["Comparison"] + list(dn.values()), rows, [1.9] + [0.8] * 5
+
+def v6hyp(ctx, sub):
+    """Outcome of each hypothesis declared in addendum v6 with the declared criterion (all numbers from the statistics / referral files)."""
+    D = ctx.D; ok = lambda b: "supported" if b else "not supported"; g = lambda k: D[f"ic_{k}"]; f0 = lambda v: f"{v:.0f}"
+    cell = lambda nm: f"{f0(g(nm + '_pos'))}/5 positive; {f0(g(nm + '_cipos'))} with interval above 0"; strict = lambda k: "yes" if D.get(f"ic_h17{k}_strict") else "no"
+    rows = [["H17a", "CNN ROC+TM > standard CNN (F1_V, patch)", "≥ 4 of 5 detectors", cell("cnn"), ok(g("cnn_pos") >= 4), strict("a")],
+            ["H17b", "LightGBM ROC+TM > standard LightGBM", "≥ 4 of 5", cell("lgbm"), ok(g("lgbm_pos") >= 4), strict("b")],
+            ["H17c", "LightGBM ROC+TM+J+X > LightGBM DAT", "≥ 4 of 5", cell("rjxtm"), ok(g("rjxtm_pos") >= 4), strict("c")],
+            ["H17d", "TinyDS ROC+TM > TinyDS standard", "≥ 4 of 5", cell("tiny"), ok(g("tiny_pos") >= 4), strict("d_tiny")],
+            ["H17d", "ResNet-1D ROC+TM > ResNet-1D standard", "≥ 4 of 5", cell("resnet"), ok(g("resnet_pos") >= 4), strict("d_resnet")],
+            ["H18a", "self-check (20 % referred) raises F1_V of the standard LightGBM and of the standard CNN", "≥ 2 of 3 seen detectors for each", f"LightGBM {f0(g('h18a_lgbm_pos'))}/3 ({f0(g('h18a_lgbm_cipos'))} intervals above 0), CNN {f0(g('h18a_cnn_pos'))}/3 ({f0(g('h18a_cnn_cipos'))})", ok(g("h18a_met")), "–"],
+            ["H18b", "the classifier's own confidence raises F1_V of the standard LightGBM", "≥ 2 of 3 seen detectors", f"{f0(g('h18b_lgbm_pos'))}/3 (mean {g('h18b_lgbm_mean'):+.3f}); CNN, descriptive: {f0(g('h18b_cnn_pos'))}/3 ({g('h18b_cnn_mean'):+.3f})", ok(g("h18b_met")), "–"]]
+    return ["", "Hypothesis", "Declared criterion", "Result", "Direction criterion", "Strict reading (≥ 3 intervals above 0)"], rows, [0.45, 2.0, 1.1, 2.0, 0.8, 0.8]
+
+TABLES.update({"v6hyp": v6hyp, "v6fresh": v6fresh, "v6arch": v6arch, "v6coh": v6coh, "v6ref": v6ref, "v6pp": v6pp})

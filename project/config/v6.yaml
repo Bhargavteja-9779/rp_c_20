@@ -1,0 +1,6 @@
+# v6 (post-hoc addendum, pre-declared before any v6 signal download or result; see experiments/PREREGISTRATION_ADDENDUM_v6.md): inference only on saved models; new database icentia (chest-patch recordings, first 3600 s of segment s00 of 12 patients)
+note: v6 trains nothing
+data:
+  fresh_max_sec: 3600
+fresh_db: icentia
+seg_dbs: [icentia]

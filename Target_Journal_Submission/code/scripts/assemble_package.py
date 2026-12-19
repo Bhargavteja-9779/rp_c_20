@@ -35,6 +35,10 @@ if (P / "results_v5").exists():                                                 
     for f in ("metrics.json", "statistics.json", "referral.json", "referral_baselines.json"): cp(P / "results_v5" / f, res / "v5" / f)
     cp(P / "results_v5" / "segments_posthoc", res / "v5" / "segments_posthoc")
     cp(P / "results_v5" / "counts", res / "v5" / "counts"); cp(P / "results_v5" / "segments", res / "v5" / "segments"); cp(P / "results_v5" / "logs", res / "v5" / "experiment_logs")
+if (P / "results_v6").exists():                                                              # v6 addendum: wearable chest patch (Icentia11k)
+    for f in ("metrics.json", "statistics.json", "referral.json", "referral_baselines.json", "hypotheses_v6.json", "cohort.json", "per_patient.json", "loo_posthoc.json", "loo_referral_posthoc.json"): cp(P / "results_v6" / f, res / "v6" / f)
+    cp(P / "results_v6" / "segments_posthoc", res / "v6" / "segments_posthoc")
+    cp(P / "results_v6" / "counts", res / "v6" / "counts"); cp(P / "results_v6" / "segments", res / "v6" / "segments"); cp(P / "results_v6" / "logs", res / "v6" / "experiment_logs")
 if (P / "results_v4").exists():                                                              # v4 addendum: online operation, other architectures, label-free loss indicator
     for f in ("metrics.json", "statistics.json", "loss_indicator.json"): cp(P / "results_v4" / f, res / "v4" / f)
     cp(P / "results_v4" / "counts", res / "v4" / "counts"); cp(P / "results_v4" / "logs", res / "v4" / "experiment_logs"); cp(P / "results_v4" / "tables", T / "tables" / "v4")
@@ -47,4 +51,5 @@ cp(P / "results" / "audit" / "hardcoded_numbers.txt", sup / "hardcoded_numbers_a
 cp(P / "experiments" / "PREREGISTRATION_ADDENDUM_v3.md", sup / "PREREGISTRATION_ADDENDUM_v3.md")
 cp(P / "experiments" / "PREREGISTRATION_ADDENDUM_v4.md", sup / "PREREGISTRATION_ADDENDUM_v4.md")
 cp(P / "experiments" / "PREREGISTRATION_ADDENDUM_v5.md", sup / "PREREGISTRATION_ADDENDUM_v5.md")
+cp(P / "experiments" / "PREREGISTRATION_ADDENDUM_v6.md", sup / "PREREGISTRATION_ADDENDUM_v6.md"); cp(P / "experiments" / "icentia_scan_s00.csv", sup / "icentia_scan_s00.csv")
 print("assembled", T)

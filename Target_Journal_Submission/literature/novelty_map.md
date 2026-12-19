@@ -48,3 +48,11 @@ Searches (Crossref API with a generic user agent, plus two standard web searches
 * A 2022 comparison of five wearables (PMC9534432) uses a noise-to-signal index and RR-interval agreement across *devices*; it neither classifies beats nor refers segments. Seen in a search listing only; not cited.
 
 Consequence for the claims: abstention is **not** claimed as new. The self-check is described as a detector-based trigger for a known mechanism, evaluated against the classifier's own confidence and a plain signal-noise score in a post-hoc comparison (Section 4.12 of the manuscript), and only on four databases with the limits stated there.
+
+## Round-6 prior-art note (v6 addendum: wearable chest-patch test)
+
+Searches (Crossref API with a generic user agent, one standard web search; titles, abstracts and snippets only, 2026-12; no patent-database search):
+
+* **Cheng et al. 2026** (Physiological Measurement 47(11):115006, DOI 10.1088/1361-6579/aebae3; verified in Crossref; abstract read, full text not read) separates *un-analyzable input* from *misclassification* in single-lead wearable ECG on three databases (Holter, handheld, patch) with an unsupervised morphological analyzability criterion, and reports that the ordering of a gate versus classifier confidence depends on the accounting and the corpus. It works at window level on rhythm/diagnostic labels, not on beat classification behind a QRS detector, and it does not propose a record-relative input. It is cited as related work for the self-check result (gate versus confidence ordering is corpus-dependent) and as support for the point that a chest-patch corpus differs in kind from Holter data; it is **not** claimed as prior art for the record-relative input.
+* **Icentia11k** (Tan et al., PhysioNet dataset, 2022, DOI 10.13026/kk0v-r952; verified in DataCite): the dataset used for the wearable test. A companion arXiv paper on the dataset was not retrievable from this environment and is not cited.
+* No new search result changes the novelty statement of the earlier rounds: the record-relative input is still described as a simple combination of known ideas, and abstention as established.

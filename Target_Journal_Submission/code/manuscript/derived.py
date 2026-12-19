@@ -193,5 +193,53 @@ def compute(ctx) -> dict:
             D[f"head_{a}_lt_n"], D[f"head_{a}_lt_pos"], D[f"head_{a}_lt_cipos"], D[f"head_{a}_lt_median"] = float(len(lt)), float(sum(x["estimate"] > 0 for x in lt)), float(sum(x["ci_lo"] > 0 for x in lt)), float(np.median([x["estimate"] for x in lt]))
         D["head_lt_n"], D["head_lt_pos"], D["head_lt_cipos"] = float(len(lt_all)), float(sum(x["estimate"] > 0 for x in lt_all)), float(sum(x["ci_lo"] > 0 for x in lt_all))
         D["head_lt_min"], D["head_lt_max"] = min(x["estimate"] for x in lt_all), max(x["estimate"] for x in lt_all)
+    V6 = getattr(ctx, "v6", None)
+    if V6 is not None and V6.S:                                              # addendum v6 (wearable chest patch): H17 replication of H15 with the same code, H18, cohort descriptives
+        S6 = V6.S; c6 = {"lgbm": "H17b_lgbm_ROCTM_vs_standard", "cnn": "H17a_cnn_ROCTM_vs_standard", "resnet": "H17d_resnet_ROCTM_vs_standard", "tiny": "H17d_tiny_ROCTM_vs_standard", "rjxtm": "H17c_lgbm_RJXTM_vs_DAT", "rjxtmT": "H17c_lgbm_RJXTM_vs_DAT_withT"}; ic_all = []
+        for a, c in c6.items():
+            rows = [x["f1_V"] for x in S6 if x["ctype"] == c and x["mode"] != "annotation"]; e = [x["estimate"] for x in rows]; ann = [x["f1_V"]["estimate"] for x in S6 if x["ctype"] == c and x["mode"] == "annotation"]
+            D[f"ic_{a}_n"], D[f"ic_{a}_pos"], D[f"ic_{a}_cipos"], D[f"ic_{a}_ciposneg"] = float(len(rows)), float(sum(v > 0 for v in e)), float(sum(x["ci_lo"] > 0 for x in rows)), float(sum(x["ci_hi"] < 0 for x in rows))
+            D[f"ic_{a}_min"], D[f"ic_{a}_max"], D[f"ic_{a}_median"], D[f"ic_{a}_mean"], D[f"ic_{a}_ann"] = min(e), max(e), float(np.median(e)), float(np.mean(e)), (ann[0] if ann else float("nan"))
+            D[f"ic_{a}_holm"] = float(sum((x.get("p_holm") is not None and x["p_holm"] < 0.05 and x["estimate"] > 0) for x in rows))
+            if a in ("lgbm", "cnn", "resnet", "tiny"): ic_all += rows
+        D["head_ic_n"], D["head_ic_pos"], D["head_ic_cipos"] = float(len(ic_all)), float(sum(x["estimate"] > 0 for x in ic_all)), float(sum(x["ci_lo"] > 0 for x in ic_all))
+        D["head_ic_min"], D["head_ic_max"], D["head_ic_median"] = min(x["estimate"] for x in ic_all), max(x["estimate"] for x in ic_all), float(np.median([x["estimate"] for x in ic_all]))
+        if "head_n" in D:                                                    # all fresh-patient cells (LTDB + wearable) and all cells of the study; descriptive pooling
+            D["head_fresh_n"], D["head_fresh_pos"], D["head_fresh_cipos"] = D["head_lt_n"] + D["head_ic_n"], D["head_lt_pos"] + D["head_ic_pos"], D["head_lt_cipos"] + D["head_ic_cipos"]
+            D["head_all_n"], D["head_all_pos"] = D["head_n"] + D["head_fresh_n"], D["head_pos"] + D["head_fresh_pos"]
+        H6 = V6.HYP or {}
+        for h, key in (("a", "H17a_cnn_ROCTM_vs_standard"), ("b", "H17b_lgbm_ROCTM_vs_standard"), ("c", "H17c_lgbm_RJXTM_vs_DAT"), ("d_tiny", "H17d_tiny_ROCTM_vs_standard"), ("d_resnet", "H17d_resnet_ROCTM_vs_standard")):
+            if key in H6.get("H17", {}): D[f"ic_h17{h}_met"], D[f"ic_h17{h}_strict"] = float(H6["H17"][key]["supported"]), float(H6["H17"][key]["strictly_supported"])
+        if "H18a" in H6:
+            D["ic_h18a_met"], D["ic_h18b_met"] = float(H6["H18a"]["met"]), float(H6["H18b"]["met"])
+            for arm, nm in (("lgbm:base", "lgbm"), ("cnn:base", "cnn")):
+                D[f"ic_h18a_{nm}_pos"], D[f"ic_h18a_{nm}_mean"] = float(H6["H18a"][arm]["n_pos"]), float(np.mean(H6["H18a"][arm]["delta20"])); D[f"ic_h18a_{nm}_cipos"] = float(sum(ci[0] > 0 for ci in H6["H18a"][arm]["ci"]))
+                D[f"ic_h18b_{nm}_pos"], D[f"ic_h18b_{nm}_mean"] = float(H6["H18b"][arm]["n_pos"]), float(np.mean(H6["H18b"][arm]["delta20"]))
+        if V6.COH:
+            R6 = V6.COH["records"]; D["ic_n_pat"] = float(len(R6)); D["ic_N"], D["ic_S"], D["ic_V"], D["ic_Q"] = (float(sum(r[k] for r in R6)) for k in ("N", "S", "V", "Q")); D["ic_qshare"] = V6.COH["q_share_pooled"]
+            D["ic_off_med"], D["ic_off_mad"], D["ic_off_p05"], D["ic_off_p95"] = (V6.COH["offset_pooled"][k] for k in ("median", "mad", "p05", "p95")); D["ic_hours"] = float(sum(r["seconds"] for r in R6) / 3600)
+            nb = [r["N"] + r["S"] + r["V"] for r in R6]; D["ic_seen_fail_n"] = float(sum(min(r["n_det"][d] for d in ("xqrs", "pantompkins1985", "hamilton2002")) < 0.5 * nb_ for r, nb_ in zip(R6, nb)))
+            D["ic_qmax"] = max(r["q_share"] for r in R6); D["ic_vmax_share"] = max(r["V"] for r in R6) / D["ic_V"]
+        if V6.PP:
+            for h, pp in V6.PP.items():
+                for m, v in pp["modes"].items(): D[f"ic_pp_{h}_{m}_better"], D[f"ic_pp_{h}_{m}_worse"], D[f"ic_pp_{h}_{m}_tied"], D[f"ic_pp_{h}_{m}_n"] = float(v["n_better"]), float(v["n_worse"]), float(v["n_tied"]), float(v["n"])
+        if V6.COH:
+            for r in V6.COH["records"]:
+                k = r["record"][:6]
+                for c in ("N", "S", "V", "Q"): D[f"ic_{k}_{c}"] = float(r[c])
+                D[f"ic_{k}_vshare"] = r["V"] / D["ic_V"]
+            D["ic_seen_lt100_n"] = float(sum(min(r["n_det"][d] for d in ("xqrs", "pantompkins1985", "hamilton2002")) < 100 for r in V6.COH["records"]))
+            D["ic_unseen_ok_n"] = float(sum(all(r["n_det"][d] >= 0.5 * (r["N"] + r["S"] + r["V"]) for d in ("elgendi2010", "rodrigues2021")) for r in V6.COH["records"] if min(r["n_det"][d] for d in ("xqrs", "pantompkins1985", "hamilton2002")) < 0.5 * (r["N"] + r["S"] + r["V"])))
+        if V6.LOO:
+            cells = [(h, m) for h in V6.LOO for m in V6.LOO[h]]; D["ic_loo_n"], D["ic_loo_allpos"] = float(len(cells)), float(sum(V6.LOO[h][m]["n_loo_pos"] == 12 for h, m in cells))
+            for a, h in (("lgbm", "H17b"), ("cnn", "H17a")):
+                D[f"ic_{a}_xqrs_pooled"], D[f"ic_{a}_xqrs_loomin"] = V6.LOO[h]["xqrs"]["pooled"], V6.LOO[h]["xqrs"]["loo_min"]
+            names6 = [r["record"][:6] for r in V6.COH["records"]]; D["ic_p00010_fpv_lgbm_xqrs"] = V6.LOO["H17b"]["xqrs"]["false_v_removed"][names6.index("p00010")]
+        if V6.REF:
+            R6 = V6.REF["cells"]["icentia"]; BL6 = V6.BL["cells"]["icentia"] if V6.BL else None; SEEN3 = ("xqrs", "pantompkins1985", "hamilton2002")
+            D["ic_share"] = float(np.mean([R6[d]["sv_share_referred"] for d in SEEN3])); D["ic_orac_xqrs"] = R6["xqrs"]["oracle20"]["lgbm:base"]
+            if BL6:
+                D["ic_conf_gt_c_lgbm"] = float(sum(BL6[d]["confidence"]["lgbm:base"] > BL6[d]["C"]["lgbm:base"] for d in SEEN3)); D["ic_conf_lt_c_cnn"] = float(sum(BL6[d]["confidence"]["cnn:base"] < BL6[d]["C"]["cnn:base"] for d in SEEN3))
+            if V6.LOOR: D["ic_loo_ref_c_min"] = min(v["loo_min"] for d in V6.LOOR.values() for k, v in d.items() if k.endswith("|C")); D["ic_loo_ref_conf_min"] = min(v["loo_min"] for d in V6.LOOR.values() for k, v in d.items() if k.endswith("|confidence"))
     if "cv3l_ROCTM" in D: D["cv3_m_margin"] = D["cv3l_ROCTM"] - max(D["cv3l_base"], D["cv3l_JX"])
     return D

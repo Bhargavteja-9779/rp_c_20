@@ -1,0 +1,239 @@
+{
+ "records": [
+  {
+   "record": "p00009_s00",
+   "seconds": 3600.0,
+   "N": 3658,
+   "S": 4,
+   "V": 30,
+   "F": 0,
+   "Q": 1045,
+   "q_share": 0.2206037576525227,
+   "offset_median": 2.0,
+   "offset_mad": 0.0,
+   "n_det": {
+    "xqrs": 4918,
+    "pantompkins1985": 4566,
+    "hamilton2002": 4700,
+    "elgendi2010": 5034,
+    "rodrigues2021": 4843
+   }
+  },
+  {
+   "record": "p00010_s00",
+   "seconds": 3600.0,
+   "N": 4142,
+   "S": 0,
+   "V": 68,
+   "F": 0,
+   "Q": 1860,
+   "q_share": 0.30642504118616143,
+   "offset_median": 3.0,
+   "offset_mad": 1.4826,
+   "n_det": {
+    "xqrs": 6406,
+    "pantompkins1985": 6109,
+    "hamilton2002": 6468,
+    "elgendi2010": 5990,
+    "rodrigues2021": 6127
+   }
+  },
+  {
+   "record": "p00015_s00",
+   "seconds": 3600.0,
+   "N": 4238,
+   "S": 1,
+   "V": 986,
+   "F": 0,
+   "Q": 295,
+   "q_share": 0.05344202898550725,
+   "offset_median": 0.0,
+   "offset_mad": 1.4826,
+   "n_det": {
+    "xqrs": 5546,
+    "pantompkins1985": 5550,
+    "hamilton2002": 5552,
+    "elgendi2010": 5534,
+    "rodrigues2021": 5539
+   }
+  },
+  {
+   "record": "p00018_s00",
+   "seconds": 3600.0,
+   "N": 3010,
+   "S": 0,
+   "V": 342,
+   "F": 0,
+   "Q": 54,
+   "q_share": 0.015854374633000587,
+   "offset_median": 0.0,
+   "offset_mad": 0.0,
+   "n_det": {
+    "xqrs": 13,
+    "pantompkins1985": 16,
+    "hamilton2002": 14,
+    "elgendi2010": 5364,
+    "rodrigues2021": 3179
+   }
+  },
+  {
+   "record": "p00019_s00",
+   "seconds": 3600.0,
+   "N": 5388,
+   "S": 514,
+   "V": 109,
+   "F": 0,
+   "Q": 116,
+   "q_share": 0.018932593438877102,
+   "offset_median": 0.0,
+   "offset_mad": 1.4826,
+   "n_det": {
+    "xqrs": 6128,
+    "pantompkins1985": 6130,
+    "hamilton2002": 6117,
+    "elgendi2010": 6131,
+    "rodrigues2021": 5995
+   }
+  },
+  {
+   "record": "p00029_s00",
+   "seconds": 3600.0,
+   "N": 4247,
+   "S": 1,
+   "V": 235,
+   "F": 0,
+   "Q": 287,
+   "q_share": 0.060167714884696015,
+   "offset_median": 0.0,
+   "offset_mad": 1.4826,
+   "n_det": {
+    "xqrs": 4687,
+    "pantompkins1985": 4763,
+    "hamilton2002": 4623,
+    "elgendi2010": 4849,
+    "rodrigues2021": 4564
+   }
+  },
+  {
+   "record": "p00030_s00",
+   "seconds": 3600.0,
+   "N": 4302,
+   "S": 0,
+   "V": 77,
+   "F": 0,
+   "Q": 610,
+   "q_share": 0.12226899178192023,
+   "offset_median": -2.0,
+   "offset_mad": 4.4478,
+   "n_det": {
+    "xqrs": 91,
+    "pantompkins1985": 87,
+    "hamilton2002": 87,
+    "elgendi2010": 5013,
+    "rodrigues2021": 4412
+   }
+  },
+  {
+   "record": "p00062_s00",
+   "seconds": 3600.0,
+   "N": 2531,
+   "S": 6,
+   "V": 243,
+   "F": 0,
+   "Q": 1991,
+   "q_share": 0.4173129322993083,
+   "offset_median": 0.0,
+   "offset_mad": 1.4826,
+   "n_det": {
+    "xqrs": 4791,
+    "pantompkins1985": 4793,
+    "hamilton2002": 4760,
+    "elgendi2010": 4800,
+    "rodrigues2021": 4814
+   }
+  },
+  {
+   "record": "p00063_s00",
+   "seconds": 3600.0,
+   "N": 3621,
+   "S": 0,
+   "V": 104,
+   "F": 0,
+   "Q": 1107,
+   "q_share": 0.2290976821192053,
+   "offset_median": 1.0,
+   "offset_mad": 1.4826,
+   "n_det": {
+    "xqrs": 3702,
+    "pantompkins1985": 1728,
+    "hamilton2002": 4817,
+    "elgendi2010": 5262,
+    "rodrigues2021": 4848
+   }
+  },
+  {
+   "record": "p00075_s00",
+   "seconds": 3600.0,
+   "N": 4256,
+   "S": 0,
+   "V": 34,
+   "F": 0,
+   "Q": 1344,
+   "q_share": 0.23855165069222578,
+   "offset_median": 0.0,
+   "offset_mad": 0.0,
+   "n_det": {
+    "xqrs": 5709,
+    "pantompkins1985": 5726,
+    "hamilton2002": 5724,
+    "elgendi2010": 5692,
+    "rodrigues2021": 5617
+   }
+  },
+  {
+   "record": "p00076_s00",
+   "seconds": 3600.0,
+   "N": 3243,
+   "S": 0,
+   "V": 30,
+   "F": 0,
+   "Q": 1435,
+   "q_share": 0.30480033984706884,
+   "offset_median": 0.0,
+   "offset_mad": 1.4826,
+   "n_det": {
+    "xqrs": 4759,
+    "pantompkins1985": 4822,
+    "hamilton2002": 4826,
+    "elgendi2010": 4713,
+    "rodrigues2021": 4764
+   }
+  },
+  {
+   "record": "p00082_s00",
+   "seconds": 3600.0,
+   "N": 3624,
+   "S": 0,
+   "V": 31,
+   "F": 0,
+   "Q": 890,
+   "q_share": 0.19581958195819582,
+   "offset_median": 0.0,
+   "offset_mad": 0.0,
+   "n_det": {
+    "xqrs": 4573,
+    "pantompkins1985": 4685,
+    "hamilton2002": 4665,
+    "elgendi2010": 5283,
+    "rodrigues2021": 4698
+   }
+  }
+ ],
+ "offset_pooled": {
+  "median": 0.0,
+  "p05": -9.0,
+  "p95": 3.0,
+  "mad": 1.4826
+ },
+ "q_share_pooled": 0.18356652082050942
+}

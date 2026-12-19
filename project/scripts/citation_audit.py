@@ -51,6 +51,8 @@ REFS = [
  ("zidelmal2012", "Zidelmal", 2012, "Heartbeat classification using support vector machines (SVMs) with an embedded reject option", "10.1142/S0218001412500012", "crossref"),
  ("zidelmal2013", "Zidelmal", 2013, "ECG beat classification using a cost sensitive classifier", "10.1016/j.cmpb.2013.05.011", "crossref"),
  ("clifford2012", "Clifford", 2012, "Signal quality indices and data fusion for determining clinical acceptability of electrocardiograms", "10.1088/0967-3334/33/9/1419", "crossref"),
+ ("cheng2026", "Cheng", 2026, "Measured, not labeled: un-analyzable input versus misclassification in single-lead wearable ECG", "10.1088/1361-6579/aebae3", "crossref"),
+ ("tan2022icentia", "Tan", 2022, "Icentia11k Single Lead Continuous Raw Electrocardiogram Dataset", "10.13026/kk0v-r952", "datacite"),
 ]
 
 def get(url):
@@ -87,6 +89,11 @@ def crossref(key, fam, year, title, doi):
     if y is not None and abs(y - year) > 1: problems.append(f"year mismatch ({y} vs {year})")
     rec["status"] = "VERIFIED" if not problems else "MISMATCH: " + "; ".join(problems); return rec
 
+def datacite(key, fam, year, title, doi):
+    a = json.loads(get("https://api.datacite.org/dois/" + urllib.parse.quote(doi)))["data"]["attributes"]; t = a["titles"][0]["title"]; au = [c.get("name", "") for c in a.get("creators", [])]; fa = au[0].split(",")[0] if au else ""; y = a.get("publicationYear")
+    ok = sim(t, title) >= 0.85 and fam.lower() in fa.lower() and y is not None and abs(int(y) - year) <= 1
+    return {"key": key, "doi": a.get("doi", doi), "title": t, "first_author": fa, "authors": au, "year": int(y) if y else None, "venue": a.get("publisher", ""), "type": "dataset", "status": "VERIFIED" if ok else f"MISMATCH ({t} / {fa} / {y})"}
+
 def arxiv(key, fam, year, title, aid):
     x = get(f"http://export.arxiv.org/api/query?id_list={aid}"); t = re.sub(r"\s+", " ", re.search(r"<entry>.*?<title>(.*?)</title>", x, re.S).group(1)).strip()
     au = re.findall(r"<author>\s*<name>(.*?)</name>", x, re.S); fa = au[0].split()[-1] if au else ""; y = int(re.search(r"<published>(\d{4})", x).group(1))
@@ -103,9 +110,11 @@ def openalex(key, fam, year, title, _):
     return {"key": key, "status": "NOT FOUND"}
 
 def main():
-    out = []
+    only = sys.argv[sys.argv.index("--only") + 1].split(",") if "--only" in sys.argv else None          # --only key1,key2: verify just these keys and merge them into the existing record file
+    out = [r for r in json.load(open(OUT / "references_verified.json")) if r.get("key") not in only] if only else []
     for key, fam, year, title, doi, src in REFS:
-        try: r = {"crossref": crossref, "arxiv": arxiv, "openalex": openalex}[src](key, fam, year, title, doi)
+        if only and key not in only: continue
+        try: r = {"crossref": crossref, "arxiv": arxiv, "openalex": openalex, "datacite": datacite}[src](key, fam, year, title, doi)
         except Exception as e: r = {"key": key, "status": f"ERROR {e}"}
         print(key, "->", r.get("status"), "|", r.get("doi"), "|", (r.get("title") or "")[:80], flush=True); out.append(r); time.sleep(1.2)
     # Display-only curation of fields the registries return incompletely; every item below is documented and was checked against the named record.

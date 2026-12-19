@@ -42,6 +42,7 @@ class Ctx:
         V3 = RES.parent / "results_v3" if (RES.parent / "results_v3").exists() else RES / "v3"; self.v3 = SimpleNamespace(M=jl(V3 / "metrics.json"), S=jl(V3 / "statistics.json"), CVL=jl(V3 / "dev_cv_lgbm.json"), CVC=jl(V3 / "dev_cv_cnn.json"), R=jl(V3 / "roc_offsets.json"), V=jl(V3 / "vfp_by_record.json"), W=jl(V3 / "posthoc_template_swap.json"))
         V4 = RES.parent / "results_v4" if (RES.parent / "results_v4").exists() else RES / "v4"; self.v4 = SimpleNamespace(M=jl(V4 / "metrics.json"), S=jl(V4 / "statistics.json"), LI=jl(V4 / "loss_indicator.json"))
         V5 = RES.parent / "results_v5" if (RES.parent / "results_v5").exists() else RES / "v5"; self.v5 = SimpleNamespace(M=jl(V5 / "metrics.json"), S=jl(V5 / "statistics.json"), REF=jl(V5 / "referral.json"), BL=jl(V5 / "referral_baselines.json"))
+        V6 = RES.parent / "results_v6" if (RES.parent / "results_v6").exists() else RES / "v6"; self.v6 = SimpleNamespace(M=jl(V6 / "metrics.json"), S=jl(V6 / "statistics.json"), REF=jl(V6 / "referral.json"), BL=jl(V6 / "referral_baselines.json"), HYP=jl(V6 / "hypotheses_v6.json"), COH=jl(V6 / "cohort.json"), PP=jl(V6 / "per_patient.json"), LOO=jl(V6 / "loo_posthoc.json"), LOOR=jl(V6 / "loo_referral_posthoc.json"))
         self.refs = {r["key"]: r for r in jl(RES / "citations" / "references_verified.json")}
         self.order: list[str] = []
         import derived; self.D = derived.compute(self)
@@ -90,6 +91,13 @@ def resolve(ctx: Ctx, spec: str) -> str:
     if t == "M5": return fmt(ctx.v5.M[f"{p[1]}|{p[2]}"][p[3]], p[4])                  # {{M5|arm|mode|field|fmt}} results_v5/metrics.json (fresh database; arm e.g. lgbm:base, cnn:JX+T)
     if t == "S5":                                                                      # {{S5|ctype|mode|metric|field|fmt}} results_v5/statistics.json (H15, fresh database)
         hits = [x for x in ctx.v5.S if x["ctype"] == p[1] and x["mode"] == p[2]]
+        if len(hits) != 1: raise KeyError(f"statistic {spec}: {len(hits)} matches")
+        v = hits[0][p[3]]
+        return f"{v['ci_lo']:{p[5]}}, {v['ci_hi']:{p[5]}}" if p[4] == "ci" else fmt(v[p[4]], p[5])
+    if t == "Q6": return fmt(dotted(ctx.v6.REF, p[1]), p[2])                            # {{Q6|dotted/path|fmt}} results_v6/referral.json (H18, wearable patch)
+    if t == "M6": return fmt(ctx.v6.M[f"{p[1]}|{p[2]}"][p[3]], p[4])                  # {{M6|arm|mode|field|fmt}} results_v6/metrics.json (wearable patch)
+    if t == "S6":                                                                      # {{S6|ctype|mode|metric|field|fmt}} results_v6/statistics.json (H17, wearable patch)
+        hits = [x for x in ctx.v6.S if x["ctype"] == p[1] and x["mode"] == p[2]]
         if len(hits) != 1: raise KeyError(f"statistic {spec}: {len(hits)} matches")
         v = hits[0][p[3]]
         return f"{v['ci_lo']:{p[5]}}, {v['ci_hi']:{p[5]}}" if p[4] == "ci" else fmt(v[p[4]], p[5])
@@ -155,6 +163,10 @@ def add_table(doc, rows, header, widths=None, size=7.5):
     for row in t.rows:
         for c in row.cells:
             for p in c.paragraphs: p.paragraph_format.space_after = Pt(0); p.paragraph_format.space_before = Pt(0)
+    if len(rows) <= 10:                                                                                  # short tables stay on one page
+        for row in t.rows[:-1]:
+            for c in row.cells:
+                for p in c.paragraphs: p.paragraph_format.keep_with_next = True
     if widths:
         t.autofit = False
         for i, w in enumerate(widths): t.columns[i].width = Inches(w)

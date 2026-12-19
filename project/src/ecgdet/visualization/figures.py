@@ -255,7 +255,7 @@ def fig_v4_indicator(d: Path, LI: dict):
 V5_STYLE = {"lgbm": [("lgbm:base", "Standard", C["grey"]), ("lgbm:JX", "DAT", C["orange"]), ("lgbm:ROCTM", "ROC+TM", C["blue"]), ("lgbm:RJXTM", "ROC+TM+J+X", C["aqua"])],
             "cnn": [("cnn:base", "Standard", C["grey"]), ("cnn:JX+T", "DAT", C["orange"]), ("cnn:ROCTM", "ROC+TM", C["blue"]), ("cnn:RJXTM", "ROC+TM+J+X", C["aqua"])]}
 
-def fig_v5_fresh(d: Path, M5: dict):
+def fig_v5_fresh(d: Path, M5: dict, name: str = "fig17_v5_fresh", what: str = "LTDB, first 60 min of seven records"):
     """Addendum v5, H15: end-to-end F1_V on the database that no earlier protocol had used (LTDB, first 60 min of seven records), LightGBM (top) and CNN (bottom). Bars: mean of five seeds; error bars: SD over seeds."""
     fig, axs = plt.subplots(2, 1, figsize=(6.4, 4.6), sharey=True); w = 0.2
     for ax, arch in zip(axs, ("lgbm", "cnn")):
@@ -265,7 +265,7 @@ def fig_v5_fresh(d: Path, M5: dict):
         ax.set_xticks(range(len(MODES))); ax.set_xticklabels([MODE_LABEL[m] for m in MODES]); ax.set_ylim(0, 1.0); ax.set_ylabel("End-to-end F1$_V$ (" + ("LightGBM" if arch == "lgbm" else "CNN") + ")")
     h, l = axs[0].get_legend_handles_labels(); fig.legend(h, l, loc="upper center", ncol=4, fontsize=7.5, bbox_to_anchor=(0.5, 1.03))
     fig.text(0.99, -0.01, "* detector never used to build training offset / false-alarm pools. Error bars: SD over five seeds.", ha="right", fontsize=6.3, color="#555555")
-    fig.tight_layout(rect=(0, 0, 1, 0.96)); _save(fig, d, "fig17_v5_fresh")
+    fig.tight_layout(rect=(0, 0, 1, 0.96)); _save(fig, d, name)
 
 def fig_v5_referral(d: Path, R5: dict):
     """Addendum v5, H16: change in F1 when the q highest-scoring (least reliable) segments are handed to a clinician, declared score C, standard LightGBM (top) and CNN (bottom), seen detectors. Right column: the database that no earlier protocol had used."""
@@ -294,10 +294,17 @@ def headline_cells(S3: list, S4: list, S5: list) -> dict:
     fresh = {a: [(x["mode"], x["f1_V"]["estimate"], x["f1_V"]["ci_lo"], x["f1_V"]["ci_hi"]) for x in S5 if x["ctype"] == c and x["mode"] != "annotation"] for a, c in ct5.items()}
     return {"retro": retro, "fresh": fresh}
 
-def fig_headline(d: Path, S3: list, S4: list, S5: list):
+def wearable_cells(S6: list) -> dict:
+    """Addendum v6 (Icentia11k chest patch, 12 patients): {arch: [(detector, estimate, lo, hi)]} of the paired differences in F1_V (ROC+TM minus standard)."""
+    ct = {"lgbm": "H17b_lgbm_ROCTM_vs_standard", "cnn": "H17a_cnn_ROCTM_vs_standard", "resnet": "H17d_resnet_ROCTM_vs_standard", "tiny": "H17d_tiny_ROCTM_vs_standard"}
+    return {a: [(x["mode"], x["f1_V"]["estimate"], x["f1_V"]["ci_lo"], x["f1_V"]["ci_hi"]) for x in S6 if x["ctype"] == c and x["mode"] != "annotation"] for a, c in ct.items()}
+
+def fig_headline(d: Path, S3: list, S4: list, S5: list, S6: list | None = None):
     """Headline figure: gain of the record-relative representation (ROC+TM) over the standard model of the same architecture, every cell of every confirmatory protocol. No new training: the points are the paired differences of the statistics files."""
     H = headline_cells(S3, S4, S5); dbs = (("ds2", "MIT-BIH DS2", C["blue"]), ("svdb", "SVDB", C["orange"]), ("incartdb", "INCART", C["green"]))
-    fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.4, 3.5), gridspec_kw={"width_ratios": [1.55, 1.0]}, sharey=True)
+    W6 = wearable_cells(S6) if S6 else None
+    if W6: fig, (ax, bx, cx) = plt.subplots(1, 3, figsize=(8.6, 3.5), gridspec_kw={"width_ratios": [1.55, 1.0, 1.0]}, sharey=True)
+    else: fig, (ax, bx) = plt.subplots(1, 2, figsize=(7.4, 3.5), gridspec_kw={"width_ratios": [1.55, 1.0]}, sharey=True)
     for i, (a, lab) in enumerate(HEAD_ARCH):
         cells = H["retro"][a]; n, npos, nsig = len(cells), sum(c[2] > 0 for c in cells), sum(c[5] < 0.05 and c[2] > 0 for c in cells)
         for k, (db, dl, col) in enumerate(dbs):
@@ -311,14 +318,40 @@ def fig_headline(d: Path, S3: list, S4: list, S5: list):
             y = yy + (j - 2) * 0.13; bx.plot([c[2], c[3]], [y, y], color=C["violet"], linewidth=0.8, alpha=0.4, solid_capstyle="butt", zorder=2)
             bx.scatter([c[1]], [y], s=22, marker="o", facecolor=C["violet"] if c[2] > 0 else "white", edgecolor=C["violet"], linewidths=1.0, zorder=3)
         bx.text(0.995, i - 0.34, f"{sum(c[1] > 0 for c in fc)}/{len(fc)} \u2191", ha="right", va="center", fontsize=6.6, color=INK)
-    for x_ in (ax, bx): x_.axvline(0, color=INK, linewidth=0.7, zorder=1); x_.grid(axis="y", visible=False)
+        if W6:
+            for j, c in enumerate(sorted(W6[a], key=lambda z: MODES.index(z[0]))):
+                y = i + (j - 2) * 0.13; cx.plot([c[2], c[3]], [y, y], color=C["aqua"], linewidth=0.8, alpha=0.4, solid_capstyle="butt", zorder=2)
+                cx.scatter([c[1]], [y], s=22, marker="o", facecolor=C["aqua"] if c[2] > 0 else "white", edgecolor=C["aqua"], linewidths=1.0, zorder=3)
+            cx.text(0.995, i - 0.34, f"{sum(c[1] > 0 for c in W6[a])}/{len(W6[a])} \u2191", ha="right", va="center", fontsize=6.6, color=INK)
+    for x_ in ((ax, bx, cx) if W6 else (ax, bx)): x_.axvline(0, color=INK, linewidth=0.7, zorder=1); x_.grid(axis="y", visible=False)
     ax.set_xlim(-0.22, 0.6); bx.set_xlim(-0.25, 1.0); ax.set_ylim(3.6, -0.6)
     ax.set_yticks(range(4)); ax.set_yticklabels([l for _, l in HEAD_ARCH]); ax.set_xlabel("\u0394F1$_{SV}$: ROC+TM minus standard model"); bx.set_xlabel("\u0394F1$_{V}$: ROC+TM minus standard model")
     ax.set_title("A  Three test databases (five detectors each)", pad=4); bx.set_title("B  Fresh database (LTDB)", pad=4)
+    bx.set_xticks([-0.25, 0, 0.25, 0.5, 0.75, 1.0] if not W6 else [0, 0.25, 0.5, 0.75])
+    if W6: cx.set_xticks([0, 0.25, 0.5, 0.75]); cx.set_xlim(-0.25, 1.0); cx.set_xlabel("\u0394F1$_{V}$: ROC+TM minus standard model"); cx.set_title("C  Wearable patch (Icentia11k)", pad=4)
     hs = [Line2D([0], [0], marker="o", linestyle="", color=c, markerfacecolor=c, label=l, markersize=5) for _, l, c in dbs] + [Line2D([0], [0], marker="o", linestyle="", color="#555555", markerfacecolor="white", label="not significant (hollow)", markersize=5)]
     fig.legend(handles=hs, loc="upper center", ncol=4, fontsize=7, bbox_to_anchor=(0.5, 1.04))
-    fig.text(0.99, -0.015, "Panel A: filled = Holm-adjusted p < 0.05 (record-cluster bootstrap); bars: 95 % intervals. Panel B: seven records, filled = interval above 0 (descriptive); top to bottom in each row: XQRS, Pan-Tompkins, Hamilton, Elgendi*, Rodrigues*. Left to right in A: no fixed order.", ha="right", fontsize=5.8, color="#555555")
+    fig.text(0.5, -0.03, "Panel A: filled = Holm-adjusted p < 0.05 (record-cluster bootstrap); bars: 95 % intervals. Panel B: seven records; panel C: twelve patients (one wearable chest patch); filled = interval above 0 (descriptive).\nTop to bottom in each row of B and C: XQRS, Pan-Tompkins, Hamilton, Elgendi*, Rodrigues* (* unseen); in A the order within a database has no meaning.", ha="center", va="top", fontsize=5.8, color="#555555")
     fig.tight_layout(rect=(0, 0, 1, 0.95)); _save(fig, d, "fig19_headline_record_relative")
+
+
+def fig_v6_patients(d: Path, PP: dict, COH: dict):
+    """Addendum v6: per-patient change in F1_V (record-relative arm minus standard arm) for the five H17 comparisons and the five detectors; one row per patient (number of V beats in brackets). Blue = the record-relative arm is better."""
+    from ..preprocessing.detectors import DETECTORS
+    comps = [("H17a", "CNN"), ("H17b", "LightGBM"), ("H17c", "LightGBM\nRJXTM vs DAT"), ("H17d_tiny", "TinyDS"), ("H17d_resnet", "ResNet-1D")]; recs = COH["records"]
+    fig, axs = plt.subplots(1, 5, figsize=(9.0, 3.9), sharey=True); im = None
+    for ax, (h, lab) in zip(axs, comps):
+        Mx = np.full((len(recs), len(DETECTORS)), np.nan)
+        for j, m in enumerate(DETECTORS):
+            pat = {p["record"]: p for p in PP[h]["modes"][m]["patients"]}
+            for i, r in enumerate(recs):
+                if r["record"] in pat: Mx[i, j] = pat[r["record"]]["f1_a"] - pat[r["record"]]["f1_b"]
+        im = ax.imshow(Mx, cmap="RdBu", vmin=-0.6, vmax=0.6, aspect="auto"); ax.set_title(lab, fontsize=7.6, pad=3)
+        ax.set_xticks(range(len(DETECTORS))); ax.set_xticklabels(["XQ", "PT", "HA", "EL*", "RO*"], fontsize=6.4); ax.grid(False)
+    axs[0].set_yticks(range(len(recs))); axs[0].set_yticklabels([f"{r['record'].replace('_s00', '')} (V={r['V']})" for r in recs], fontsize=6.4)
+    cb = fig.colorbar(im, ax=axs, shrink=0.8, pad=0.015); cb.set_label("\u0394F1$_V$ (record-relative minus standard)", fontsize=7); cb.ax.tick_params(labelsize=6.4)
+    fig.text(0.01, -0.02, "Columns: XQRS, Pan-Tompkins, Hamilton, Elgendi*, Rodrigues* (* unseen). Patients with at least 10 V beats; F1$_V$ of one patient, mean of five seeds; colour scale saturates at \u00b10.6. Third panel: ROC+TM+J+X against DAT.", fontsize=5.8, color="#555555")
+    _save(fig, d, "fig21_v6_patients")
 
 def make_figures(cfg: dict, fig_dir: Path | None = None):
     _style(); res = Path(cfg["paths"]["results"]); d = fig_dir or (res.parent / "figures" if cfg["mode"] == "full" else res / "figures")
@@ -347,6 +380,10 @@ def make_figures(cfg: dict, fig_dir: Path | None = None):
     M5, R5 = (_load(r5, f) for f in ("metrics.json", "referral.json"))
     if M5 and "lgbm:base|xqrs" in M5: fig_v5_fresh(d, M5)
     if R5 and "cells" in R5: fig_v5_referral(d, R5)
-    S3_, S4_, S5_ = (_load(r3, "statistics.json"), _load(r4, "statistics.json"), _load(r5, "statistics.json"))
-    if S3_ and S4_ and S5_: fig_headline(d, S3_, S4_, S5_)
+    r6 = res.parent / "results_v6"                                                         # v6 addendum figures (wearable patch)
+    M6, PP6, COH6 = (_load(r6, f) for f in ("metrics.json", "per_patient.json", "cohort.json"))
+    if M6 and "lgbm:base|xqrs" in M6: fig_v5_fresh(d, M6, "fig20_v6_fresh")
+    if PP6 and COH6: fig_v6_patients(d, PP6, COH6)
+    S3_, S4_, S5_, S6_ = (_load(r3, "statistics.json"), _load(r4, "statistics.json"), _load(r5, "statistics.json"), _load(res.parent / "results_v6", "statistics.json"))
+    if S3_ and S4_ and S5_: fig_headline(d, S3_, S4_, S5_, S6_)
     return d

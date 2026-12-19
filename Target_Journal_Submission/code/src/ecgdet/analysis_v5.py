@@ -14,16 +14,19 @@ SEEN = ["xqrs", "pantompkins1985", "hamilton2002"]; QS = [round(0.05 * i, 2) for
 SEED_B = 20261217; B = 2000
 FLAG = {"cnn:JX": 1, "tiny:JX": 1, "resnet:JX": 1}                      # convention of the earlier protocols: DAT models of the neural architectures include test-time ensembling (+T); LightGBM DAT is plain (lgbm:JX)
 
-def _load_fresh(res: Path, seeds, key: str, flag: int, modes):
+def _fdb(cfg) -> str: return cfg.get("fresh_db", "ltdb")                                  # v5: ltdb; v6: icentia
+def _sdbs(cfg) -> list: return cfg.get("seg_dbs", ["ds2", "svdb", "incartdb", "ltdb"])
+
+def _load_fresh(res: Path, seeds, key: str, flag: int, modes, fdb: str = "ltdb"):
     z = [np.load(res / "counts" / f"{key.replace(':', '_')}_s{s}.npz") for s in seeds]
-    return {m: (np.stack([a[f"ltdb|{m}|{flag}|conf"] for a in z]).astype(np.int64), np.stack([a[f"ltdb|{m}|{flag}|fp"] for a in z]).astype(np.int64)) for m in modes}
+    return {m: (np.stack([a[f"{fdb}|{m}|{flag}|conf"] for a in z]).astype(np.int64), np.stack([a[f"{fdb}|{m}|{flag}|fp"] for a in z]).astype(np.int64)) for m in modes}
 
 def _h15(cfg, res: Path) -> tuple[list, dict]:
-    seeds = cfg["seeds"]["main"]; modes = ["annotation"] + DETECTORS; names = json.load(open(res / "counts" / "_records.json"))["ltdb"]; W = bootstrap_weights(len(names), B, SEED_B)
+    seeds = cfg["seeds"]["main"]; modes = ["annotation"] + DETECTORS; fdb = _fdb(cfg); names = json.load(open(res / "counts" / "_records.json"))[fdb]; W = bootstrap_weights(len(names), B, SEED_B)
     F = {}                                                                           # (arm, flag) -> {mode: (conf, fp)}
     def get(key, flag=None):
         flag = FLAG.get(key, 0) if flag is None else flag
-        if (key, flag) not in F: F[(key, flag)] = _load_fresh(res, seeds, key, flag, modes)
+        if (key, flag) not in F: F[(key, flag)] = _load_fresh(res, seeds, key, flag, modes, fdb)
         return F[(key, flag)]
     # (name, A, flagA, B, flagB, family)
     C = [("H15a_cnn_ROCTM_vs_standard", "cnn:ROCTM", None, "cnn:base", None), ("H15b_lgbm_ROCTM_vs_standard", "lgbm:ROCTM", None, "lgbm:base", None),
@@ -36,7 +39,7 @@ def _h15(cfg, res: Path) -> tuple[list, dict]:
     for name, a, fa, b, fb in C:
         A, Bm = get(a, fa), get(b, fb); rows = []
         for mode in modes:
-            row = {"ctype": name, "db": "ltdb", "mode": mode, "a": a, "b": b}
+            row = {"ctype": name, "db": fdb, "mode": mode, "a": a, "b": b}
             for mname, metric, cls in (("f1_V", "f1", 2), ("f1_SV", "f1_sv", None), ("f1_S", "f1", 1)):
                 r = paired_boot(A[mode], Bm[mode], metric, W, cls); row[mname] = {k: float(v) for k, v in r.items()}
             rows.append(row)
@@ -72,8 +75,9 @@ def _sv_errors(conf, fp):
 def _h16(cfg, res: Path) -> dict:
     seeds = cfg["seeds"]["main"]; sc = np.load(res / "segments" / "scores.npz"); names = json.load(open(res / "segments" / "_records.json")); rng = np.random.default_rng(SEED_B)
     Z = {k: [np.load(res / "segments" / f"{k.replace(':', '_')}_s{s}.npz") for s in seeds] for k in SEG_ARMS}; out = {"q": QS, "arms": SEG_ARMS, "cells": {}}
-    for db in ["ds2", "svdb", "incartdb", "ltdb"]:
-        metric = "f1" if db == "ltdb" else "f1_sv"; mname = "f1_V" if db == "ltdb" else "f1_SV"
+    fdb = _fdb(cfg)
+    for db in _sdbs(cfg):
+        metric = "f1" if db == fdb else "f1_sv"; mname = "f1_V" if db == fdb else "f1_SV"
         for det in DETECTORS:
             conf = np.stack([np.stack([z[f"{db}|{det}|conf"] for z in Z[k]]) for k in SEG_ARMS]).astype(np.int64); fp = np.stack([np.stack([z[f"{db}|{det}|fp"] for z in Z[k]]) for k in SEG_ARMS]).astype(np.int64)
             rec = Z[SEG_ARMS[0]][0][f"{db}|{det}|rec"]; s1, u1 = sc[f"{db}|{det}|s1"], sc[f"{db}|{det}|u1"]
@@ -115,8 +119,9 @@ def _h16_baselines(cfg, res: Path) -> dict:
     seeds = cfg["seeds"]["main"]; sc = np.load(res / "segments" / "scores.npz"); names = json.load(open(res / "segments" / "_records.json")); noise = np.load(res / "segments_posthoc" / "noise.npz"); rng = np.random.default_rng(SEED_B)
     arms = ["lgbm:base", "cnn:base"]; Z = {k: [np.load(res / "segments" / f"{k.replace(':', '_')}_s{s}.npz") for s in seeds] for k in arms}; P = {k: [np.load(res / "segments_posthoc" / f"{k.replace(':', '_')}_s{s}.npz") for s in seeds] for k in arms}
     out = {"cells": {}}
-    for db in ["ds2", "svdb", "incartdb", "ltdb"]:
-        metric = "f1" if db == "ltdb" else "f1_sv"
+    fdb = _fdb(cfg)
+    for db in _sdbs(cfg):
+        metric = "f1" if db == fdb else "f1_sv"
         for det in SEEN:
             conf = np.stack([np.stack([z[f"{db}|{det}|conf"] for z in Z[k]]) for k in arms]).astype(np.int64); fp = np.stack([np.stack([z[f"{db}|{det}|fp"] for z in Z[k]]) for k in arms]).astype(np.int64)
             mconf = np.stack([np.mean([p[f"{db}|{det}|mconf"] for p in P[k]], 0) for k in arms]); rec = Z[arms[0]][0][f"{db}|{det}|rec"]; s1, u1, nz = sc[f"{db}|{det}|s1"], sc[f"{db}|{det}|u1"], noise[db]

@@ -143,3 +143,5 @@
 06:07:35 finished in 0.2 min
 12:02:10 mode=full stages=['figures'] hardware={"platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
 12:02:23 finished in 0.5 min
+06:14:18 mode=full stages=['figures'] hardware={"platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39", "cpu_count": 4, "torch": "2.16.0+cpu", "cuda": false, "mps": false}
+06:14:29 finished in 0.2 min

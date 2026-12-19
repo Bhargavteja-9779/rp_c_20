@@ -772,5 +772,44 @@
   "pages": "1419-1433",
   "type": "journal-article",
   "status": "VERIFIED"
+ },
+ {
+  "key": "cheng2026",
+  "doi": "10.1088/1361-6579/aebae3",
+  "title": "Measured, not labeled: un-analyzable input versus misclassification in single-lead wearable ECG",
+  "first_author": "Cheng",
+  "authors": [
+   "Cheng, Yunfei",
+   "Deng, Peng",
+   "Lian, Yun",
+   "Yang, Ruichen",
+   "Sun, Huibin"
+  ],
+  "year": 2026,
+  "venue": "Physiological Measurement",
+  "volume": "47",
+  "issue": "11",
+  "pages": "115006",
+  "type": "journal-article",
+  "status": "VERIFIED"
+ },
+ {
+  "key": "tan2022icentia",
+  "doi": "10.13026/kk0v-r952",
+  "title": "Icentia11k Single Lead Continuous Raw Electrocardiogram Dataset",
+  "first_author": "Tan",
+  "authors": [
+   "Tan, Shawn",
+   "Ortiz-Gagné, Satya",
+   "Beaudoin-Gagnon, Nicolas",
+   "Fecteau, Pierre",
+   "Courville, Aaron",
+   "Bengio, Yoshua",
+   "Cohen, Joseph Paul"
+  ],
+  "year": 2022,
+  "venue": "PhysioNet",
+  "type": "dataset",
+  "status": "VERIFIED"
  }
 ]

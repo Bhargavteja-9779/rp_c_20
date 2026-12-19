@@ -136,8 +136,11 @@ FRESH_ARMS = ["lgbm:base", "lgbm:JX", "lgbm:ROCTM", "lgbm:RJXTM", "cnn:base", "c
 SEG_ARMS = ["lgbm:base", "cnn:base", "lgbm:ROCTM", "cnn:ROCTM"]
 
 def _v5_records(cfg, which):
-    names = {"ds2": ("mitdb", "ds2_full"), "svdb": ("svdb", None), "incartdb": ("incartdb", None), "ltdb": ("ltdb", None)}
+    names = {"ds2": ("mitdb", "ds2_full"), "svdb": ("svdb", None), "incartdb": ("incartdb", None), "ltdb": ("ltdb", None), "icentia": ("icentia", None)}
     return {k: [get_record(names[k][0], r, cfg) for r in records_for(names[k][0], cfg, names[k][1])] for k in which}
+
+def _fresh_db(cfg) -> str: return cfg.get("fresh_db", "ltdb")                                  # v5: ltdb; v6: icentia
+def _seg_dbs(cfg) -> list: return cfg.get("seg_dbs", ["ds2", "svdb", "incartdb", "ltdb"])    # v5: the four test sets; v6: the new database only
 
 def _v5_worker(args):
     kind, key, seed, cfg = args
@@ -149,10 +152,10 @@ def _v5_worker(args):
         if out.exists(): return kind, key, seed, "cached", 0.0
         t0 = time.time(); pred, n_out, align = load_arm(key, seed); r = {}
         if kind == "fresh":
-            recs = _v5_records(cfg, ["ltdb"])["ltdb"]
-            for (mode, f), (conf, fp) in evaluate_modes(pred, recs, ["annotation"] + DETECTORS, align, cfg, tta=True, n_out=n_out).items(): r[f"ltdb|{mode}|{f}|conf"] = conf.astype(np.int32); r[f"ltdb|{mode}|{f}|fp"] = fp.astype(np.int32)
+            fdb = _fresh_db(cfg); recs = _v5_records(cfg, [fdb])[fdb]
+            for (mode, f), (conf, fp) in evaluate_modes(pred, recs, ["annotation"] + DETECTORS, align, cfg, tta=True, n_out=n_out).items(): r[f"{fdb}|{mode}|{f}|conf"] = conf.astype(np.int32); r[f"{fdb}|{mode}|{f}|fp"] = fp.astype(np.int32)
         else:
-            for dbk, recs in _v5_records(cfg, ["ds2", "svdb", "incartdb", "ltdb"]).items():
+            for dbk, recs in _v5_records(cfg, _seg_dbs(cfg)).items():
                 for mode, (conf, fp, ri, ki) in evaluate_segments(pred, recs, DETECTORS, cfg).items():
                     r[f"{dbk}|{mode}|conf"] = conf; r[f"{dbk}|{mode}|fp"] = fp; r[f"{dbk}|{mode}|rec"] = ri; r[f"{dbk}|{mode}|seg"] = ki
         np.savez_compressed(out, **r); return kind, key, seed, "done", time.time() - t0
@@ -165,8 +168,8 @@ def stage_v5(cfg: dict, workers: int | None = None, parts=("fresh", "segments"))
     from concurrent.futures import ProcessPoolExecutor, as_completed
     from .evaluation.segments import segment_scores
     res = Path(cfg["paths"]["results"]); (res / "counts").mkdir(parents=True, exist_ok=True); (res / "segments").mkdir(parents=True, exist_ok=True)
-    seeds = cfg["seeds"]["main"]; R = _v5_records(cfg, ["ds2", "svdb", "incartdb", "ltdb"])
-    json.dump({k: [r.name for r in v] for k, v in R.items()}, open(res / "segments" / "_records.json", "w")); json.dump({"ltdb": [r.name for r in R["ltdb"]]}, open(res / "counts" / "_records.json", "w"))
+    seeds = cfg["seeds"]["main"]; fdb = _fresh_db(cfg); R = _v5_records(cfg, _seg_dbs(cfg)); Rf = R[fdb] if fdb in R else _v5_records(cfg, [fdb])[fdb]
+    json.dump({k: [r.name for r in v] for k, v in R.items()}, open(res / "segments" / "_records.json", "w")); json.dump({fdb: [r.name for r in Rf]}, open(res / "counts" / "_records.json", "w"))
     if "segments" in parts and not (res / "segments" / "scores.npz").exists():
         sc = {}
         for dbk, recs in R.items():
@@ -192,7 +195,7 @@ def _v5b_worker(args):
         out = Path(cfg["paths"]["results"]) / "segments_posthoc" / f"{key.replace(':', '_')}_s{seed}.npz"; out.parent.mkdir(parents=True, exist_ok=True)
         if out.exists(): return key, seed, "cached", 0.0
         t0 = time.time(); pred, n_out, align = load_arm(key, seed); r = {}
-        for dbk, recs in _v5_records(cfg, ["ds2", "svdb", "incartdb", "ltdb"]).items():
+        for dbk, recs in _v5_records(cfg, _seg_dbs(cfg)).items():
             for mode, v in segment_confidence(pred, recs, DETECTORS, cfg).items(): r[f"{dbk}|{mode}|mconf"] = v
         np.savez_compressed(out, **r); return key, seed, "done", time.time() - t0
     except Exception:
@@ -203,7 +206,7 @@ def stage_v5_posthoc(cfg: dict, workers: int | None = None):
     import multiprocessing as mp
     from concurrent.futures import ProcessPoolExecutor, as_completed
     from .evaluation.segments import segment_noise
-    res = Path(cfg["paths"]["results"]); (res / "segments_posthoc").mkdir(parents=True, exist_ok=True); R = _v5_records(cfg, ["ds2", "svdb", "incartdb", "ltdb"])
+    res = Path(cfg["paths"]["results"]); (res / "segments_posthoc").mkdir(parents=True, exist_ok=True); R = _v5_records(cfg, _seg_dbs(cfg))
     if not (res / "segments_posthoc" / "noise.npz").exists(): np.savez_compressed(res / "segments_posthoc" / "noise.npz", **{dbk: np.concatenate([segment_noise(r, cfg) for r in recs]) for dbk, recs in R.items()})
     tasks = [(k, s, cfg) for k in ("lgbm:base", "cnn:base") for s in cfg["seeds"]["main"]]; workers = workers or cfg["train"]["workers"]; t0 = time.time(); n = 0
     with ProcessPoolExecutor(max_workers=workers, mp_context=mp.get_context("spawn")) as ex:
